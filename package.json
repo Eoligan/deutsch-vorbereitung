@@ -1,0 +1,16 @@
+{
+  "name": "deutsch-vorbereitung",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Práctica de Sprechen B2 Beruf (Diskussion y Problemlösung) con ejercicios públicos de deutsch-vorbereitung.com",
+  "scripts": {
+    "scrape": "node scripts/scrape.mjs",
+    "scrape:test": "node scripts/scrape.mjs --limite=2",
+    "serve": "node scripts/serve.mjs",
+    "verify": "node scripts/verify.mjs"
+  },
+  "devDependencies": {
+    "cheerio": "^1.1.2"
+  }
+}

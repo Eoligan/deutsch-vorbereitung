@@ -1,0 +1,8 @@
+node_modules/
+.cache/
+scripts/
+.vercel/
+.git/
+.gitignore
+.vercelignore
+*.log
