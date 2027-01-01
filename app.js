@@ -3,8 +3,12 @@
 
   const STORAGE_KEY = 'dv-completados-v1';
   const STORAGE_KEY_IDIOMA = 'dv-idioma-v1';
+  const STORAGE_KEY_TRADUCCION = 'dv-traduccion-idioma-v1';
   const IDIOMA_DEFECTO = 'de';
   const IDIOMAS = ['de', 'es', 'uk'];
+  const IDIOMAS_TRADUCCION = ['es', 'uk'];
+  const TRADUCCION_DEFECTO = 'es';
+  const CATEGORIAS_TRADUCCION = ['diskussion', 'problemlosung'];
   const APP_TITLE = 'Deutsch B2 Beruf';
 
   const ICONS = {
@@ -181,8 +185,16 @@
     ejerciciosPorCategoria: new Map(),
     completed: loadCompleted(),
     lang: loadIdioma(),
+    traduccionIdioma: loadIdiomaTraduccion(),
+    traduccionesCache: new Map(),
     ctxActual: null,
     restaurarFiltro: null,
+  };
+
+  const traduccionUI = {
+    abiertoId: null,
+    tareaVisible: false,
+    transcripcionTraducida: false,
   };
 
   // ---------- Idioma ----------
@@ -200,6 +212,24 @@
   function guardarIdioma() {
     try {
       localStorage.setItem(STORAGE_KEY_IDIOMA, state.lang);
+    } catch {
+      /* sin persistencia: el idioma actual sigue funcionando */
+    }
+  }
+
+  function loadIdiomaTraduccion() {
+    try {
+      const guardado = localStorage.getItem(STORAGE_KEY_TRADUCCION);
+      if (guardado && IDIOMAS_TRADUCCION.includes(guardado)) return guardado;
+    } catch {
+      /* localStorage no disponible */
+    }
+    return TRADUCCION_DEFECTO;
+  }
+
+  function guardarIdiomaTraduccion() {
+    try {
+      localStorage.setItem(STORAGE_KEY_TRADUCCION, state.traduccionIdioma);
     } catch {
       /* sin persistencia: el idioma actual sigue funcionando */
     }
@@ -708,13 +738,29 @@
       : `<span class="no-audio">${escapeHtml(t('exercise.noAudio'))}</span>`;
   }
 
+  function botonesIdiomaTraduccionHtml() {
+    return IDIOMAS_TRADUCCION.map((idioma) => {
+      const etiqueta = idioma === 'uk' ? 'UA' : 'ES';
+      const aria = t(idioma === 'uk' ? 'translation.langUk' : 'translation.langEs');
+      return `<button type="button" class="translation-lang" data-traduccion-lang="${idioma}" aria-pressed="false" aria-label="${escapeHtml(aria)}" title="${escapeHtml(aria)}">${etiqueta}</button>`;
+    }).join('');
+  }
+
   function transcriptHtml(ej) {
     if (!ej.transcripcion) return '';
+    const herramientas =
+      CATEGORIAS_TRADUCCION.includes(ej.categoria)
+        ? `<div class="transcript-tools" data-transcript-tools hidden>
+            <div class="translation-langs transcript-langs" data-transcript-langs role="group" aria-label="${escapeHtml(t('translation.languageAria'))}" hidden>${botonesIdiomaTraduccionHtml()}</div>
+            <button type="button" class="quiz-btn quiz-btn-ghost transcript-translate-btn" data-traduccion-transcripcion aria-pressed="false" hidden></button>
+          </div>`
+        : '';
     return `<details class="transcript" data-transcript>
       <summary>
         <span class="summary-text"><span class="when-closed">${escapeHtml(t('exercise.transcriptShow'))}</span><span class="when-open">${escapeHtml(t('exercise.transcriptHide'))}</span></span>
         ${ICONS.chevron}
       </summary>
+      ${herramientas}
       <div class="transcript-body" data-transcript-body></div>
     </details>`;
   }
@@ -831,12 +877,26 @@
     </details>`;
   }
 
+  function tareaSprechenHtml(ej) {
+    const html = ej.tareaHtml ?? '';
+    if (!ej.instruccion) return html;
+    const cont = document.createElement('div');
+    cont.innerHTML = html;
+    const first = cont.firstElementChild;
+    if (first && first.tagName === 'H3' && normalizar(first.textContent.trim()) === 'aufgabe') first.remove();
+    const firstP = cont.firstElementChild;
+    if (firstP && firstP.tagName === 'P' && normalizar(firstP.textContent.trim()) === normalizar(ej.instruccion)) firstP.remove();
+    return cont.innerHTML.trim();
+  }
+
   function contenidoDetalleHtml(ej, id, mostrarSiguiente = true) {
     const done = state.completed.has(String(id));
     const tipo = ej.tipo || 'sprechen';
+    const esTraducible = tipo === 'sprechen' && CATEGORIAS_TRADUCCION.includes(ej.categoria);
     const instruccion = ej.instruccion
-      ? `<p class="exercise-instruction">${escapeHtml(ej.instruccion)}</p>`
+      ? `<p class="exercise-instruction${ej.categoria === 'diskussion' ? ' is-compact' : ''}">${escapeHtml(ej.instruccion)}</p>`
       : '';
+    const botonesIdioma = botonesIdiomaTraduccionHtml();
     let cuerpo = '';
     let audioEnAcciones = false;
 
@@ -858,13 +918,23 @@
       cuerpo = preguntasHtml(ej, id);
     } else {
       // Sprechen (y respaldo para datos antiguos).
-      cuerpo = `<div class="task-text">${ej.tareaHtml ?? ''}</div>`;
+      cuerpo = `<div class="task-text sprechen-prompt">${tareaSprechenHtml(ej)}</div>`;
+      if (esTraducible) {
+        cuerpo += `<div class="task-translation-tools"><button type="button" class="quiz-btn quiz-btn-ghost translation-task-btn" data-traduccion-tarea aria-expanded="false" hidden></button></div>
+          <div class="task-translation" data-task-translation hidden>
+            <div class="translation-panel-head">
+              <div class="translation-langs" role="group" aria-label="${escapeHtml(t('translation.languageAria'))}">${botonesIdioma}</div>
+            </div>
+            <div class="task-text" data-translation-task-body></div>
+          </div>`;
+      }
       audioEnAcciones = true;
     }
 
     const audioAcciones = audioEnAcciones ? audioHtml(ej) : '';
 
     return `<div class="exercise-body-top">
+        ${instruccion}
         <label class="done-toggle${done ? ' is-checked' : ''}">
           <input type="checkbox" data-done${done ? ' checked' : ''}>
           <span class="checkbox" aria-hidden="true">${ICONS.check}</span>
@@ -872,7 +942,6 @@
         </label>
       </div>
 
-      ${instruccion}
       ${cuerpo}
       ${transcriptHtml(ej)}
 
@@ -953,9 +1022,96 @@
     return ctx;
   }
 
+  async function cargarTraduccion(idioma, categoria) {
+    const clave = `${idioma}:${categoria}`;
+    if (state.traduccionesCache.has(clave)) return state.traduccionesCache.get(clave);
+    let mapa = null;
+    try {
+      const res = await fetch(`./data/traducciones/${idioma}/${categoria}.json`, { cache: 'no-cache' });
+      if (res.ok) {
+        const data = await res.json();
+        if (data && typeof data.ejercicios === 'object' && data.ejercicios) mapa = data.ejercicios;
+      }
+    } catch {
+      /* sin traducción disponible */
+    }
+    state.traduccionesCache.set(clave, mapa);
+    return mapa;
+  }
+
+  function getTraduccion(ej) {
+    if (!ej || !CATEGORIAS_TRADUCCION.includes(ej.categoria)) return null;
+    const mapa = state.traduccionesCache.get(`${state.traduccionIdioma}:${ej.categoria}`);
+    return mapa?.[String(ej.id)] ?? null;
+  }
+
+  function aplicarTraduccionDetalle(detalle, ej) {
+    if (!detalle || !ej) return;
+    const tr = getTraduccion(ej);
+    const btnTarea = detalle.querySelector('[data-traduccion-tarea]');
+    const panelTarea = detalle.querySelector('[data-task-translation]');
+    const bodyTarea = detalle.querySelector('[data-translation-task-body]');
+    const toolsTrans = detalle.querySelector('[data-transcript-tools]');
+    const langsTrans = detalle.querySelector('[data-transcript-langs]');
+    const btnTrans = detalle.querySelector('[data-traduccion-transcripcion]');
+    const bodyTrans = detalle.querySelector('[data-transcript-body]');
+
+    if (!tr) {
+      if (btnTarea) btnTarea.hidden = true;
+      if (panelTarea) panelTarea.hidden = true;
+      if (toolsTrans) toolsTrans.hidden = true;
+      if (langsTrans) langsTrans.hidden = true;
+      if (btnTrans) btnTrans.hidden = true;
+      if (bodyTrans && bodyTrans.dataset.loaded === '1') {
+        bodyTrans.replaceChildren(construirTranscripcion(ej.transcripcion));
+      }
+      return;
+    }
+
+    detalle.querySelectorAll('[data-traduccion-lang]').forEach((btn) => {
+      const activo = btn.dataset.traduccionLang === state.traduccionIdioma;
+      btn.classList.toggle('is-active', activo);
+      btn.setAttribute('aria-pressed', String(activo));
+    });
+
+    const tieneTarea = Boolean(tr.tareaHtml);
+    if (btnTarea) {
+      btnTarea.hidden = !tieneTarea;
+      if (tieneTarea) {
+        btnTarea.textContent = t(traduccionUI.tareaVisible ? 'translation.hideTask' : 'translation.showTask');
+        btnTarea.setAttribute('aria-expanded', String(traduccionUI.tareaVisible));
+      }
+    }
+    if (panelTarea) {
+      panelTarea.hidden = !(tieneTarea && traduccionUI.tareaVisible);
+      if (tieneTarea && bodyTarea) {
+        bodyTarea.innerHTML = tr.tareaHtml;
+        decorarTarea(bodyTarea);
+      }
+    }
+
+    const tieneTranscripcion = Boolean(tr.transcripcion && ej.transcripcion);
+    if (toolsTrans) toolsTrans.hidden = !tieneTranscripcion;
+    if (langsTrans) langsTrans.hidden = !(tieneTranscripcion && traduccionUI.transcripcionTraducida);
+    if (btnTrans) {
+      btnTrans.hidden = !tieneTranscripcion;
+      if (tieneTranscripcion) {
+        const activa = traduccionUI.transcripcionTraducida;
+        btnTrans.textContent = t(activa ? 'translation.showTranscriptDe' : 'translation.translateTranscript');
+        btnTrans.setAttribute('aria-pressed', String(activa));
+      }
+    }
+    if (bodyTrans && bodyTrans.dataset.loaded === '1') {
+      const texto = traduccionUI.transcripcionTraducida && tr.transcripcion ? tr.transcripcion : ej.transcripcion;
+      bodyTrans.replaceChildren(construirTranscripcion(texto));
+    }
+  }
+
   function decorarTarea(el) {
     const first = el.firstElementChild;
-    if (first && first.tagName === 'P' && normalizar(first.textContent.trim()) === 'aufgabe') {
+    if (!first || first.tagName !== 'P') return;
+    const texto = normalizar(first.textContent.trim());
+    if (texto === 'aufgabe' || texto === 'tarea' || texto === 'завдання') {
       first.classList.add('task-kicker');
     }
   }
@@ -968,9 +1124,14 @@
       card.querySelector('[data-toggle-card]')?.setAttribute('aria-expanded', 'false');
     }
     ctx.abiertoId = null;
-    if (!id) return;
+    const key = id ? String(id) : null;
+    if (traduccionUI.abiertoId !== key) {
+      traduccionUI.abiertoId = key;
+      traduccionUI.tareaVisible = false;
+      traduccionUI.transcripcionTraducida = false;
+    }
+    if (!key) return;
 
-    const key = String(id);
     const card = cards.find((c) => c.dataset.id === key);
     const ej = state.ejerciciosPorId.get(key);
     if (!card || !ej) return;
@@ -998,6 +1159,15 @@
     detalle.innerHTML = `<div class="exercise-body"><div class="exercise-body-inner">${contenidoDetalleHtml(ej, key, ctx.visibles.length > 1)}</div></div>`;
     ultimaDeFila.after(detalle);
     detalle.querySelectorAll('.task-text').forEach(decorarTarea);
+
+    if (CATEGORIAS_TRADUCCION.includes(ej.categoria)) {
+      const idioma = state.traduccionIdioma;
+      cargarTraduccion(idioma, ej.categoria).then(() => {
+        if (detalle.isConnected && state.traduccionIdioma === idioma && traduccionUI.abiertoId === key) {
+          aplicarTraduccionDetalle(detalle, ej);
+        }
+      });
+    }
   }
 
   function abrirEjercicio(ctx, id, { limpiarFiltros = false } = {}) {
@@ -1420,6 +1590,44 @@
         if (detail) siguienteEjercicio(ctx, detail.dataset.detailFor);
         return;
       }
+      const langBtn = event.target.closest('[data-traduccion-lang]');
+      if (langBtn) {
+        const idioma = langBtn.dataset.traduccionLang;
+        if (IDIOMAS_TRADUCCION.includes(idioma) && idioma !== state.traduccionIdioma) {
+          state.traduccionIdioma = idioma;
+          guardarIdiomaTraduccion();
+          const detail = langBtn.closest('[data-detail-for]');
+          const ej = detail ? state.ejerciciosPorId.get(detail.dataset.detailFor) : null;
+          if (detail && ej) {
+            cargarTraduccion(idioma, ej.categoria).then(() => {
+              if (detail.isConnected && state.traduccionIdioma === idioma) {
+                aplicarTraduccionDetalle(detail, ej);
+              }
+            });
+          }
+        }
+        return;
+      }
+      const tareaBtn = event.target.closest('[data-traduccion-tarea]');
+      if (tareaBtn) {
+        const detail = tareaBtn.closest('[data-detail-for]');
+        const ej = detail ? state.ejerciciosPorId.get(detail.dataset.detailFor) : null;
+        if (detail && ej) {
+          traduccionUI.tareaVisible = !traduccionUI.tareaVisible;
+          aplicarTraduccionDetalle(detail, ej);
+        }
+        return;
+      }
+      const transBtn = event.target.closest('[data-traduccion-transcripcion]');
+      if (transBtn) {
+        const detail = transBtn.closest('[data-detail-for]');
+        const ej = detail ? state.ejerciciosPorId.get(detail.dataset.detailFor) : null;
+        if (detail && ej) {
+          traduccionUI.transcripcionTraducida = !traduccionUI.transcripcionTraducida;
+          aplicarTraduccionDetalle(detail, ej);
+        }
+        return;
+      }
       const toggle = event.target.closest('[data-toggle-card]');
       if (!toggle) return;
       const card = toggle.closest('.exercise-card');
@@ -1516,7 +1724,12 @@
         const ej = state.ejerciciosPorId.get(id);
         if (!ej?.transcripcion) return;
 
-        body.replaceChildren(construirTranscripcion(ej.transcripcion));
+        const tr = getTraduccion(ej);
+        const usaTraduccion =
+          traduccionUI.abiertoId === String(id) &&
+          traduccionUI.transcripcionTraducida &&
+          Boolean(tr?.transcripcion);
+        body.replaceChildren(construirTranscripcion(usaTraduccion ? tr.transcripcion : ej.transcripcion));
         body.dataset.loaded = '1';
       },
       true,

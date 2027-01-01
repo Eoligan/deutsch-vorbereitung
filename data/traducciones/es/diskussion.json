@@ -1,0 +1,395 @@
+{
+  "idioma": "es",
+  "categoria": "diskussion",
+  "ejercicios": {
+    "2048": {
+      "tareaHtml": "<p>Formas parte de un club de debate y estáis discutiendo sobre esta cuestión de actualidad.</p><ul><li>Intercambiad vuestros puntos de vista y vuestros argumentos.</li><li>Reacciona a los argumentos de tu compañera / compañero de conversación.</li><li>Al final, resumid: ¿estás a favor o en contra?</li></ul><p>Puedes ayudarte de estos puntos.</p><ul><li>¿A partir de qué edad?</li><li>¿Más interés de los políticos por los derechos de los niños y los jóvenes?</li><li>¿Influencia de los padres?</li><li>¿Medidas contra el desinterés por la política?</li></ul>"
+    },
+    "2198": {
+      "tareaHtml": "<p><strong>Me gustaría que me pagaran las horas extra y no compensar ese trabajo adicional con tiempo libre. ¿Tú cómo lo ves?</strong></p>"
+    },
+    "2210": {
+      "tareaHtml": "<p><strong>¿Le enviamos un correo a todos los empleados para reunir dinero para un regalo conjunto con motivo del 25.º aniversario de empresa de nuestro compañero, el señor Müller?</strong></p>"
+    },
+    "2225": {
+      "tareaHtml": "<p><strong>Desde hace dos semanas vuelvo a salir a correr por las mañanas. Después me siento mejor todo el día. ¿Y tú qué haces por tu salud?</strong></p>"
+    },
+    "2230": {
+      "tareaHtml": "<p><strong>Ahora mismo tengo muchos problemas con nuestro compañero, el señor Schulz. ¿Tendrías alguna propuesta de solución para mejorar mi relación laboral con él?</strong></p>"
+    },
+    "2235": {
+      "tareaHtml": "<p><strong>En dos semanas es el maratón de la ciudad. Nuestro departamento quiere participar sí o sí. ¿Te apuntas?</strong></p>"
+    },
+    "2277": {
+      "tareaHtml": "<p><strong>Desde ahora ya no podemos revisar nuestros correos personales en el ordenador durante las pausas. ¿Qué te parece?</strong></p>"
+    },
+    "2279": {
+      "tareaHtml": "<p><strong>¿Te has enterado? Aunque el año pasado hicimos un montón de horas extra y obtuvimos muy buenos resultados, no nos van a subir el sueldo. ¿Qué opinas?</strong></p>"
+    },
+    "2280": {
+      "tareaHtml": "<p><strong>Mi hijo se muere por tener un perro u otro animal por su cumpleaños. ¿Tú sabes del tema?</strong></p>"
+    },
+    "2282": {
+      "tareaHtml": "<p><strong>¿Te has enterado de que a partir de septiembre de este año vamos a tener que hacer más horas extra y también trabajar los fines de semana? ¿Cómo lo ves?</strong></p>"
+    },
+    "2283": {
+      "tareaHtml": "<p><strong>Llevo varios años viviendo en Alemania, pero todavía no consigo acostumbrarme al clima frío. ¿Y en tu caso?</strong></p>"
+    },
+    "2286": {
+      "tareaHtml": "<p>Mi hijo va a cumplir pronto 2 años. Buscamos para él una plaza en una guardería bilingüe. ¿Me podrías recomendar alguna guardería buena?</p>"
+    },
+    "2287": {
+      "tareaHtml": "<p><strong>Nuestro jefe planea instalar pronto dispensadores de agua por todas partes. Para eso tendríamos que pagar 10 euros al mes. ¿Qué te parece?</strong></p>"
+    },
+    "2300": {
+      "tareaHtml": "<p><strong>El próximo sábado hay un curso de formación de día completo sobre el manejo de nuevas tecnologías. ¿Te apuntas?</strong></p>"
+    },
+    "2303": {
+      "tareaHtml": "<p><strong>El fin de semana pasado fui al cine con mi familia. Vimos una película buenísima. ¿Qué haces tú con tu familia el fin de semana?</strong></p>"
+    },
+    "2314": {
+      "tareaHtml": "<p><strong>Nuestro jefe quiere comprar bicis de empresa para los empleados. ¿Crees que podremos usarlas también para uso privado?</strong></p>"
+    },
+    "2391": {
+      "tareaHtml": "<p><strong>Por las mañanas tengo que llevar a mis hijos al colegio y me gustaría empezar a trabajar a las 9:00. ¿Cómo puedo plantearle esto al jefe?</strong></p>"
+    },
+    "2394": {
+      "tareaHtml": "<p><strong>Cuando llego por la mañana a la oficina, casi siempre hay tazas de café sucias en mi sitio. ¿No podrían los compañeros llevar las tazas a la cocina antes de irse a casa?</strong></p>"
+    },
+    "2411": {
+      "tareaHtml": "<p><strong>Mañana tengo mi primer turno de noche. ¿A ti qué te ayuda a mantenerte despierto?</strong></p>"
+    },
+    "2412": {
+      "tareaHtml": "<p><strong>Tengo que trabajar el próximo sábado. ¿Crees que puedo cogerme un día libre la semana que viene?</strong></p>"
+    },
+    "2459": {
+      "tareaHtml": "<p><strong>Me han preguntado si quiero trabajar el próximo fin de semana. A cambio cobraría un complemento por fin de semana. Pero yo tenía pensado irme de viaje con la familia. ¿Qué debería hacer ahora?</strong></p>"
+    },
+    "2584": {
+      "tareaHtml": "<p><strong>La última excursión de empresa estuvo genial. ¿Tienes ideas de qué podríamos hacer en nuestra próxima salida?</strong></p>"
+    },
+    "2585": {
+      "tareaHtml": "<p><strong>Algunos compañeros se llevan sus patinetes eléctricos a la oficina en vez de dejarlos fuera. A mí no me parece bien. ¿Tú cómo lo ves?</strong></p>"
+    },
+    "2586": {
+      "tareaHtml": "<p><strong>¿Te lavas tú mismo la ropa de trabajo en casa o la mandas a limpiar?</strong></p>"
+    },
+    "2587": {
+      "tareaHtml": "<p><strong>Normalmente tardo 45 minutos en llegar al trabajo. Por la noche estoy hecho polvo. ¿Y en tu caso?</strong></p>"
+    },
+    "2588": {
+      "tareaHtml": "<p><strong>Espero de verdad poder cogerme vacaciones en julio, aunque no tengo hijos. ¿Y tú?</strong></p>"
+    },
+    "2589": {
+      "tareaHtml": "<p><strong>¿Prefieres trabajar con compañeros y compañeras más jóvenes o con mayores?</strong></p>"
+    },
+    "2590": {
+      "tareaHtml": "<p><strong>A mí me gusta trabajar en equipo con los demás. ¿Qué experiencia tienes tú en eso?</strong></p>"
+    },
+    "2591": {
+      "tareaHtml": "<p><strong>Normalmente voy al trabajo en bici. Cuando llueve, cojo el autobús. Ahora estoy pensando en comprarme un abono de transporte público. ¿Tienes tú uno?</strong></p>"
+    },
+    "2592": {
+      "tareaHtml": "<p><strong>Desde que trabajo desde casa tengo la sensación de estar trabajando 24 horas sin parar. ¿Qué experiencia tienes tú con eso?</strong></p>"
+    },
+    "2593": {
+      "tareaHtml": "<p><strong>Mi hija lleva años yendo a natación en el club deportivo. Ahora quiere jugar también al fútbol en el club. ¿No es demasiado para una niña de 10 años?</strong></p>"
+    },
+    "2594": {
+      "tareaHtml": "<p><strong>En Alemania dicen: «Del dinero no se habla». Pero en mi caso no hay problema en hablar del sueldo con los compañeros y compañeras. ¿Y en el vuestro?</strong></p>"
+    },
+    "2595": {
+      "tareaHtml": "<p><strong>A partir del mes que viene los empleados tendrán que pagar aparcamiento si dejan el coche en el parking de la empresa. ¿Vendrás tú igualmente al trabajo en coche?</strong></p>"
+    },
+    "2596": {
+      "tareaHtml": "<p><strong>Hoy en día mucha gente solo come vegetariano o vegano. También en nuestra cantina hay cada vez menos platos con carne. ¿Qué te parece?</strong></p>"
+    },
+    "2597": {
+      "tareaHtml": "<p><strong>Todos los viernes los compañeros quieren ir después del trabajo a un bar deportivo a ver el fútbol. Ahora resulta que yo también tengo que ir. ¿Qué opinas?</strong></p>"
+    },
+    "2607": {
+      "tareaHtml": "<p><strong>Después del trabajo uno se cansa. ¿De qué depende? ¿Cómo lo llevo?</strong></p>"
+    },
+    "2612": {
+      "tareaHtml": "<p><strong>En el comedor de la empresa no se prepara comida caliente, solo se hornean panecillos.</strong></p>"
+    },
+    "2613": {
+      "tareaHtml": "<p><strong>En las pausas los empleados pueden jugar al ping-pong.</strong></p>"
+    },
+    "2616": {
+      "tareaHtml": "<p><strong>Has hecho antes un curso contra el estrés. Yo también quiero un seminario para gestionar el estrés. ¿Qué me recomiendas?</strong></p>"
+    },
+    "2617": {
+      "tareaHtml": "<p><strong>Llevo muchos años trabajando en una empresa y quiero desarrollarme profesionalmente. ¿Qué me recomendarías?</strong></p>"
+    },
+    "2618": {
+      "tareaHtml": "<p><strong>Este fin de semana queremos hacer una barbacoa en el jardín con amigos.</strong></p>"
+    },
+    "2619": {
+      "tareaHtml": "<p><strong>Trabajo hasta las 14:00 y a esa hora acabo, ¿y tú?</strong></p>"
+    },
+    "2620": {
+      "tareaHtml": "<p><strong>Desde que tengo un hijo, me doy cuenta de que la vida laboral y la personal no es tan fácil de compaginar. ¿Qué experiencia tienes tú con eso?</strong></p>"
+    },
+    "2625": {
+      "tareaHtml": "<p><strong>Estás planeando una mudanza y te has dado cuenta de que con un día no te llega. Te sientes estresado y superado por la cantidad de trabajo que hay que hacer.</strong></p>"
+    },
+    "2626": {
+      "tareaHtml": "<p>Has leído en un foro algo sobre el tema «Elección de profesión». Cuéntale a tu compañero o compañera qué información tienes.</p><p>Tu compañero o compañera tiene otra información sobre el mismo tema y también te la cuenta. Después, hablad sobre el tema.</p><p><em>&quot;En mi país trabajé muchos años como profesional de los cuidados. Cuando llegué a Alemania, me habría gustado volver a trabajar en mi profesión, pero era difícil por el reconocimiento. Aun así, siempre he disfrutado de mi profesión y quería seguir ayudando a otras personas sí o sí. Por eso decidí hacer una formación como cuidador de personas mayores, porque ahí puedo aportar bien mis conocimientos. Soy una persona muy abierta y comunicativa y no podría imaginarme un trabajo sin contacto con otras personas.&quot;</em></p>"
+    },
+    "2630": {
+      "tareaHtml": "<p><strong>Estás planeando una mudanza y te has dado cuenta de que con un día no te llega. Te sientes estresado y superado por la cantidad de trabajo que hay que hacer.</strong></p>"
+    },
+    "2633": {
+      "tareaHtml": "<p><strong>En la empresa ya no hay despachos fijos. Los empleados pueden elegir cada día dónde quieren trabajar.</strong></p>"
+    },
+    "2705": {
+      "tareaHtml": "<p><strong>Nuestra empresa tiene previsto comprar bicis eléctricas para todos los empleados. Mantén una conversación informal sobre este tema en el trabajo y comenta las ventajas y los posibles retos de esta idea.</strong></p>"
+    },
+    "2706": {
+      "tareaHtml": "<p><strong>Nuestra empresa tiene previsto organizar una fiesta de verano, pero este año no habrá fiesta de Navidad. Habla en el trabajo con tu compañero o compañera sobre esta decisión e intercambia opiniones acerca de los motivos y las posibles consecuencias.</strong></p>"
+    },
+    "2903": {
+      "tareaHtml": "<p><strong>En nuestra empresa se celebra una jornada de puertas abiertas y podemos llevar a nuestros hijos.</strong></p>"
+    },
+    "2998": {
+      "tareaHtml": "<p><strong>Me gustaría tener un horario flexible. ¿A qué hora tienes que empezar por la mañana?</strong></p>"
+    },
+    "2999": {
+      "tareaHtml": "<p><strong>¿Tienes planes para el fin de semana? ¿Vas a ver el fútbol?</strong></p>"
+    },
+    "3000": {
+      "tareaHtml": "<p><strong>Mi hijo siempre llora cuando lo llevo a la guardería. No sé qué hacer.</strong></p>"
+    },
+    "3001": {
+      "tareaHtml": "<p><br><strong>Me gustaría conocer mejor a mis compañeros, pero no sé muy bien cómo hacerlo de la mejor manera.</strong></p>"
+    },
+    "3002": {
+      "tareaHtml": "<p><strong>Teníamos prohibido usar los móviles privados. Solo se pueden usar durante la pausa.</strong></p>"
+    },
+    "3003": {
+      "tareaHtml": "<p><strong>La empresa de limpieza no ha limpiado bien la oficina.</strong></p>"
+    },
+    "3091": {
+      "tareaHtml": "<p><strong>Has quedado para comer con un compañero y estáis comentando qué alimentos poco saludables se ofrecen en la cafetería de la empresa</strong>.</p>"
+    },
+    "3465": {
+      "tareaHtml": "<p>He oído que algunos compañeros juegan al ping-pong en la pausa. ¿Qué te parece? ¿Jugarías tú también?</p>"
+    },
+    "3466": {
+      "tareaHtml": "<p>He visto que ahora en la cantina solo hay panecillos envasados. ¿Qué opinas?</p>"
+    },
+    "3468": {
+      "tareaHtml": "<p>¿Qué te parece que los becarios tengan que hacer horas extra? ¿Crees que es justo o no? ¿Cuál es tu opinión?</p>"
+    },
+    "3470": {
+      "tareaHtml": "<p>Estoy pensando en aceptar un trabajo a tiempo parcial. ¿Qué opinas? ¿Has trabajado alguna vez a tiempo parcial?</p>"
+    },
+    "3471": {
+      "tareaHtml": "<p>¿Has oído hablar alguna vez del permiso de formación? ¿Qué te parece coger una semana libre del trabajo para formarte?</p>"
+    },
+    "3475": {
+      "tareaHtml": "<p>La comida de la cantina no está especialmente buena. ¿Dónde sueles ir a comer en la pausa del mediodía?</p>"
+    },
+    "3476": {
+      "tareaHtml": "<p>¿Has pensado ya adónde te gustaría ir en las próximas vacaciones?</p>"
+    },
+    "3517": {
+      "tareaHtml": "<p>¿Te parece una buena idea llevar a tu pareja a la fiesta de la empresa? ¿O es mejor ir solo?</p>"
+    },
+    "3518": {
+      "tareaHtml": "<p>Estoy planeando una mudanza y necesito un buen manitas. ¿Se te ocurre dónde puedo encontrar a alguien de confianza?</p>"
+    },
+    "3519": {
+      "tareaHtml": "<p>¿Qué opinas de las actividades de prevención de la salud? ¿Crees que este tipo de ofertas son importantes en la empresa?</p>"
+    },
+    "3520": {
+      "tareaHtml": "<p>Los gastos han subido mucho últimamente. ¿Se te ocurren ideas para aumentar los ingresos y poder afrontarlo?</p>"
+    },
+    "3521": {
+      "tareaHtml": "<p>No sé qué ponerme para la fiesta con los compañeros. ¿Se te ocurre algo que sea adecuado?</p>"
+    },
+    "3522": {
+      "tareaHtml": "<p>Tengo que pasar 45 minutos al día en el tren. ¿Tienes ideas de algo útil que se pueda hacer durante ese tiempo?</p>"
+    },
+    "3523": {
+      "tareaHtml": "<p>¿Dónde prefieres comer – en la oficina o fuera? ¿Y prefieres comer solo o con compañeros?</p>"
+    },
+    "3524": {
+      "tareaHtml": "<p>¿Crees que se debería participar en las excursiones de la empresa? ¿Te parecen importantes este tipo de eventos?</p>"
+    },
+    "3525": {
+      "tareaHtml": "<p>¿Cómo haces para mantener el equilibrio entre el tiempo libre y el trabajo? ¿Tienes algún consejo para gestionarlo mejor?</p>"
+    },
+    "3526": {
+      "tareaHtml": "<p>¿Cómo te relajas mejor después del trabajo? ¿Tienes algún método favorito para desconectar?</p>"
+    },
+    "3527": {
+      "tareaHtml": "<p>¿Qué opinas de los turnos de mañana? ¿Eres más bien madrugador o te cuesta trabajar tan temprano?</p>"
+    },
+    "3528": {
+      "tareaHtml": "<p>Estoy pensando en empezar a hacer voluntariado. ¿Tienes alguna idea de cuál es la mejor forma de empezar?</p>"
+    },
+    "3529": {
+      "tareaHtml": "<p>Estoy pensando en cogerme vacaciones en otoño. ¿Qué te parece? ¿Crees que es buena idea cogerse vacaciones en esta época del año?</p>"
+    },
+    "3530": {
+      "tareaHtml": "<p>¿Qué prefieres: trabajar desde casa o en la oficina? ¿Dónde trabajas de forma más productiva y te sientes más a gusto?</p>"
+    },
+    "3531": {
+      "tareaHtml": "<p>¿Crees que en la cantina deberían ofrecer más platos veganos? ¿Los probarías o prefieres comer platos más tradicionales?</p>"
+    },
+    "3532": {
+      "tareaHtml": "<p>¿Ya tienes alguna idea de qué podríamos hacer mañana por la noche con los compañeros? ¿Tienes alguna propuesta?</p>"
+    },
+    "3533": {
+      "tareaHtml": "<p>¿Tienes ideas de qué se puede hacer en verano en la ciudad? ¿Qué actividades puedes recomendar?</p>"
+    },
+    "3534": {
+      "tareaHtml": "<p>¿Qué opinas de aprender más en el trabajo o de formarte más? ¿Te parece necesario o más bien superfluo?</p>"
+    },
+    "3535": {
+      "tareaHtml": "<p>¿A dónde recomendarías viajar con la familia? ¿Tienes algún consejo para un buen destino que sea adecuado para niños?</p>"
+    },
+    "3536": {
+      "tareaHtml": "<p>¿Qué te parece que tengamos que hacer cursos obligatorios de informática y que por ello nos descuenten 50 euros al mes del sueldo? ¿Te parece justo?</p>"
+    },
+    "3537": {
+      "tareaHtml": "<p>¿Qué opinas de los puentes (días libres que se cogen entre un festivo y el fin de semana)? ¿Los aprovechas para hacer una escapada o te parece mejor trabajar con normalidad?</p>"
+    },
+    "3547": {
+      "tareaHtml": "<p>Trabajas a tiempo completo y tienes hijos. ¿Cómo te las apañas para compaginar el trabajo y la familia?</p>"
+    },
+    "3548": {
+      "tareaHtml": "<p>¿Ya has planificado las vacaciones? Tienes hijos en edad escolar y dependes de las vacaciones escolares.</p>"
+    },
+    "3943": {
+      "tareaHtml": "<p>Hoy tengo que irme antes porque la guardería de mi hija cierra antes. ¿Tú también tienes hijos?</p>"
+    },
+    "3944": {
+      "tareaHtml": "<p>En la cantina ahora también hay un bufé de ensaladas. ¿Qué es lo que más te gusta comer al mediodía?</p>"
+    },
+    "4059": {
+      "tareaHtml": "<p>¿Qué piensas, hace falta un móvil nuevo cada dos años?</p>"
+    },
+    "4060": {
+      "tareaHtml": "<p>La cantina ha estado cerrada una temporada, ¿qué dices al respecto?</p>"
+    },
+    "9509": {
+      "tareaHtml": "<p>¿Cómo aprovechas los 5 días del año pasado?</p>"
+    },
+    "9510": {
+      "tareaHtml": "<p>¿Qué hacéis durante las vacaciones con los niños en la ciudad?</p>"
+    },
+    "9511": {
+      "tareaHtml": "<p>Todos los días voy 45 minutos en tren al trabajo y me gusta, ¿y a ti?</p>"
+    },
+    "9512": {
+      "tareaHtml": "<p>Un amigo me ha invitado a una ruta en bici, pero aún no lo había probado nunca. ¿Y tú?</p>"
+    },
+    "9513": {
+      "tareaHtml": "<p>El curso empieza el fin de semana, ¿el día libre pasa a ser otro día?</p>"
+    },
+    "9514": {
+      "tareaHtml": "<p>Tengo que ayudar a un compañero en su día libre. ¿Me dan un día libre por ello?</p>"
+    },
+    "9515": {
+      "tareaHtml": "<p>Pronto empiezo a trabajar en turno de noche. ¿Qué consejo me puedes dar?</p>"
+    },
+    "9516": {
+      "tareaHtml": "<p><strong>Tengo un amigo que trabaja hasta las 14. ¿Qué opinas?</strong></p>"
+    },
+    "13127": {
+      "tareaHtml": "<p>Minirreuniones semanales – ¿son demasiado frecuentes?</p>"
+    },
+    "13128": {
+      "tareaHtml": "<p>Algunos compañeros participan en la carrera de la empresa – ¿tú también te apuntas?</p>"
+    },
+    "13410": {
+      "tareaHtml": "<p>La semana que viene hago una fiesta de inauguración de piso. ¿Me podrías ayudar con los preparativos?</p>"
+    },
+    "13412": {
+      "tareaHtml": "<p>¿Prefieres pagar sin efectivo?</p>"
+    },
+    "13413": {
+      "tareaHtml": "<p>Estoy planeando una ruta en bici larga. ¿Has hecho algo así alguna vez?</p>"
+    },
+    "13414": {
+      "tareaHtml": "<p>Tengo que cubrir el sábado a una compañera. ¿Sabes si por eso me dan otro día libre la semana que viene?</p>"
+    },
+    "13817": {
+      "tareaHtml": "<p>En nuestra empresa hay un plazo de preaviso de tres meses. ¿Te parece bien o demasiado largo?</p>"
+    },
+    "13818": {
+      "tareaHtml": "<p>Hoy en día mucha gente quiere montar su propio negocio. ¿Crees que es una buena idea hacerse autónomo?</p>"
+    },
+    "13819": {
+      "tareaHtml": "<p>En vacaciones muchas familias se quedan en la ciudad. ¿Qué actividades hay aquí para los niños?</p>"
+    },
+    "13820": {
+      "tareaHtml": "<p>Pronto vuelve a celebrarse nuestra fiesta de empresa. Algunos compañeros vienen con su pareja, otros prefieren venir solos. ¿Qué te parece?</p>"
+    },
+    "13821": {
+      "tareaHtml": "<p>Una vez al mes algunos compañeros quedan para tomar algo después del trabajo. ¿Tú también vas alguna vez?</p>"
+    },
+    "13822": {
+      "tareaHtml": "<p>Un compañero llega tarde al trabajo casi todos los días. ¿Qué te parece?</p>"
+    },
+    "13823": {
+      "tareaHtml": "<p>Me gustaría pasar mis próximas vacaciones en Alemania. ¿Qué me puedes recomendar?</p>"
+    },
+    "13824": {
+      "tareaHtml": "<p>Nuestro jefe quiere que entreguemos la baja médica ya desde el primer día de enfermedad. ¿Qué te parece?</p>"
+    },
+    "13825": {
+      "tareaHtml": "<p>Todavía me quedan cinco días de vacaciones pendientes. ¿Sabes qué pasa en realidad con los días de vacaciones que no te coges?</p>"
+    },
+    "13826": {
+      "tareaHtml": "<p>Me gusta pasar la pausa del mediodía fuera de la empresa. ¿Y en tu caso, dónde prefieres hacer la pausa?</p>"
+    },
+    "13827": {
+      "tareaHtml": "<p>Después del trabajo a menudo estoy cansado. ¿Cómo se puede descansar bien a pesar de la familia y de muchos asuntos familiares?</p>"
+    },
+    "13828": {
+      "tareaHtml": "<p>Últimamente he hecho muchas horas extra. ¿Qué opinas, es mejor que te las paguen o preferir tiempo libre?</p>"
+    },
+    "13829": {
+      "tareaHtml": "<p>Nuestras reuniones de equipo se celebran desde hace algún tiempo cada semana. ¿Te parece demasiado frecuente? ¿Qué opinas?</p>"
+    },
+    "13830": {
+      "tareaHtml": "<p>El mes que viene tiene lugar la carrera de la empresa. ¿Tú también vas a participar?</p>"
+    },
+    "13831": {
+      "tareaHtml": "<p>A veces no es tan fácil compaginar la familia y el trabajo. ¿Qué es más importante para ti: la familia o la carrera?</p>",
+      "transcripcion": "Kandidat A:\nA veces no es tan fácil compaginar la familia y el trabajo.\n¿Qué es más importante para ti: la familia o la carrera?\n\nKandidat B:\nSinceramente, para mí la familia es más importante.\nLa carrera claro que también es importante, pero sin familia me falta algo.\nAh, esa es una muy buena pregunta. Se ha tocado un tema importante.\nNaturalmente, hay ventajas e inconvenientes.\nEntre las ventajas de una carrera está que uno puede desarrollarse personalmente y ser económicamente independiente.\nPero por otro lado, la familia es, por supuesto, lo más importante en la vida.\n¿Y tú qué piensas?\n\nKandidat A:\nSí, estoy de acuerdo contigo. Es una gran ventaja, la verdad, tener éxito profesional.\nTe sientes seguro y también puedes ofrecer algo a la familia.\nPero el inconveniente es que muchas veces se tiene poco tiempo para la familia.\nMuchos trabajan tanto que apenas viven momentos juntos.\n¿Y en tu caso? ¿Logras un buen equilibrio?\n\nKandidat B:\nUnas veces mejor, otras peor.\nCuando hay mucho lío, a veces queda apenas tiempo para los amigos o la familia.\nEn toda situación hay ventajas e inconvenientes.\nCreo que depende de lo que a cada uno le importe más en ese momento.\nDe joven muchas veces se quiere hacer carrera; más tarde, quizá se quiere tener más tiempo para la familia.\n¿Y en tu caso? ¿Prefieres trabajar mucho o disfrutar de más tiempo libre?\n\nKandidat A:\nIntento combinar las dos cosas.\nMe gusta trabajar, pero también necesito tiempo para la familia y los amigos; si no, me falta algo.\nCreo que el éxito profesional está bien, pero sin satisfacción personal no aporta mucho.\n¿Y tus compañeros? ¿Le dan más importancia a la carrera o a la vida privada?\n\nKandidat B:\nEso varía mucho.\nAlgunos quieren ascender a toda costa; otros se alegran de poder irse a casa puntuales.\nCreo que depende de la etapa de la vida.\nCuando se tienen niños pequeños, la familia seguro que es más importante.\nPero si se vive solo, se tiene más tiempo para el trabajo.\n¿Tú qué decidirías si tuvieras que elegir?\n\nKandidat A:\nCreo que yo me decidiría más bien por la familia.\nLa carrera es importante, pero la familia te da fuerza y motivación.\nAl final uno no se acuerda de las reuniones, sino de los buenos momentos con los suyos.\nBueno, ha estado bien charlar un rato sobre esto, pero creo que nuestra pausa se acaba ya.\nDeberíamos ir volviendo poco a poco al trabajo."
+    },
+    "13832": {
+      "tareaHtml": "<p>En Alemania muchas veces hay que rellenar un montón de formularios. ¿En tu país también hay tanta burocracia?</p>",
+      "transcripcion": "Kandidat A:\nEn Alemania muchas veces hay que rellenar un montón de formularios. ¿En tu país también hay tanta burocracia?\n\nKandidat B:\nAh, esa es una muy buena pregunta. Se ha tocado un tema importante.\nNaturalmente, hay ventajas e inconvenientes.\nEntre las ventajas está que aquí todo está muy bien regulado y luego no tienes problemas.\nPero a veces es realmente demasiado papeleo, y eso cuesta tiempo y nervios.\n¿Y tú qué piensas?\n\nKandidat A:\nSí, estoy de acuerdo contigo. Es una gran ventaja, la verdad, que todo esté bien organizado.\nSiempre se sabe qué hay que hacer, y las normas están claras.\nPero el inconveniente es que para cada nimiedad hace falta un formulario.\nEso puede resultar realmente agotador.\n¿Y en tu caso? ¿Te las apañas bien con eso?\n\nKandidat B:\nMmm, normalmente sí, pero a veces es complicado.\nSobre todo cuando no sabes bien qué formulario necesitas o dónde hay que entregarlo.\nEn toda situación hay ventajas e inconvenientes.\nCreo que en Alemania todo está muy estructurado, pero a veces falta un poco de flexibilidad.\n¿Y en tu caso? ¿En tu país es más sencillo?\n\nKandidat A:\nEn mi país es un poco distinto.\nTambién hay burocracia, pero muchas veces todo funciona de forma digital o más rápida.\nA cambio, no siempre es tan fiable.\nEn Alemania tarda más, pero puedes estar seguro de que se hace correctamente.\n¿Tú qué crees? ¿De verdad sería mejor menos burocracia?\n\nKandidat B:\n¡Buena pregunta! Creo que menos estaría bien, pero demasiado poco también sería malo.\nSin control, muchas cosas no funcionan.\nCreo que simplemente hace falta la medida justa: normas claras, pero procesos sencillos.\nY en lo digital seguro que se podría mejorar mucho todavía.\n¿Tú cómo lo ves? ¿Usas a menudo formularios online?\n\nKandidat A:\nSí, si es posible, prefiero hacerlo online.\nEso ahorra tiempo y es más cómodo.\nPero a veces no funciona y aun así tienes que imprimirlo todo.\nBueno, ha estado bien charlar un rato sobre esto, pero creo que nuestra pausa se acaba ya.\nDeberíamos ir volviendo poco a poco al trabajo."
+    },
+    "13833": {
+      "tareaHtml": "<p>Hoy el tráfico estaba realmente denso. ¿Tú también vienes en tren?</p>",
+      "transcripcion": "Kandidat A:\nHoy el tráfico estaba realmente denso. ¿Tú también vienes en tren?\n\nKandidat B:\nSí, normalmente vengo en tren. Ah, esa es una muy buena pregunta. Se ha tocado un tema importante.\nNaturalmente, hay ventajas e inconvenientes.\nEntre las ventajas está que con el tren muchas veces se llega al trabajo más relajado y durante el trayecto se puede leer o escuchar música.\nPero el inconveniente es que los trenes a veces sufren retrasos o se cancelan directamente.\n¿Y tú qué piensas?\n\nKandidat A:\nSí, estoy de acuerdo contigo. Es una gran ventaja, la verdad.\nTambién me parece bien que con el tren uno se desplace de forma más respetuosa con el medio ambiente.\nPero cuando hay que hacer transbordo o llueve, a veces resulta bastante estresante.\n¿Y en tu caso? ¿Vas en tren todos los días?\n\nKandidat B:\nSí, casi siempre.\nNo tengo coche, así que no me queda más remedio.\nEn toda situación hay ventajas e inconvenientes.\nSi todo funciona puntual, el tren es genial.\nPero cuando hay incidencias, el trayecto a veces dura el doble.\n¿Tú cómo lo haces? ¿Prefieres venir en coche?\n\nKandidat A:\nSí, normalmente voy en coche, porque vivo un poco a las afueras.\nAsí soy más flexible.\nPero en hora punta muchas veces me quedo en un atasco, y eso fastidia.\nA veces pienso en pasarme a la bici o al tren.\n¿Y en tu caso? ¿Has pensado alguna vez en el coche compartido?\n\nKandidat B:\nSí, la verdad es que lo he probado.\nPara trayectos cortos me parece práctico, pero a la larga sale más caro de lo que pensaba.\nCreo que cada uno simplemente tiene que mirar qué le encaja en su día a día.\n¿Tú cómo lo ves? ¿Debería la gente pasarse más al transporte público?\n\nKandidat A:\nSí, sería bueno, por el medio ambiente y también para tener menos atascos.\nPero para eso el transporte de cercanías tendría que ser más fiable y más barato.\nBueno, ha estado bien charlar un rato sobre esto, pero creo que nuestra pausa se acaba ya.\nDeberíamos ir volviendo poco a poco al trabajo."
+    },
+    "13834": {
+      "tareaHtml": "<p>Nuestro equipo recibe refuerzos la semana que viene. ¿Ya conoces a la nueva compañera?</p>",
+      "transcripcion": "Kandidat A:\nNuestro equipo recibe refuerzos la semana que viene. ¿Ya conoces a la nueva compañera?\n\nKandidat B:\nSí, la vi brevemente el otro día. Parece muy simpática y abierta.\nCreo que antes trabajó en una empresa parecida.\nTengo curiosidad por ver cómo encaja en el equipo.\n¿Tú ya la conoces un poco?\n\nKandidat A:\nNo, todavía no. Solo he oído que tiene mucha experiencia con proyectos de clientes.\nSiempre me parece emocionante cuando se incorpora alguien nuevo.\nSe puede aprender uno del otro, pero al principio a veces también resulta algo raro.\n¿Cómo fue en vuestro caso la última vez que llegó alguien nuevo?\n\nKandidat B:\nOh, fue muy parecido.\nAl principio siempre todo es un poco raro, pero al cabo de unos días todo funciona con normalidad.\nSi el equipo es majo, eso va rápido.\nCreo que lo importante es ayudar a la nueva compañera al principio.\n¿Cómo lo hacéis vosotros?\n\nKandidat A:\nQueremos desayunar juntos el primer día.\nAsí puede conocer a todos enseguida.\nMe parece una buena idea: así uno se siente bienvenido desde el primer momento.\n¿Tú también lo haces así cuando entra alguien nuevo en el equipo?\n\nKandidat B:\nSí, casi siempre.\nA las nuevas compañeras y compañeros les enseño dónde está todo y les explico cómo trabajamos.\nTodavía me acuerdo de mi primer día: me alegré mucho de que alguien me ayudara.\nCreo que eso cuenta mucho.\n¿Cómo crees que se adaptará con vosotros?\n\nKandidat A:\nCreo que saldrá bien.\nNuestro equipo es abierto y servicial, y ella parece muy simpática.\nBueno, ha estado bien charlar un rato sobre esto, pero creo que nuestra pausa se acaba ya.\nDeberíamos ir volviendo poco a poco al trabajo."
+    },
+    "14965": {
+      "tareaHtml": "<p>En nuestra empresa van a poner más medidas de promoción de la salud en el trabajo. ¿Qué te parece?</p>",
+      "transcripcion": "Kandidat A:\nEn nuestra empresa van a poner más medidas de promoción de la salud en el trabajo.\n¿Qué te parece?\n\nKandidat B:\nAh, esa es una muy buena pregunta. Naturalmente, hay ventajas e inconvenientes.\nEntre las ventajas está que los empleados se mantienen más sanos y se sienten mejor.\nPor ejemplo, las actividades deportivas o los cursos para la espalda pueden ayudar a reducir el estrés.\nAdemás, los empleados sanos se dan de baja menos a menudo.\n¿Y tú qué piensas?\n\nKandidat A:\nSí, estoy de acuerdo contigo. Es una gran ventaja, la verdad.\nTambién me parece bien que la empresa demuestre así que le importa la salud de los empleados.\nEso seguro que también mejora el ambiente de trabajo.\nPero quizá el inconveniente es que no todos los empleados quieren aprovechar ese tipo de ofertas.\nAlgunos, después del trabajo, simplemente quieren irse a casa y estar tranquilos.\n¿Y en vuestro caso? ¿Ya hay ofertas de este tipo?\n\nKandidat B:\nSí, por ejemplo tenemos fruta en la oficina y a veces también un día de la salud.\nA algunos compañeros les parece muy bien; a otros no les interesa especialmente.\nEn toda situación hay ventajas e inconvenientes.\nCreo que también depende de los intereses personales.\nLo importante es que este tipo de ofertas sigan siendo voluntarias y que nadie se sienta presionado.\n¿Y en tu caso? ¿Participarías en programas así?\n\nKandidat A:\nSí, creo que sí.\nSobre todo me interesarían los cursos sobre movimiento o reducción del estrés.\nAl fin y al cabo se pasa mucho tiempo en el trabajo, así que la salud es importante.\n¿Y tus compañeros? ¿Participan muchos en este tipo de actividades?\n\nKandidat B:\nNo todos, pero algunos sí.\nSobre todo los compañeros que trabajan mucho sentados participan con gusto.\nCreo que estas medidas pueden ser útiles, pero tienen que adaptarse a las necesidades de los empleados.\nY, por supuesto, el tiempo y la motivación también influyen.\n¿Tú cómo lo ves? ¿Debería la empresa gastar más dinero en este tipo de ofertas?\n\nKandidat A:\nSí, ¿por qué no?\nSi los empleados están sanos y contentos, al final todos salen ganando.\nBueno, ha estado bien charlar un rato sobre esto, pero creo que nuestra pausa se acaba ya.\nDeberíamos ir volviendo poco a poco al trabajo."
+    },
+    "14967": {
+      "tareaHtml": "<p>Mi tren llega tarde cada mañana. Me preocupa acabar pronto teniendo problemas con el jefe. ¿Qué debería hacer?</p>",
+      "transcripcion": "Kandidat A:\nMi tren llega tarde cada mañana. Me preocupa acabar pronto teniendo problemas con el jefe.\n¿Qué debería hacer?\n\nKandidat B:\nAh, esa es una muy buena pregunta. Naturalmente, hay ventajas e inconvenientes.\nEntre las ventajas está que el transporte público es respetuoso con el medio ambiente y no tienes que preocuparte por el tráfico ni por encontrar aparcamiento.\nPero, claro, el inconveniente es que dependes de los horarios y de los posibles retrasos.\n¿Y tú qué piensas?\n\nKandidat A:\nSí, estoy de acuerdo contigo. Es una gran ventaja, la verdad.\nTambién me parece bien que durante el trayecto se pueda leer o simplemente relajarse.\nPero el inconveniente es que te estresas rápido cuando los trenes llegan tarde constantemente.\n¿Y en tu caso? ¿También vas al trabajo en tren?\n\nKandidat B:\nSí, normalmente sí.\nPor suerte no tengo problemas muy a menudo, pero a veces también pasa, claro.\nEn toda situación hay ventajas e inconvenientes.\nCreo que también depende de lo comprensivo que sea el jefe.\nQuizá deberías hablar con él con franqueza y explicarle la situación.\n¿Y cómo es tu jefe? ¿Más bien estricto o comprensivo?\n\nKandidat A:\nEn realidad es bastante majo, pero aun así no quiero dar una mala impresión.\nQuizá simplemente debería coger un tren más temprano.\nSería algo más cansado, pero probablemente más seguro.\n¿Tú cómo lo harías?\n\nKandidat B:\nYo probablemente también cogería un tren más temprano.\nY además avisaría al jefe para que esté informado.\nCreo que la sinceridad siempre es mejor que las excusas constantes.\nAdemás, quizá incluso podéis encontrar juntos una solución.\n¿Y tus compañeros? ¿Tienen problemas parecidos?\n\nKandidat A:\nSí, algunos también vienen en tren y conocen el problema.\nPor suerte no me pasa solo a mí.\nBueno, ha estado bien charlar un rato sobre esto, pero creo que nuestra pausa se acaba ya.\nDeberíamos ir volviendo poco a poco al trabajo."
+    },
+    "14968": {
+      "tareaHtml": "<p>Me gustaría aprender a tocar un instrumento musical. ¿Conoces aquí buenos sitios para aprender?</p>",
+      "transcripcion": "Kandidat A:\nMe gustaría aprender a tocar un instrumento musical.\n¿Conoces aquí buenos sitios para aprender?\n\nKandidat B:\nAh, esa es una muy buena pregunta. Naturalmente, hay ventajas e inconvenientes.\nEntre las ventajas está que la música es un hobby bonito y que con ella uno puede relajarse muy bien.\nAdemás, ejercitas la concentración y aprendes algo nuevo.\n¿Y tú qué piensas?\n\nKandidat A:\nSí, estoy de acuerdo contigo. Es una gran ventaja, la verdad.\nTambién me parece bien que puedas disfrutarlo durante mucho tiempo y que quizá incluso puedas tocar con otros.\nPero quizá el inconveniente es que hay que practicar con regularidad y no siempre se tiene tiempo suficiente para eso.\n¿Y en tu caso? ¿Tocas algún instrumento?\n\nKandidat B:\nSí, un poco. Antes aprendí a tocar la guitarra.\nAl principio no fue fácil, pero con el tiempo cada vez me gustaba más.\nEn toda situación hay ventajas e inconvenientes.\nCreo que también depende del tiempo y la paciencia que tengas.\nY, por supuesto, influye qué instrumento quieras aprender.\n¿Ya tienes algún instrumento en mente?\n\nKandidat A:\nSí, me gustaría aprender a tocar el piano.\nMe gusta cómo suena y creo que las piezas de piano siempre suenan muy bonitas.\nAdemás, se pueden tocar muchos estilos musicales distintos.\n¿Cómo recibías clases entonces? ¿En una escuela de música o en clase particular?\n\nKandidat B:\nYo estuve en una escuela de música, pero hoy en día también hay cursos online o profesores particulares.\nCreo que hoy en día hay muchas posibilidades.\nLo importante es practicar con regularidad y no rendirse demasiado pronto.\n¿Tú cómo lo harías? ¿Prefieres clases individuales o en un grupo pequeño?\n\nKandidat A:\nCreo que las clases individuales serían mejor para mí.\nAsí el profesor puede responder mejor a mis preguntas.\nPero un grupo también sería interesante, seguro, porque allí se conoce a otra gente.\nBueno, ha estado bien charlar un rato sobre esto, pero creo que nuestra pausa se acaba ya.\nDeberíamos ir volviendo poco a poco al trabajo."
+    },
+    "14970": {
+      "tareaHtml": "<p>He oído que nuestra empresa subvenciona la compra de una bici eléctrica. ¿Qué te parece?</p>",
+      "transcripcion": "Kandidat A:\nHe oído que nuestra empresa subvenciona la compra de una bici eléctrica.\n¿Qué te parece?\n\nKandidat B:\nAh, esa es una muy buena pregunta. Naturalmente, hay ventajas e inconvenientes.\nEntre las ventajas está que puedes hacer algo por tu salud y, al mismo tiempo, ahorrar dinero.\nAdemás, muchas veces se llega antes al trabajo y se evitan los atascos.\n¿Y tú qué piensas?\n\nKandidat A:\nSí, estoy de acuerdo contigo. Es una gran ventaja, la verdad.\nTambién me parece bien que las bicis eléctricas sean más respetuosas con el medio ambiente y que uno se mueva más.\nPero quizá el inconveniente es que no todo el mundo vive lo bastante cerca del trabajo.\nPara algunos compañeros, una bici eléctrica simplemente no compensa.\n¿Y en tu caso? ¿Aprovecharías una oferta así?\n\nKandidat B:\nSí, probablemente sí.\nVivo no muy lejos de la empresa, así que para mí sería práctico.\nEn toda situación hay ventajas e inconvenientes.\nCreo que también depende del tiempo, de la distancia y de los carriles bici.\nAlgunos prefieren ir en coche o en tren.\n¿Y tú? ¿Te gusta ir en bici?\n\nKandidat A:\nSí, la verdad es que sí.\nSobre todo en primavera y en verano apetece mucho.\nY con una bici eléctrica, los trayectos más largos tampoco son problema.\n¿Y en vuestro caso? ¿Vienen muchos compañeros al trabajo en bici?\n\nKandidat B:\nSí, algunos sí.\nSobre todo con buen tiempo se ven muchas bicis en el aparcamiento.\nCreo que este tipo de ofertas son una buena idea, porque al final se benefician tanto los empleados como la empresa.\nPero, claro, cada uno tiene que decidir si encaja en su día a día.\n¿Tú cómo lo ves? ¿Debería la empresa ofrecer aún más iniciativas de este tipo?\n\nKandidat A:\nSí, ¿por qué no?\nQuizá también subvenciones para el deporte o el Deutschlandticket.\nEso seguro que haría mucha ilusión a muchos empleados.\nBueno, ha estado bien charlar un rato sobre esto, pero creo que nuestra pausa se acaba ya.\nDeberíamos ir volviendo poco a poco al trabajo."
+    }
+  }
+}

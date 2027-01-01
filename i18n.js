@@ -100,6 +100,15 @@ window.DV_I18N = {
     'exercise.done': 'Erledigt',
     'exercise.sourceLink': 'Auf der Original-Website ansehen',
 
+    'translation.help': 'Übersetzungshilfe',
+    'translation.languageAria': 'Sprache der Übersetzung',
+    'translation.langEs': 'Spanisch',
+    'translation.langUk': 'Ukrainisch',
+    'translation.showTask': 'Aufgabe übersetzen',
+    'translation.hideTask': 'Übersetzung ausblenden',
+    'translation.translateTranscript': 'Transkription übersetzen',
+    'translation.showTranscriptDe': 'Auf Deutsch anzeigen',
+
     'quiz.check': 'Prüfen',
     'quiz.solution': 'Lösung zeigen',
     'quiz.solutionLabel': 'Lösung',
@@ -233,6 +242,15 @@ window.DV_I18N = {
     'exercise.done': 'Completado',
     'exercise.sourceLink': 'Ver en la web original',
 
+    'translation.help': 'Ayuda de traducción',
+    'translation.languageAria': 'Idioma de la traducción',
+    'translation.langEs': 'Español',
+    'translation.langUk': 'Ucraniano',
+    'translation.showTask': 'Traducir enunciado',
+    'translation.hideTask': 'Ocultar traducción',
+    'translation.translateTranscript': 'Traducir transcripción',
+    'translation.showTranscriptDe': 'Volver al alemán',
+
     'quiz.check': 'Comprobar',
     'quiz.solution': 'Ver solución',
     'quiz.solutionLabel': 'Solución',
@@ -365,6 +383,15 @@ window.DV_I18N = {
     'exercise.transcriptHide': 'Сховати транскрипцію',
     'exercise.done': 'Виконано',
     'exercise.sourceLink': 'Переглянути на оригінальному сайті',
+
+    'translation.help': 'Довідка з перекладу',
+    'translation.languageAria': 'Мова перекладу',
+    'translation.langEs': 'Іспанська',
+    'translation.langUk': 'Українська',
+    'translation.showTask': 'Перекласти завдання',
+    'translation.hideTask': 'Сховати переклад',
+    'translation.translateTranscript': 'Перекласти транскрипцію',
+    'translation.showTranscriptDe': 'Показати німецькою',
 
     'quiz.check': 'Перевірити',
     'quiz.solution': 'Показати розв’язок',

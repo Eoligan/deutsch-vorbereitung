@@ -16,7 +16,7 @@ Web estática en modo oscuro para preparar la prueba **B2 Beruf** con ejercicios
 
 En total, **2 153 ejercicios**.
 
-La interfaz está **en alemán por defecto** y se puede cambiar al instante a **español** o **ucraniano** con las banderas de la cabecera. Los enunciados, audios y transcripciones de los ejercicios se muestran siempre en alemán.
+La interfaz está **en alemán por defecto** y se puede cambiar al instante a **español** o **ucraniano** con las banderas de la cabecera. Los enunciados, audios y transcripciones de los ejercicios se muestran siempre en alemán; en **Sprechen Teil 2 (Diskussion)** y **Teil 3 (Problemlösung)** hay además una ayuda opcional de traducción al español o al ucraniano, independiente del idioma de la interfaz.
 
 Incluye:
 
@@ -47,7 +47,10 @@ deutsch-vorbereitung/
 ├── app.js                  # Router por hash, vistas, detalle interactivo, salto rápido e idioma
 ├── favicon.svg
 ├── data/
-│   └── ejercicios.json     # Datos generados por el scraper
+│   ├── ejercicios.json     # Datos generados por el scraper
+│   └── traducciones/
+│       ├── es/             # Traducciones al español (diskussion.json, problemlosung.json)
+│       └── uk/             # Traducciones al ucraniano (diskussion.json, problemlosung.json)
 ├── scripts/
 │   ├── sources.mjs         # Fuentes configurables (grupo, tipo, parte, activar/desactivar)
 │   ├── parse.mjs           # Parser por tipo de modalidad y sanitizador de HTML
@@ -208,10 +211,34 @@ Comportamiento:
 - Los ejercicios de `wortschatz` tienen `id` con prefijo `wort-<n>` para no colisionar con los `id` numéricos de las demás modalidades; su `urlOriginal` es `https://deutsch-vorbereitung.com/<palabra>-wort-<n>.html`.
 - HTML sanitizado: solo se conservan `p`, `ul`, `ol`, `li`, `strong`, `em`, `br`, `h3`, `h4`, `u` y `blockquote`, sin atributos ni estilos inline. La única excepción son los `<span data-blank="N"></span>` de `sprachbausteine` en `tareaHtml`.
 
+## Traducciones opcionales (Diskussion y Problemlösung)
+
+- Solo se traducen **Sprechen Teil 2 · Diskussion** y **Sprechen Teil 3 · Problemlösung**; Präsentation y Wortschatz no tienen controles de traducción.
+- Los controles se cargan de forma perezosa desde `data/traducciones/<idioma>/<categoria>.json` (`es`/`uk`, `diskussion`/`problemlosung`). Si un ejercicio no está en el archivo, no se muestran controles.
+- **Diskussion**: el enunciado alemán conserva solo el texto de la tarea (sin el `<h3>Aufgabe</h3>` ni la instrucción duplicada; la instrucción aparece una vez junto a *Erledigt*). El panel de traducción muestra debajo solo el enunciado traducido. **Problemlösung**: se traduce el bloque completo del enunciado.
+- El selector **ES / UA** está dentro del panel de traducción del enunciado; al traducir la transcripción aparece también un mini selector ES / UA en `.transcript-tools`. El idioma de traducción se guarda en `localStorage` con la clave `dv-traduccion-idioma-v1` (`es` por defecto, o `uk`) y es independiente de `dv-idioma-v1` (idioma de la interfaz).
+- Formato de los JSON de traducción:
+
+```jsonc
+{
+  "idioma": "es",
+  "categoria": "diskussion",
+  "ejercicios": {
+    "14970": {
+      "tareaHtml": "<p>He oído que…</p>"
+    }
+  }
+}
+```
+
+- `tareaHtml` es obligatorio; `transcripcion` es opcional (solo está en los ejercicios del piloto). Si falta `transcripcion`, la interfaz no muestra el botón de traducir la transcripción.
+- `scripts/verify.mjs` valida cobertura, HTML, que `tareaHtml` de Diskussion no incluya `<h3>`, y que las transcripciones, si existen, conserven las etiquetas `Kandidat A:` / `Kandidat B:`.
+
 ## Progreso e idioma
 
 - El progreso se guarda en `localStorage` con la clave `dv-completados-v1` (un objeto `{ "14970": true }`). Es por navegador: tu progreso y el de tu compañero son independientes.
 - El idioma de la interfaz se guarda en `localStorage` con la clave `dv-idioma-v1` (`de`, `es` o `uk`). Si no hay preferencia guardada, se usa alemán. Los textos de la interfaz están en `i18n.js` (`window.DV_I18N` y `window.DV_PLURAL`).
+- El idioma de la ayuda de traducción se guarda aparte en `dv-traduccion-idioma-v1` (`es` o `uk`, por defecto `es`).
 - Al cambiar de idioma se conservan la búsqueda, el filtro activo y la tarjeta desplegada.
 
 ## Interfaz

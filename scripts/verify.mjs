@@ -9,6 +9,9 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DATA_FILE = path.join(ROOT, 'data', 'ejercicios.json');
+const TRADUCCIONES_DIR = path.join(ROOT, 'data', 'traducciones');
+const IDIOMAS_TRADUCCION = ['es', 'uk'];
+const CATEGORIAS_TRADUCCION = ['diskussion', 'problemlosung'];
 
 const ESPERADOS = {
   praesentation: { total: 406, tipo: 'sprechen', grupo: 'sprechen' },
@@ -358,6 +361,127 @@ if (!muestra) {
   }
 }
 
+// Traducciones opcionales de Sprechen Teil 2 (Diskussion) y Teil 3 (Problemlösung).
+const porId = new Map(items.map((e) => [String(e.id), e]));
+const etiquetasTurno = (texto) =>
+  String(texto ?? '')
+    .split(/\r?\n/)
+    .map((linea) => linea.match(/^Kandidat(?:in)?\s+[A-Z0-9]+\s*:/)?.[0] ?? null)
+    .filter((x) => x !== null);
+const statsTraduccion = {};
+for (const idioma of IDIOMAS_TRADUCCION) {
+  for (const categoria of CATEGORIAS_TRADUCCION) {
+    const refBase = `traducciones/${idioma}/${categoria}`;
+    const ruta = path.join(TRADUCCIONES_DIR, idioma, `${categoria}.json`);
+    let bruto;
+    try {
+      bruto = await readFile(ruta, 'utf8');
+    } catch {
+      statsTraduccion[`${idioma}/${categoria}`] = 0;
+      aviso(`Traducciones: no existe ${refBase}.json (sin traducir todavía)`);
+      continue;
+    }
+    let archivo;
+    try {
+      archivo = JSON.parse(bruto);
+    } catch (err) {
+      error(`${refBase}.json: JSON inválido (${err.message})`);
+      statsTraduccion[`${idioma}/${categoria}`] = 0;
+      continue;
+    }
+    if (!archivo || typeof archivo !== 'object') {
+      error(`${refBase}.json: contenido inesperado`);
+      statsTraduccion[`${idioma}/${categoria}`] = 0;
+      continue;
+    }
+    if (archivo.idioma !== idioma) error(`${refBase}.json: idioma «${archivo.idioma}» no coincide con la carpeta`);
+    if (archivo.categoria !== categoria) error(`${refBase}.json: categoria «${archivo.categoria}» no coincide con el fichero`);
+    if (!archivo.ejercicios || typeof archivo.ejercicios !== 'object' || Array.isArray(archivo.ejercicios)) {
+      error(`${refBase}.json: falta el objeto «ejercicios»`);
+      statsTraduccion[`${idioma}/${categoria}`] = 0;
+      continue;
+    }
+    let total = 0;
+    for (const [id, tr] of Object.entries(archivo.ejercicios)) {
+      const ref = `${refBase} [${id}]`;
+      const aleman = porId.get(id);
+      if (!aleman) {
+        error(`${ref}: id inexistente en data/ejercicios.json`);
+        continue;
+      }
+      if (aleman.categoria !== categoria) {
+        error(`${ref}: el ejercicio pertenece a «${aleman.categoria}», no a «${categoria}»`);
+      }
+      if (aleman.tipo !== 'sprechen') {
+        error(`${ref}: las traducciones solo aplican a ejercicios sprechen`);
+      }
+      if (!tr || typeof tr !== 'object' || Array.isArray(tr)) {
+        error(`${ref}: traducción inválida`);
+        continue;
+      }
+      total += 1;
+      if (typeof tr.tareaHtml !== 'string' || !tr.tareaHtml.trim()) {
+        error(`${ref}: falta o está vacío «tareaHtml»`);
+      }
+      if (tr.transcripcion !== undefined && (typeof tr.transcripcion !== 'string' || !tr.transcripcion.trim())) {
+        error(`${ref}: «transcripcion» presente pero vacía o no es texto`);
+      }
+      if (typeof tr.tareaHtml === 'string') {
+        if (!aleman.tareaHtml) {
+          aviso(`${ref}: hay tareaHtml traducida pero el alemán no tiene`);
+        } else {
+          validarHtml(tr.tareaHtml, ref, 'tareaHtml (traducción)');
+          let alemanBase = aleman.tareaHtml;
+          if (aleman.categoria === 'diskussion' && aleman.instruccion) {
+            alemanBase = alemanBase
+              .replace(/^<h3>[^<]*<\/h3>\s*/i, '')
+              .replace(/^<p>[\s\S]*?<\/p>\s*/i, '');
+          }
+          if (aleman.categoria === 'diskussion' && /<h3/i.test(tr.tareaHtml)) {
+            error(`${ref}: en Diskussion tareaHtml solo debe traducir el enunciado (sin <h3>)`);
+          }
+          if (tr.tareaHtml.trim() === aleman.tareaHtml.trim() || tr.tareaHtml.trim() === alemanBase.trim()) {
+            error(`${ref}: tareaHtml parece sin traducir`);
+          }
+          const ratio = tr.tareaHtml.length / Math.max(1, alemanBase.length);
+          if (ratio < 0.4 || ratio > 2.5) {
+            aviso(`${ref}: longitud de tareaHtml traducida sospechosa (ratio ${ratio.toFixed(2)})`);
+          }
+        }
+      }
+      if (typeof tr.transcripcion === 'string' && typeof aleman.transcripcion === 'string') {
+        if (tr.transcripcion.trim() === aleman.transcripcion.trim()) {
+          error(`${ref}: la transcripción parece sin traducir`);
+        }
+        const lineasDe = (t) => t.split(/\r?\n/).length;
+        const bloquesDe = (t) => t.split(/\r?\n\r?\n+/).filter((b) => b.trim()).length;
+        if (lineasDe(tr.transcripcion) !== lineasDe(aleman.transcripcion)) {
+          error(
+            `${ref}: líneas en transcripción traducida ${lineasDe(tr.transcripcion)} ≠ alemán ${lineasDe(aleman.transcripcion)}`,
+          );
+        }
+        const bloquesDeTrad = bloquesDe(tr.transcripcion);
+        const bloquesDeAleman = bloquesDe(aleman.transcripcion);
+        if (bloquesDeTrad !== bloquesDeAleman) {
+          error(`${ref}: bloques en transcripción traducida ${bloquesDeTrad} ≠ alemán ${bloquesDeAleman}`);
+        }
+        const etiquetasDeTrad = etiquetasTurno(tr.transcripcion).join('|');
+        const etiquetasDeAleman = etiquetasTurno(aleman.transcripcion).join('|');
+        if (etiquetasDeTrad !== etiquetasDeAleman) {
+          error(`${ref}: etiquetas de turno traducidas no coinciden con el alemán`);
+        }
+        const ratio = tr.transcripcion.length / Math.max(1, aleman.transcripcion.length);
+        if (ratio < 0.5) error(`${ref}: transcripción traducida demasiado corta (ratio ${ratio.toFixed(2)})`);
+        else if (ratio > 2.5) aviso(`${ref}: transcripción traducida muy larga (ratio ${ratio.toFixed(2)})`);
+      }
+    }
+    statsTraduccion[`${idioma}/${categoria}`] = total;
+    const esperadosCat = porCategoria[categoria] ?? 0;
+    if (total > esperadosCat) error(`${refBase}.json: más traducciones (${total}) que ejercicios (${esperadosCat})`);
+    else if (total < esperadosCat) aviso(`${refBase}.json: cobertura parcial ${total}/${esperadosCat}`);
+  }
+}
+
 const nombreAncho = Math.max(...Object.keys(ESPERADOS).map((k) => k.length));
 console.log(`Ejercicios: ${items.length} / ${TOTAL_ESPERADO}`);
 for (const [cat, cfg] of Object.entries(ESPERADOS)) {
@@ -371,6 +495,8 @@ console.log(
 );
 console.log(`IDs duplicados: ${dupIds.length} · URLs duplicadas: ${dupUrls.length}`);
 console.log(`Muestra 14970 (E-Bike): ${muestra ? 'presente' : 'NO ENCONTRADA'}`);
+const resumenTrad = Object.entries(statsTraduccion).map(([k, n]) => `${k} ${n}`).join(' · ');
+console.log(`Traducciones: ${resumenTrad || 'ninguna'}`);
 
 const catsSinSol = Object.entries(sinSolucionPorTipo);
 if (catsSinSol.length) {

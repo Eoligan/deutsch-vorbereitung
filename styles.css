@@ -1377,12 +1377,53 @@ a.part-card:hover .part-arrow {
 
 .exercise-body-top {
   display: flex;
-  justify-content: flex-end;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 16px;
+  flex-wrap: wrap;
   margin-bottom: 12px;
+}
+
+.exercise-body-top .done-toggle {
+  margin-left: auto;
+}
+
+.exercise-body-top .exercise-instruction {
+  margin: 0;
+  flex: 1 1 420px;
+  width: auto;
+  max-width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.025);
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.exercise-body-top .exercise-instruction.is-compact {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 1 auto;
+  min-height: 36px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
 }
 
 .exercise-body .task-text {
   font-size: 1.08rem;
+}
+
+.exercise-body .task-text.sprechen-prompt {
+  color: var(--text);
+  font-size: 1.2rem;
+  font-weight: 500;
+  line-height: 1.55;
 }
 
 .exercise-body .exercise-actions {
@@ -2421,6 +2462,20 @@ a.part-card:hover .part-arrow {
     font-size: 1.01rem;
   }
 
+  .exercise-body .task-text.sprechen-prompt {
+    font-size: 1.08rem;
+  }
+
+  .exercise-body-top .exercise-instruction {
+    font-size: 0.78rem;
+    padding: 7px 10px;
+  }
+
+  .exercise-body-top .exercise-instruction.is-compact {
+    font-size: 0.7rem;
+    padding: 5px 11px;
+  }
+
   .done-toggle {
     min-height: 36px;
     padding: 6px 11px 6px 7px;
@@ -3161,6 +3216,92 @@ a.part-card:hover .part-arrow {
   font-size: 1rem;
   font-weight: 600;
   color: var(--text);
+}
+
+/* Traducciones (ayuda opcional en Diskussion y Problemlösung) */
+.translation-task-btn[hidden],
+.task-translation[hidden],
+.transcript-tools[hidden],
+.transcript-translate-btn[hidden],
+.transcript-langs[hidden] {
+  display: none !important;
+}
+
+.translation-langs {
+  display: inline-flex;
+  gap: 4px;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.translation-lang {
+  padding: 4px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-soft);
+  font: inherit;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.translation-lang:hover {
+  color: var(--text);
+}
+
+.translation-lang.is-active {
+  background: var(--accent);
+  color: #1a0c06;
+}
+
+.translation-lang:focus-visible,
+.translation-task-btn:focus-visible,
+.transcript-translate-btn:focus-visible {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: 2px;
+}
+
+.translation-task-btn,
+.transcript-translate-btn {
+  padding: 5px 12px;
+  font-size: 0.76rem;
+}
+
+.task-translation-tools {
+  margin-top: 10px;
+}
+
+.task-translation {
+  margin-top: 10px;
+  padding: 14px 16px;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 12px 12px 0;
+  background: var(--accent-soft);
+  color: var(--text-soft);
+}
+
+.translation-panel-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.task-translation .task-text {
+  font-size: 1rem;
+}
+
+.transcript-tools {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
 }
 
 @media (max-width: 760px) {
