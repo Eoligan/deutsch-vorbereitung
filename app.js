@@ -19,11 +19,32 @@
     spark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/><path d="M19 16l.7 2.3L22 19l-2.3.7L19 22l-.7-2.3L16 19l2.3-.7L19 16z"/></svg>',
     jump: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5v9a2 2 0 0 0 2 2h12"/><path d="M15 12l4 4-4 4"/></svg>',
     arrowUp: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M6 11l6-6 6 6"/></svg>',
+    book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.3 5 8 4.2 4 4.5v14c4-.3 6.3.5 8 2 1.7-1.5 4-2.3 8-2v-14c-4-.3-6.3.5-8 2z"/><path d="M12 6.5v14"/></svg>',
+    headphones: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="2"/><rect x="17" y="14" width="4" height="6" rx="2"/></svg>',
+    pen: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>',
+    notes: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 12h7"/><path d="M9 16h7"/></svg>',
+    puzzle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6v2.2a1.8 1.8 0 1 0 3.6 0H20v5.4h-2.2a1.8 1.8 0 1 0 0 3.6H20V20H4v-4.8h2.2a1.8 1.8 0 1 0 0-3.6H4V4h5z"/></svg>',
+    feather: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4c-6 0-12 6-12 12v4"/><path d="M8 16c4 0 8-4 8-8"/><path d="M4 20l6-6"/></svg>',
+    star: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9L12 2.5z"/></svg>',
   };
 
+  // Modalidades (partes de la prueba B2 Beruf). «Sprechen» es la favorita.
+  const GRUPOS = [
+    { id: 'sprechen', titulo: 'Sprechen', icon: 'mic', key: 'group.sprechen.desc', hub: true, favorito: true },
+    { id: 'lesen', titulo: 'Lesen', icon: 'book', key: 'group.lesen.desc', hub: true },
+    { id: 'hoeren', titulo: 'Hören', icon: 'headphones', key: 'group.hoeren.desc', hub: true },
+    { id: 'lesen-schreiben', titulo: 'Lesen und Schreiben', icon: 'pen', key: 'group.lesen-schreiben.desc', hub: false },
+    { id: 'hoeren-schreiben', titulo: 'Hören und Schreiben', icon: 'notes', key: 'group.hoeren-schreiben.desc', hub: false },
+    { id: 'sprachbausteine', titulo: 'Sprachbausteine', icon: 'puzzle', key: 'group.sprachbausteine.desc', hub: true },
+    { id: 'schreiben', titulo: 'Schreiben', icon: 'feather', key: 'group.schreiben.desc', hub: false },
+  ];
+
   const PARTES = [
+    // Sprechen
     {
       id: 'praesentation',
+      grupo: 'sprechen',
+      tipo: 'sprechen',
       teil: 1,
       titulo: 'Präsentation',
       subtitulo: '',
@@ -34,6 +55,8 @@
     },
     {
       id: 'diskussion',
+      grupo: 'sprechen',
+      tipo: 'sprechen',
       teil: 2,
       titulo: 'Diskussion',
       subtitulo: '(Small Talk)',
@@ -44,6 +67,8 @@
     },
     {
       id: 'problemlosung',
+      grupo: 'sprechen',
+      tipo: 'sprechen',
       teil: 3,
       titulo: 'Problemlösung',
       subtitulo: '(Dialoge)',
@@ -51,6 +76,84 @@
       habilitada: true,
       descripcionKey: 'part.problemlosung.desc',
       duracionKey: 'part.duration4',
+    },
+    // Lesen
+    ...[1, 2, 3, 4].map((n) => ({
+      id: `lesen-${n}`,
+      grupo: 'lesen',
+      tipo: 'lesen',
+      teil: n,
+      titulo: 'Lesen',
+      subtitulo: `Teil ${n}`,
+      nombre: `Lesen Teil ${n}`,
+      habilitada: true,
+      descripcionKey: 'sec.lesen.desc',
+      duracionKey: null,
+    })),
+    // Hören
+    ...[1, 2, 3, 4].map((n) => ({
+      id: `hoeren-${n}`,
+      grupo: 'hoeren',
+      tipo: 'hoeren',
+      teil: n,
+      titulo: 'Hören',
+      subtitulo: `Teil ${n}`,
+      nombre: `Hören Teil ${n}`,
+      habilitada: true,
+      descripcionKey: 'sec.hoeren.desc',
+      duracionKey: null,
+    })),
+    // Lesen und Schreiben
+    {
+      id: 'lesen-schreiben',
+      grupo: 'lesen-schreiben',
+      tipo: 'lesen-schreiben',
+      teil: null,
+      titulo: 'Lesen und Schreiben',
+      subtitulo: '',
+      nombre: 'Lesen und Schreiben',
+      habilitada: true,
+      descripcionKey: 'sec.lesen-schreiben.desc',
+      duracionKey: null,
+    },
+    // Hören und Schreiben
+    {
+      id: 'hoeren-schreiben',
+      grupo: 'hoeren-schreiben',
+      tipo: 'hoeren-schreiben',
+      teil: null,
+      titulo: 'Hören und Schreiben',
+      subtitulo: '',
+      nombre: 'Hören und Schreiben',
+      habilitada: true,
+      descripcionKey: 'sec.hoeren-schreiben.desc',
+      duracionKey: null,
+    },
+    // Sprachbausteine
+    ...[1, 2].map((n) => ({
+      id: `sprachbausteine-${n}`,
+      grupo: 'sprachbausteine',
+      tipo: 'sprachbausteine',
+      teil: n,
+      titulo: 'Sprachbausteine',
+      subtitulo: `Teil ${n}`,
+      nombre: `Sprachbausteine Teil ${n}`,
+      habilitada: true,
+      descripcionKey: 'sec.sprachbausteine.desc',
+      duracionKey: null,
+    })),
+    // Schreiben
+    {
+      id: 'schreiben',
+      grupo: 'schreiben',
+      tipo: 'schreiben',
+      teil: null,
+      titulo: 'Schreiben',
+      subtitulo: '',
+      nombre: 'Schreiben',
+      habilitada: true,
+      descripcionKey: 'sec.schreiben.desc',
+      duracionKey: null,
     },
   ];
 
@@ -219,13 +322,35 @@
     return n;
   }
 
+  function getGrupo(id) {
+    return GRUPOS.find((g) => g.id === id) ?? null;
+  }
+
+  function getPartesGrupo(grupoId, { incluirDeshabilitadas = false } = {}) {
+    return PARTES.filter((p) => p.grupo === grupoId && (incluirDeshabilitadas || p.habilitada));
+  }
+
+  function getGrupoDeParte(parte) {
+    return parte ? getGrupo(parte.grupo) : null;
+  }
+
+  function getGlobalGrupo(grupoId) {
+    let total = 0;
+    let done = 0;
+    for (const parte of getPartesGrupo(grupoId)) {
+      total += getTotalCategoria(parte.id);
+      done += getCompletadosCategoria(parte.id);
+    }
+    return { total, done };
+  }
+
   function getGlobal() {
     let total = 0;
     let done = 0;
-    for (const parte of PARTES) {
-      if (!parte.habilitada) continue;
-      total += getTotalCategoria(parte.id);
-      done += getCompletadosCategoria(parte.id);
+    for (const grupo of GRUPOS) {
+      const g = getGlobalGrupo(grupo.id);
+      total += g.total;
+      done += g.done;
     }
     return { total, done };
   }
@@ -331,12 +456,34 @@
     </section>`;
   }
 
+  function modalityMiniHtml(grupo, indice) {
+    const { total, done } = getGlobalGrupo(grupo.id);
+    const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+    return `<a class="modality-mini" href="#/${escapeHtml(grupo.id)}" style="--delay:${indice * 60}ms">
+      <span class="modality-mini-icon" aria-hidden="true">${ICONS[grupo.icon] ?? ICONS.book}</span>
+      <span class="modality-mini-body">
+        <span class="modality-mini-top">
+          <span class="modality-mini-title">${escapeHtml(grupo.titulo)}</span>
+          <span class="modality-mini-count">${escapeHtml(pluralEjercicios(total))}</span>
+        </span>
+        <span class="modality-mini-desc">${escapeHtml(t(grupo.key))}</span>
+        <span class="modality-mini-progress">
+          ${progressTrackHtml(done, total, t('progress.sectionAria', { name: grupo.titulo }))}
+          <span class="modality-mini-pct">${done} / ${total} · ${pct}%</span>
+        </span>
+      </span>
+      <span class="modality-mini-arrow" aria-hidden="true">${ICONS.arrowRight}</span>
+    </a>`;
+  }
+
   function homeViewHtml() {
-    const { total, done } = getGlobal();
+    const sprechen = getGlobalGrupo('sprechen');
+    const { total, done } = sprechen;
     const pct = total > 0 ? Math.round((done / total) * 100) : 0;
     const barras = BARRAS_HOME.map(
       (h, i) => `<span style="--h:${h}%;--d:${(i * 0.09).toFixed(2)}s"></span>`,
     ).join('');
+    const otros = GRUPOS.filter((g) => g.id !== 'sprechen');
 
     return `<section class="view home-view">
       <div class="hero">
@@ -345,11 +492,11 @@
         <p class="hero-sub">${escapeHtml(t('home.sub'))}</p>
       </div>
 
-      <a class="modality-card" href="#/sprechen" aria-label="${escapeHtml(t('home.modalityAria'))}">
+      <a class="modality-card is-favorite" href="#/sprechen" aria-label="${escapeHtml(t('home.modalityAria'))}">
         <span class="modality-bars" aria-hidden="true">${barras}</span>
         <span class="modality-icon" aria-hidden="true">${ICONS.mic}</span>
         <span class="modality-body">
-          <span class="modality-kicker">${escapeHtml(t('home.kicker'))}</span>
+          <span class="modality-kicker"><span class="favorite-star" aria-hidden="true">${ICONS.star}</span>${escapeHtml(t('home.favorite'))} · ${escapeHtml(t('home.kicker'))}</span>
           <span class="modality-title">Sprechen</span>
           <span class="modality-desc">${escapeHtml(t('home.modalityDesc', { cantidad: pluralEjercicios(total) }))}</span>
           <span class="modality-progress">
@@ -357,7 +504,7 @@
               <span>${escapeHtml(t('progress.doneHead', { done, total }))}</span>
               <span>${pct}%</span>
             </span>
-            ${progressTrackHtml(done, total, t('progress.globalAria'))}
+            ${progressTrackHtml(done, total, t('progress.globalAria', { name: 'Sprechen' }))}
           </span>
         </span>
         <span class="modality-cta">
@@ -365,6 +512,14 @@
           <span class="cta-arrow" aria-hidden="true">${ICONS.arrowRight}</span>
         </span>
       </a>
+
+      <div class="others-head">
+        <h2>${escapeHtml(t('home.othersTitle'))}</h2>
+        <p>${escapeHtml(t('home.othersSub'))}</p>
+      </div>
+      <div class="modalities-grid">
+        ${otros.map((g, i) => modalityMiniHtml(g, i)).join('')}
+      </div>
 
       <p class="home-note">${escapeHtml(t('home.note'))}</p>
     </section>`;
@@ -393,9 +548,9 @@
     const done = getCompletadosCategoria(parte.id);
     const pct = total > 0 ? Math.round((done / total) * 100) : 0;
 
-    return `<a class="part-card" href="#/sprechen/${parte.id}" style="--delay:${indice * 70}ms">
+    return `<a class="part-card" href="#/${escapeHtml(parte.grupo)}/${escapeHtml(parte.id)}" style="--delay:${indice * 70}ms">
       <div class="part-top">
-        <span class="part-teil">${escapeHtml(t('part.teil', { n: parte.teil }))}</span>
+        <span class="part-teil">${escapeHtml(parte.teil ? t('part.teil', { n: parte.teil }) : t('part.practice'))}</span>
         <span class="part-badge">${escapeHtml(pluralEjercicios(total))}</span>
       </div>
       <div class="part-main">
@@ -418,38 +573,47 @@
     </a>`;
   }
 
-  function sprechenViewHtml() {
-    return `<section class="view sprechen-view">
+  function grupoViewHtml(grupo) {
+    const esSprechen = grupo.id === 'sprechen';
+    const secciones = getPartesGrupo(grupo.id, { incluirDeshabilitadas: esSprechen });
+    const sub = esSprechen ? t('sprechen.sub') : t(grupo.key);
+    const tip = esSprechen
+      ? `<aside class="tip-panel">
+          <span class="tip-icon" aria-hidden="true">${ICONS.spark}</span>
+          <div>
+            <h2>${escapeHtml(t('sprechen.tipTitle'))}</h2>
+            <p>${escapeHtml(t('sprechen.tipBody'))}</p>
+          </div>
+        </aside>`
+      : '';
+    return `<section class="view sprechen-view" data-grupo="${escapeHtml(grupo.id)}">
       <header class="view-head">
         <p class="eyebrow">${escapeHtml(t('home.eyebrow'))}</p>
-        <h1>Sprechen</h1>
-        <p class="view-sub">${escapeHtml(t('sprechen.sub'))}</p>
+        <h1>${escapeHtml(grupo.titulo)}</h1>
+        <p class="view-sub">${escapeHtml(sub)}</p>
       </header>
       <div class="parts-grid">
-        ${PARTES.map((parte, i) => parteCardHtml(parte, i)).join('')}
+        ${secciones.map((parte, i) => parteCardHtml(parte, i)).join('')}
       </div>
-      <aside class="tip-panel">
-        <span class="tip-icon" aria-hidden="true">${ICONS.spark}</span>
-        <div>
-          <h2>${escapeHtml(t('sprechen.tipTitle'))}</h2>
-          <p>${escapeHtml(t('sprechen.tipBody'))}</p>
-        </div>
-      </aside>
+      ${tip}
     </section>`;
   }
 
   function seccionViewHtml(parte) {
     const total = getTotalCategoria(parte.id);
     const done = getCompletadosCategoria(parte.id);
-    const pendientes = Math.max(0, total - done);
     const items = getLista(parte.id).length;
     const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+    const grupo = getGrupoDeParte(parte);
+    const eyebrow = parte.teil && grupo
+      ? t('section.eyebrow', { grupo: grupo.titulo, teil: t('part.teil', { n: parte.teil }) })
+      : grupo?.titulo ?? parte.titulo;
 
     return `<section class="view section-view" data-categoria="${parte.id}">
       <header class="section-head">
         <div class="section-heading">
-          <p class="eyebrow">${escapeHtml(t('section.eyebrow', { teil: t('part.teil', { n: parte.teil }) }))}</p>
-          <h1>${escapeHtml(parte.titulo)} <span class="title-soft">${escapeHtml(parte.subtitulo)}</span></h1>
+          <p class="eyebrow">${escapeHtml(eyebrow)}</p>
+          <h1>${escapeHtml(parte.titulo)}${parte.subtitulo ? ` <span class="title-soft">${escapeHtml(parte.subtitulo)}</span>` : ''}</h1>
           <p class="view-sub">${escapeHtml(t(parte.descripcionKey))}</p>
         </div>
         <div class="progress-card">
@@ -515,24 +679,173 @@
     </section>`;
   }
 
+  function audioWrapHtml(ej) {
+    if (!ej.audioUrl) return '';
+    return `<div class="audio-wrap">
+      <audio controls preload="none" src="${escapeHtml(ej.audioUrl)}" aria-label="${escapeHtml(t('exercise.audioAria', { title: ej.titulo }))}"></audio>
+      <p class="audio-error">${escapeHtml(t('exercise.audioError'))} <a href="${escapeHtml(ej.audioUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t('exercise.audioOpen'))}</a></p>
+    </div>`;
+  }
+
+  function audioHtml(ej) {
+    return ej.audioUrl
+      ? audioWrapHtml(ej)
+      : `<span class="no-audio">${escapeHtml(t('exercise.noAudio'))}</span>`;
+  }
+
+  function transcriptHtml(ej) {
+    if (!ej.transcripcion) return '';
+    return `<details class="transcript" data-transcript>
+      <summary>
+        <span class="summary-text"><span class="when-closed">${escapeHtml(t('exercise.transcriptShow'))}</span><span class="when-open">${escapeHtml(t('exercise.transcriptHide'))}</span></span>
+        ${ICONS.chevron}
+      </summary>
+      <div class="transcript-body" data-transcript-body></div>
+    </details>`;
+  }
+
+  function labelOpcion(op) {
+    if (!op) return '';
+    if (op.texto && op.etiqueta) return `${op.etiqueta}) ${op.texto}`;
+    return op.texto || op.etiqueta || '';
+  }
+
+  function escaparRegex(texto) {
+    return String(texto).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  }
+
+  function preguntasHtml(ej, id) {
+    if (!Array.isArray(ej.preguntas) || ej.preguntas.length === 0) return '';
+    const safeId = escapeHtml(String(id));
+    const items = ej.preguntas.map((p, qi) => {
+      const num = escapeHtml(p.numero ?? String(qi + 1));
+      const name = `q_${safeId}_${qi}`;
+      const aria = escapeHtml(t('quiz.questionAria', { n: p.numero ?? qi + 1 }));
+      let control = '';
+      if (p.tipo === 'radio') {
+        control = `<div class="quiz-options" role="radiogroup" aria-label="${aria}">${(p.opciones ?? [])
+          .map((op, oi) => {
+            const key = op.etiqueta
+              ? `<span class="opt-key" aria-hidden="true">${escapeHtml(op.etiqueta)}</span>`
+              : '';
+            return `<label class="quiz-option" data-option-index="${oi}">
+              <input type="radio" name="${name}" value="${oi}">
+              <span class="quiz-radio" aria-hidden="true"></span>
+              ${key}
+              <span class="opt-text">${escapeHtml(op.texto ?? '')}</span>
+            </label>`;
+          })
+          .join('')}</div>`;
+      } else if (p.tipo === 'textarea') {
+        control = `<textarea class="quiz-textarea" data-quiz-input rows="4" placeholder="${escapeHtml(t('quiz.answerPlaceholder'))}" aria-label="${aria}"></textarea>`;
+      } else {
+        control = `<input type="text" class="quiz-text-input" data-quiz-input placeholder="${escapeHtml(t('quiz.answerPlaceholder'))}" aria-label="${aria}" autocomplete="off">`;
+      }
+
+      const tieneSol = p.tipo === 'radio' && Number.isInteger(p.solucion);
+      const soloExplicacion = p.tipo === 'radio' && !tieneSol && Boolean(p.explicacionHtml);
+      const botonSolucion = tieneSol
+        ? `<button type="button" class="quiz-btn quiz-btn-ghost" data-quiz-solution>${escapeHtml(t('quiz.solution'))}</button>`
+        : soloExplicacion
+          ? `<button type="button" class="quiz-btn quiz-btn-ghost" data-quiz-solution>${escapeHtml(t('quiz.explanation'))}</button>`
+          : '';
+      return `<div class="quiz-question" data-question-index="${qi}" data-solucion="${tieneSol ? p.solucion : ''}">
+        <div class="quiz-question-head">
+          <span class="quiz-num" aria-hidden="true">${num}</span>
+          <div class="quiz-enunciado">${p.enunciadoHtml ?? ''}</div>
+        </div>
+        ${control}
+        <div class="quiz-actions">
+          <button type="button" class="quiz-btn" data-quiz-check>${escapeHtml(t('quiz.check'))}</button>
+          ${botonSolucion}
+        </div>
+        <div class="quiz-feedback" data-quiz-feedback hidden></div>
+        ${p.explicacionHtml ? `<div class="quiz-explanation" data-quiz-explanation hidden><h4>${escapeHtml(t('quiz.explanation'))}</h4><div class="quiz-explanation-body">${p.explicacionHtml}</div></div>` : ''}
+      </div>`;
+    }).join('');
+
+    return `<div class="quiz" data-quiz>${items}</div>`;
+  }
+
+  function sprachbausteineHtml(ej) {
+    let html = ej.tareaHtml ?? '';
+    for (let i = 0; i < (ej.huecos ?? []).length; i += 1) {
+      const h = ej.huecos[i];
+      const numero = String(h.numero ?? i + 1);
+      const options = [
+        '<option value="">…</option>',
+        ...(h.opciones ?? []).map((op, oi) => `<option value="${oi}">${escapeHtml(op)}</option>`),
+      ].join('');
+      const select = `<select class="blank-select" data-blank-select="${i}" aria-label="${escapeHtml(t('quiz.blank', { n: numero }))}">${options}</select>`;
+      html = html.replace(new RegExp(`<span data-blank="${escaparRegex(numero)}"></span>`, 'g'), select);
+    }
+
+    const bloques = (ej.huecos ?? [])
+      .map((h, i) =>
+        h.explicacionHtml
+          ? `<div class="quiz-explanation"><h4>${escapeHtml(t('quiz.blank', { n: h.numero ?? i + 1 }))}</h4><div class="quiz-explanation-body">${h.explicacionHtml}</div></div>`
+          : '',
+      )
+      .filter(Boolean);
+    const faltanExplicaciones = (ej.huecos ?? []).some((h) => !h.explicacionHtml);
+    if (ej.explicacionGeneralHtml && (!bloques.length || faltanExplicaciones)) {
+      bloques.push(`<div class="quiz-explanation"><h4>${escapeHtml(t('quiz.explanation'))}</h4><div class="quiz-explanation-body">${ej.explicacionGeneralHtml}</div></div>`);
+    }
+
+    return `<div class="task-text sb-text" data-sprachbausteine>${html}</div>
+      <div class="quiz-actions sb-actions">
+        <button type="button" class="quiz-btn" data-sb-check>${escapeHtml(t('quiz.check'))}</button>
+        <button type="button" class="quiz-btn quiz-btn-ghost" data-sb-solution>${escapeHtml(t('quiz.solution'))}</button>
+      </div>
+      <div class="quiz-feedback" data-sb-feedback hidden></div>
+      ${bloques.length ? `<div class="sb-explanations" data-sb-explanations hidden>${bloques.join('')}</div>` : ''}`;
+  }
+
+  function ejemploHtml(ej, { audio = false } = {}) {
+    if (!ej.ejemploHtml) return '';
+    return `<details class="example-block" data-example>
+      <summary>
+        <span class="summary-text"><span class="when-closed">${escapeHtml(t('example.show'))}</span><span class="when-open">${escapeHtml(t('example.hide'))}</span></span>
+        ${ICONS.chevron}
+      </summary>
+      <div class="example-body">
+        ${audio && ej.audioUrl ? `<div class="listening-audio">${audioWrapHtml(ej)}</div>` : ''}
+        ${ej.ejemploTitulo ? `<h3 class="example-title">${escapeHtml(ej.ejemploTitulo)}</h3>` : ''}
+        <div class="task-text example-content">${ej.ejemploHtml}</div>
+      </div>
+    </details>`;
+  }
+
   function contenidoDetalleHtml(ej, id, mostrarSiguiente = true) {
     const done = state.completed.has(String(id));
-    const audioHtml = ej.audioUrl
-      ? `<div class="audio-wrap">
-          <audio controls preload="none" src="${escapeHtml(ej.audioUrl)}" aria-label="${escapeHtml(t('exercise.audioAria', { title: ej.titulo }))}"></audio>
-          <p class="audio-error">${escapeHtml(t('exercise.audioError'))} <a href="${escapeHtml(ej.audioUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t('exercise.audioOpen'))}</a></p>
-        </div>`
-      : `<span class="no-audio">${escapeHtml(t('exercise.noAudio'))}</span>`;
-
-    const transcriptHtml = ej.transcripcion
-      ? `<details class="transcript" data-transcript>
-          <summary>
-            <span class="summary-text"><span class="when-closed">${escapeHtml(t('exercise.transcriptShow'))}</span><span class="when-open">${escapeHtml(t('exercise.transcriptHide'))}</span></span>
-            ${ICONS.chevron}
-          </summary>
-          <div class="transcript-body" data-transcript-body></div>
-        </details>`
+    const tipo = ej.tipo || 'sprechen';
+    const instruccion = ej.instruccion
+      ? `<p class="exercise-instruction">${escapeHtml(ej.instruccion)}</p>`
       : '';
+    let cuerpo = '';
+    let audioEnAcciones = false;
+
+    if (tipo === 'lesen') {
+      cuerpo = `<div class="task-text reading-text">${ej.tareaHtml ?? ''}</div>${preguntasHtml(ej, id)}`;
+    } else if (tipo === 'hoeren') {
+      cuerpo = `${ej.audioUrl ? `<div class="listening-audio">${audioWrapHtml(ej)}</div>` : ''}${preguntasHtml(ej, id)}`;
+    } else if (tipo === 'lesen-schreiben') {
+      cuerpo = `<div class="task-text reading-text">${ej.tareaHtml ?? ''}</div>${preguntasHtml(ej, id)}${ejemploHtml(ej)}`;
+    } else if (tipo === 'hoeren-schreiben') {
+      cuerpo = `${ej.audioUrl ? `<div class="listening-audio">${audioWrapHtml(ej)}</div>` : ''}${preguntasHtml(ej, id)}`;
+    } else if (tipo === 'sprachbausteine') {
+      cuerpo = sprachbausteineHtml(ej);
+    } else if (tipo === 'schreiben') {
+      cuerpo = `<div class="task-text">${ej.tareaHtml ?? ''}</div>`;
+      if (ej.ejemploHtml) cuerpo += ejemploHtml(ej, { audio: true });
+      else if (ej.audioUrl) cuerpo += `<div class="listening-audio">${audioWrapHtml(ej)}</div>`;
+    } else {
+      // Sprechen (y respaldo para datos antiguos).
+      cuerpo = `<div class="task-text">${ej.tareaHtml ?? ''}</div>`;
+      audioEnAcciones = true;
+    }
+
+    const audioAcciones = audioEnAcciones ? audioHtml(ej) : '';
 
     return `<div class="exercise-body-top">
         <label class="done-toggle${done ? ' is-checked' : ''}">
@@ -542,14 +855,14 @@
         </label>
       </div>
 
-      <div class="task-text">${ej.tareaHtml ?? ''}</div>
+      ${instruccion}
+      ${cuerpo}
+      ${transcriptHtml(ej)}
 
       <div class="exercise-actions">
-        ${audioHtml}
+        ${audioAcciones}
         <a class="source-link" href="${escapeHtml(ej.urlOriginal)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t('exercise.sourceLink'))} ${ICONS.external}</a>
       </div>
-
-      ${transcriptHtml}
 
       ${mostrarSiguiente ? `<div class="exercise-next"><button type="button" class="next-exercise-btn" data-next-exercise>${escapeHtml(t('exercise.next'))} ${ICONS.arrowRight}</button></div>` : ''}`;
   }
@@ -916,6 +1229,133 @@
     return frag;
   }
 
+  function manejarQuiz(btn) {
+    const q = btn.closest('.quiz-question');
+    const detail = btn.closest('[data-detail-for]');
+    const ej = detail ? state.ejerciciosPorId.get(detail.dataset.detailFor) : null;
+    if (!q || !ej) return;
+    const qi = Number(q.dataset.questionIndex);
+    const p = ej.preguntas?.[qi];
+    if (!p) return;
+
+    const fb = q.querySelector('[data-quiz-feedback]');
+    const exp = q.querySelector('[data-quiz-explanation]');
+    const labels = Array.from(q.querySelectorAll('.quiz-option'));
+    const sol = Number.isInteger(p.solucion) ? p.solucion : null;
+    const revelarExplicacion = () => {
+      if (exp) exp.hidden = false;
+    };
+    const mostrarFeedback = (clase, texto) => {
+      if (!fb) return;
+      fb.hidden = false;
+      fb.className = `quiz-feedback ${clase}`;
+      fb.textContent = texto;
+    };
+
+    const textoSinSolucion = () => t(p.explicacionHtml ? 'quiz.noStaticSolutionExplanation' : 'quiz.noStaticSolution');
+
+    if (btn.matches('[data-quiz-solution]')) {
+      if (sol === null) {
+        if (exp) {
+          revelarExplicacion();
+          mostrarFeedback('is-info', textoSinSolucion());
+        }
+        return;
+      }
+      labels.forEach((lab, i) => {
+        lab.classList.remove('is-wrong');
+        lab.classList.toggle('is-correct', i === sol);
+      });
+      mostrarFeedback('is-correct', `${t('quiz.solutionLabel')}: ${labelOpcion(p.opciones?.[sol])}`);
+      revelarExplicacion();
+      return;
+    }
+
+    if (p.tipo !== 'radio') {
+      mostrarFeedback('is-info', textoSinSolucion());
+      revelarExplicacion();
+      return;
+    }
+    if (sol === null) {
+      mostrarFeedback('is-info', textoSinSolucion());
+      revelarExplicacion();
+      return;
+    }
+    const selected = q.querySelector('input[type="radio"]:checked');
+    if (!selected) {
+      mostrarFeedback('is-info', t('quiz.selectOption'));
+      return;
+    }
+    const elegida = Number(selected.value);
+    labels.forEach((lab, i) => {
+      lab.classList.remove('is-correct', 'is-wrong');
+      if (i === sol) lab.classList.add('is-correct');
+      if (i === elegida && elegida !== sol) lab.classList.add('is-wrong');
+    });
+    if (elegida === sol) {
+      mostrarFeedback('is-correct', t('quiz.correct'));
+    } else {
+      mostrarFeedback('is-wrong', `${t('quiz.incorrect')} ${labelOpcion(p.opciones?.[sol])}`);
+    }
+    revelarExplicacion();
+  }
+
+  function manejarSprachbausteine(btn) {
+    const detail = btn.closest('[data-detail-for]');
+    const ej = detail ? state.ejerciciosPorId.get(detail.dataset.detailFor) : null;
+    if (!detail || !ej?.huecos) return;
+    const fb = detail.querySelector('[data-sb-feedback]');
+    const exps = detail.querySelector('[data-sb-explanations]');
+    const selects = Array.from(detail.querySelectorAll('[data-blank-select]'));
+    const huecos = ej.huecos;
+
+    if (btn.matches('[data-sb-solution]')) {
+      for (const sel of selects) {
+        const h = huecos[Number(sel.dataset.blankSelect)];
+        if (h && Number.isInteger(h.solucion)) {
+          sel.value = String(h.solucion);
+          sel.classList.remove('is-wrong');
+          sel.classList.add('is-correct');
+        }
+      }
+      if (fb) fb.hidden = true;
+      if (exps) exps.hidden = false;
+      return;
+    }
+
+    let faltan = false;
+    let correctas = 0;
+    let totalConSolucion = 0;
+    for (const sel of selects) {
+      const h = huecos[Number(sel.dataset.blankSelect)];
+      sel.classList.remove('is-correct', 'is-wrong');
+      if (!h || !Number.isInteger(h.solucion)) continue;
+      totalConSolucion += 1;
+      if (sel.value === '') {
+        faltan = true;
+        continue;
+      }
+      if (Number(sel.value) === h.solucion) {
+        sel.classList.add('is-correct');
+        correctas += 1;
+      } else {
+        sel.classList.add('is-wrong');
+      }
+    }
+    if (fb) {
+      if (faltan) {
+        fb.hidden = false;
+        fb.className = 'quiz-feedback is-info';
+        fb.textContent = t('quiz.fillAll');
+      } else if (totalConSolucion > 0) {
+        fb.hidden = false;
+        fb.className = `quiz-feedback ${correctas === totalConSolucion ? 'is-correct' : 'is-wrong'}`;
+        fb.textContent = t('quiz.correctCount', { correct: correctas, total: totalConSolucion });
+      }
+    }
+    if (exps) exps.hidden = false;
+  }
+
   function bindSeccion(app, ctx) {
     ctx.searchInput.addEventListener('input', () => {
       ctx.query = ctx.searchInput.value;
@@ -945,6 +1385,16 @@
     ctx.listEl.addEventListener('click', (event) => {
       if (event.target.closest('[data-reset-inline]')) {
         resetFiltros(ctx);
+        return;
+      }
+      const quizBtn = event.target.closest('[data-quiz-check], [data-quiz-solution]');
+      if (quizBtn) {
+        manejarQuiz(quizBtn);
+        return;
+      }
+      const sbBtn = event.target.closest('[data-sb-check], [data-sb-solution]');
+      if (sbBtn) {
+        manejarSprachbausteine(sbBtn);
         return;
       }
       const nextBtn = event.target.closest('[data-next-exercise]');
@@ -1063,12 +1513,21 @@
     const path = raw.split('?')[0].replace(/\/+$/, '') || '/';
 
     if (path === '/') return { name: 'home' };
-    if (path === '/sprechen') return { name: 'sprechen' };
 
-    const m = path.match(/^\/sprechen\/([a-z0-9-]+)$/);
-    if (m) {
-      const parte = PARTES.find((p) => p.id === m[1]);
-      if (parte && parte.habilitada) return { name: 'seccion', categoria: parte.id };
+    const segs = path.split('/').filter(Boolean);
+    if (segs.length === 1) {
+      const grupo = getGrupo(segs[0]);
+      if (!grupo) return { name: 'notfound' };
+      if (grupo.hub) return { name: 'grupo', grupo: grupo.id };
+      const secciones = getPartesGrupo(grupo.id);
+      if (secciones.length === 1) return { name: 'seccion', categoria: secciones[0].id };
+      return { name: 'grupo', grupo: grupo.id };
+    }
+
+    if (segs.length === 2) {
+      const grupo = getGrupo(segs[0]);
+      const parte = PARTES.find((p) => p.id === segs[1] && p.grupo === segs[0] && p.habilitada);
+      if (grupo && parte) return { name: 'seccion', categoria: parte.id };
     }
     return { name: 'notfound' };
   }
@@ -1079,12 +1538,27 @@
     const sep = '<span class="nav-sep" aria-hidden="true">›</span>';
     if (route.name === 'seccion') {
       const parte = PARTES.find((p) => p.id === route.categoria);
-      const label = parte ? parte.nombre : '';
-      nav.innerHTML = `<a href="#/sprechen" class="nav-link nav-parent">${escapeHtml(t('nav.sprechen'))}</a>${sep}<span class="nav-current" aria-current="page">${escapeHtml(label)}</span>`;
+      const grupo = getGrupoDeParte(parte);
+      if (!parte || !grupo) {
+        nav.innerHTML = '';
+        return;
+      }
+      const secciones = getPartesGrupo(grupo.id);
+      if (secciones.length > 1) {
+        nav.innerHTML = `<a href="#/${escapeHtml(grupo.id)}" class="nav-link nav-parent">${escapeHtml(grupo.titulo)}</a>${sep}<span class="nav-current" aria-current="page">${escapeHtml(parte.nombre)}</span>`;
+      } else {
+        nav.innerHTML = `<a href="#/${escapeHtml(grupo.id)}" class="nav-link is-active" aria-current="page">${escapeHtml(grupo.titulo)}</a>`;
+      }
       return;
     }
-    const activo = route.name === 'sprechen';
-    nav.innerHTML = `<a href="#/sprechen" class="nav-link${activo ? ' is-active' : ''}"${activo ? ' aria-current="page"' : ''}>${escapeHtml(t('nav.sprechen'))}</a>`;
+    if (route.name === 'grupo') {
+      const grupo = getGrupo(route.grupo);
+      const label = grupo ? grupo.titulo : '';
+      nav.innerHTML = `<a href="#/${escapeHtml(grupo?.id ?? '')}" class="nav-link is-active" aria-current="page">${escapeHtml(label)}</a>`;
+      return;
+    }
+    // Inicio: mantenemos Sprechen (favorito) como acceso directo.
+    nav.innerHTML = `<a href="#/sprechen" class="nav-link">${escapeHtml(t('nav.sprechen'))}</a>`;
   }
 
   let renderSeq = 0;
@@ -1130,10 +1604,17 @@
       return;
     }
 
-    if (route.name === 'sprechen') {
+    if (route.name === 'grupo') {
+      const grupo = getGrupo(route.grupo);
+      if (!grupo) {
+        state.ctxActual = null;
+        document.title = t('notfound.docTitle');
+        app.innerHTML = notFoundHtml();
+        return;
+      }
       state.ctxActual = null;
-      document.title = t('title.sprechen');
-      app.innerHTML = sprechenViewHtml();
+      document.title = t('title.grupo', { name: grupo.titulo });
+      app.innerHTML = grupoViewHtml(grupo);
       return;
     }
 

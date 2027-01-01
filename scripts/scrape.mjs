@@ -1,14 +1,14 @@
 #!/usr/bin/env node
 /**
- * Scraper educativo y respetuoso de los ejercicios de Sprechen (B2 Beruf)
- * de deutsch-vorbereitung.com.
+ * Scraper educativo y respetuoso de los ejercicios de B2 Beruf
+ * de deutsch-vorbereitung.com (Sprechen, Lesen, Hören, Schreiben …).
  *
  * Uso:
  *   node scripts/scrape.mjs                 # descarga lo que falte (usa caché)
  *   node scripts/scrape.mjs --limite=2      # máximo 2 ejercicios por categoría (para probar)
  *   node scripts/scrape.mjs --forzar        # ignora la caché de detalles y vuelve a descargar
  *   node scripts/scrape.mjs --forzar-lista  # ignora la caché de los listados
- *   node scripts/scrape.mjs --solo=diskussion
+ *   node scripts/scrape.mjs --solo=diskussion,lesen-1
  *
  * El script es secuencial, espera 2,5–3,5 s entre páginas, guarda el HTML en
  * caché y escribe data/ejercicios.json después de cada ejercicio. Si detecta
@@ -23,6 +23,7 @@ import { fileURLToPath } from 'node:url';
 // nuestras peticiones como bot.
 import { load as loadHtml } from 'cheerio/slim';
 import { FUENTES } from './sources.mjs';
+import { parseEjercicio } from './parse.mjs';
 
 // Preferir IPv4: algunas conexiones IPv6 reciben retos de Cloudflare con más frecuencia.
 setDefaultResultOrder('ipv4first');
@@ -190,204 +191,6 @@ function parseListado(html, fuente) {
   return ejercicios;
 }
 
-const TAGS_BLOQUE = new Set(['p', 'div', 'section', 'article', 'header', 'footer', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6']);
-const TAGS_PERMITIDOS = new Set(['p', 'ul', 'ol', 'li', 'strong', 'em', 'br']);
-const TAGS_A_ELIMINAR =
-  'script, style, noscript, svg, button, input, select, textarea, form, iframe, audio, video, [data-dialog-timer], .speaking-example, .speaking-timer, .timer, .speaking-controls';
-
-/**
- * Limpia el HTML de la tarea: conserva solo p, ul, ol, li, strong, em, br,
- * elimina atributos (incluidos estilos inline) y normaliza espacios.
- */
-function limpiarHtmlTarea($, contenedor) {
-  const clone = contenedor.clone();
-  clone.find(TAGS_A_ELIMINAR).remove();
-  clone.find('b').each((_, el) => {
-    el.tagName = 'strong';
-  });
-  clone.find('i').each((_, el) => {
-    el.tagName = 'em';
-  });
-
-  // Procesar de dentro hacia fuera para que las etiquetas internas ya estén limpias.
-  const elementos = clone.find('*').toArray().reverse();
-  for (const el of elementos) {
-    if (el.type !== 'tag') continue;
-    const tag = el.tagName.toLowerCase();
-    const $el = $(el);
-
-    // Quitar todos los atributos.
-    for (const attr of Object.keys(el.attribs ?? {})) $el.removeAttr(attr);
-
-    if (TAGS_PERMITIDOS.has(tag)) continue;
-
-    if (TAGS_BLOQUE.has(tag)) {
-      const tieneBloque = $el.children('p, ul, ol, div, section, li, h1, h2, h3, h4, h5, h6').length > 0;
-      if (tieneBloque) {
-        $el.replaceWith($el.contents());
-      } else {
-        el.tagName = 'p';
-      }
-    } else {
-      // span, a, u, small, etc. -> desenvolver conservando el texto.
-      $el.replaceWith($el.contents());
-    }
-  }
-
-  // Normalizar nodos de texto.
-  clone.find('*').addBack().contents().each((_, node) => {
-    if (node.type === 'text') {
-      node.data = node.data.replace(/\s+/g, ' ');
-      if (node.data.trim() === '' && node.parent?.tagName !== 'p' && node.parent?.tagName !== 'li') {
-        node.data = '';
-      }
-    }
-  });
-
-  // Quitar párrafos vacíos.
-  clone.find('p').each((_, el) => {
-    const $el = $(el);
-    if (norm($el.text()) === '' && $el.find('br').length === 0) $el.remove();
-  });
-
-  let html = (clone.html() ?? '').trim();
-  // Limpiar espacios al principio/final de párrafos y elementos de lista.
-  html = html
-    .replace(/<p>\s+/g, '<p>')
-    .replace(/\s+<\/p>/g, '</p>')
-    .replace(/<li>\s+/g, '<li>')
-    .replace(/\s+<\/li>/g, '</li>')
-    .replace(/\s*<br\s*\/?>\s*/g, '<br>');
-
-  // htmlparser2 serializa los umlauts como entidades numéricas (&#xf6;).
-  // Las convertimos a UTF-8 para que el JSON sea legible, sin tocar &lt; &gt; &amp;.
-  html = html.replace(/&#(x[0-9a-f]+|\d+);/gi, (match, code) => {
-    const cp = code[0].toLowerCase() === 'x' ? Number.parseInt(code.slice(1), 16) : Number.parseInt(code, 10);
-    if (!Number.isFinite(cp) || cp <= 0 || cp > 0x10ffff) return match;
-    const ch = String.fromCodePoint(cp);
-    return ch === '<' || ch === '>' || ch === '&' ? match : ch;
-  });
-
-  // Texto plano con separación entre párrafos y elementos de lista (para búsqueda).
-  const textoConCortes = html.replace(/<br\s*\/?>/gi, ' ').replace(/<\/(p|li|ul|ol)>/gi, ' ');
-  const texto = norm(loadHtml(`<div id="txt">${textoConCortes}</div>`)('#txt').text());
-
-  return { html, texto };
-}
-
-function extraerAudio($, urlOriginal) {
-  const candidatos = [];
-  $('audio source[src]').each((_, el) => candidatos.push($(el).attr('src')));
-  $('audio[src]').each((_, el) => candidatos.push($(el).attr('src')));
-
-  for (const src of candidatos) {
-    if (!src || src.startsWith('data:')) continue;
-    try {
-      return new URL(src, urlOriginal).href;
-    } catch {
-      /* siguiente */
-    }
-  }
-
-  // Respaldo: JSON-LD AudioObject.contentUrl
-  let desdeJsonLd = null;
-  $('script[type="application/ld+json"]').each((_, el) => {
-    if (desdeJsonLd) return;
-    try {
-      const data = JSON.parse($(el).text());
-      const visitar = (node) => {
-        if (!node || desdeJsonLd) return;
-        if (Array.isArray(node)) {
-          node.forEach(visitar);
-          return;
-        }
-        if (typeof node !== 'object') return;
-        const tipo = node['@type'];
-        const esAudio = tipo === 'AudioObject' || (Array.isArray(tipo) && tipo.includes('AudioObject'));
-        if (esAudio && typeof node.contentUrl === 'string') {
-          desdeJsonLd = node.contentUrl;
-          return;
-        }
-        Object.values(node).forEach(visitar);
-      };
-      visitar(data);
-    } catch {
-      /* JSON-LD inválido: ignorar */
-    }
-  });
-
-  if (desdeJsonLd) {
-    try {
-      return new URL(desdeJsonLd, urlOriginal).href;
-    } catch {
-      return null;
-    }
-  }
-  return null;
-}
-
-function extraerTranscripcion($) {
-  const $cont = $('.speaking-example__content').first();
-  if ($cont.length === 0) return null;
-
-  const rawHtml = $cont.html() ?? '';
-  const preparado = rawHtml
-    .replace(/<br\s*\/?>/gi, '\n')
-    .replace(/<\/(p|div|li|h[1-6])>/gi, '\n\n')
-    .replace(/<(p|div|li|h[1-6])(\s[^>]*)?>/gi, '\n');
-
-  const texto = loadHtml(`<div id="t">${preparado}</div>`)('#t').text();
-  const limpio = texto
-    .replace(/\r\n?/g, '\n')
-    .replace(/[ \t]+\n/g, '\n')
-    .replace(/\n[ \t]+/g, '\n')
-    .replace(/[ \t]{2,}/g, ' ')
-    .replace(/\n{3,}/g, '\n\n')
-    .trim();
-
-  return limpio || null;
-}
-
-function parseEjercicio(html, item, fuente) {
-  const $ = loadHtml(html);
-
-  const tituloPagina =
-    norm($('h1').first().text()) ||
-    norm($('meta[property="og:title"]').attr('content')) ||
-    item.titulo;
-
-  let $tarea = $('.task-card .writing-task-content').first();
-  if ($tarea.length === 0) $tarea = $('.writing-task-content').first();
-  if ($tarea.length === 0) $tarea = $('.task-card').first();
-
-  if ($tarea.length === 0) {
-    throw new Error(`No se encontró el contenedor de la tarea en ${item.url}`);
-  }
-
-  const instruccion = norm($tarea.find('.speaking-task-instruction').first().text()) || null;
-  const { html: tareaHtml, texto: tareaTexto } = limpiarHtmlTarea($, $tarea);
-
-  if (!tareaHtml || tareaTexto.length < 10) {
-    throw new Error(`La tarea extraída está vacía o es demasiado corta en ${item.url}`);
-  }
-
-  const audioUrl = extraerAudio($, item.url);
-  const transcripcion = extraerTranscripcion($);
-
-  return {
-    id: item.id,
-    numero: item.numero,
-    categoria: fuente.id,
-    titulo: tituloPagina || item.titulo,
-    instruccion,
-    tareaHtml,
-    tareaTexto,
-    audioUrl,
-    transcripcion,
-    urlOriginal: item.url,
-  };
-}
-
 function construirJson(fuentes, listados, mapa, metaPrevia = null) {
   const secciones = {};
   const ejercicios = [];
@@ -395,10 +198,11 @@ function construirJson(fuentes, listados, mapa, metaPrevia = null) {
   for (const fuente of fuentes) {
     const items = listados.get(fuente.id);
     if (items) {
-      // Fuente procesada en esta ejecución: respetamos el orden del listado.
       const presentes = items.map((it) => mapa.get(it.id)).filter(Boolean);
       secciones[fuente.id] = {
         id: fuente.id,
+        grupo: fuente.grupo,
+        tipo: fuente.tipo,
         parte: fuente.parte,
         titulo: fuente.titulo,
         total: items.length,
@@ -406,12 +210,13 @@ function construirJson(fuentes, listados, mapa, metaPrevia = null) {
       };
       ejercicios.push(...presentes);
     } else {
-      // Fuente no procesada (p. ej. --solo): conservamos lo ya guardado.
       const previa = metaPrevia?.secciones?.[fuente.id];
       const presentes = [...mapa.values()].filter((e) => e.categoria === fuente.id);
       if (!previa && presentes.length === 0) continue;
       secciones[fuente.id] = {
         id: fuente.id,
+        grupo: fuente.grupo,
+        tipo: fuente.tipo,
         parte: fuente.parte,
         titulo: fuente.titulo,
         total: previa?.total ?? presentes.length,
@@ -495,7 +300,7 @@ async function main() {
       const cacheKey = `detalle-${item.id}`;
       const enCache = !FORZAR && (await fileExists(cachePathFor(cacheKey)));
 
-      if (!enCache && (i > 0 || listados.size > 0)) {
+      if (!enCache) {
         // Pausa antes de cada descarga nueva para no saturar el servidor.
         await pausaEducada();
       }
@@ -506,11 +311,12 @@ async function main() {
       await guardarJson(fuentesParaMeta, listados, mapa, existente.meta);
 
       const prefijo = `[${fuente.id} ${String(i + 1).padStart(3)}/${String(todos.length).padStart(3)}]`;
-      const extras = [
-        ejercicio.audioUrl ? 'audio' : 'sin audio',
-        ejercicio.transcripcion ? 'transcripción' : 'sin transcripción',
-      ].join(', ');
-      console.log(`${prefijo} ${item.numero ?? item.id} · ${ejercicio.titulo} (${extras})`);
+      const extras = [];
+      if (ejercicio.audioUrl) extras.push('audio');
+      if (ejercicio.transcripcion) extras.push('transcripción');
+      if (ejercicio.preguntas) extras.push(`${ejercicio.preguntas.length} preguntas`);
+      if (ejercicio.huecos) extras.push(`${ejercicio.huecos.length} huecos`);
+      console.log(`${prefijo} ${item.numero ?? item.id} · ${ejercicio.titulo} (${extras.join(', ') || ejercicio.tipo})`);
     }
   }
 
