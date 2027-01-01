@@ -11,6 +11,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DATA_FILE = path.join(ROOT, 'data', 'ejercicios.json');
 
 const ESPERADOS = {
+  praesentation: { total: 406, tipo: 'sprechen', grupo: 'sprechen' },
   diskussion: { total: 127, tipo: 'sprechen', grupo: 'sprechen' },
   problemlosung: { total: 86, tipo: 'sprechen', grupo: 'sprechen' },
   'lesen-1': { total: 45, tipo: 'lesen', grupo: 'lesen' },
@@ -26,6 +27,7 @@ const ESPERADOS = {
   'sprachbausteine-1': { total: 19, tipo: 'sprachbausteine', grupo: 'sprachbausteine' },
   'sprachbausteine-2': { total: 25, tipo: 'sprachbausteine', grupo: 'sprachbausteine' },
   schreiben: { total: 182, tipo: 'schreiben', grupo: 'schreiben' },
+  wortschatz: { total: 896, tipo: 'wortschatz', grupo: 'wortschatz' },
 };
 const TOTAL_ESPERADO = Object.values(ESPERADOS).reduce((a, b) => a + b.total, 0);
 const ETIQUETAS_PERMITIDAS = new Set(['p', 'ul', 'ol', 'li', 'strong', 'em', 'br', 'h3', 'h4', 'u', 'blockquote']);
@@ -166,7 +168,7 @@ function validarPreguntas(ej, ref, tipo) {
       }
     }
   }
-  if ((tipo === 'lesen' || tipo === 'hoeren' || tipo === 'lesen-schreiben') && !hayRadio) {
+  if ((tipo === 'lesen' || tipo === 'hoeren' || tipo === 'lesen-schreiben' || tipo === 'wortschatz') && !hayRadio) {
     error(`${ref}: debe tener al menos una pregunta tipo radio`);
   }
   if (tipo === 'hoeren-schreiben' && !hayEscritura) {
@@ -187,17 +189,20 @@ for (const ej of items) {
   if (!ej.numero || !/^\d+\.\d+$/.test(ej.numero)) error(`${ref}: número inválido «${ej.numero}»`);
   if (!ej.titulo || ej.titulo.length < 2) error(`${ref}: título vacío o demasiado corto`);
   if (!ej.tareaTexto || ej.tareaTexto.length < 10) error(`${ref}: tareaTexto vacío o demasiado corto`);
-  if (!ej.urlOriginal || !/^https:\/\/deutsch-vorbereitung\.com\/uebung-\d+\.html$/i.test(ej.urlOriginal)) {
-    error(`${ref}: urlOriginal inválida «${ej.urlOriginal}»`);
-  }
-
   const tipo = cfg?.tipo ?? ej.tipo;
   if (ej.tipo !== undefined && tipo && ej.tipo !== tipo) {
     error(`${ref}: tipo «${ej.tipo}» no coincide con la categoría (${tipo})`);
   }
 
+  const urlEsperada = tipo === 'wortschatz'
+    ? /^https:\/\/deutsch-vorbereitung\.com\/[a-z0-9-]+-wort-\d+\.html$/i
+    : /^https:\/\/deutsch-vorbereitung\.com\/uebung-\d+\.html$/i;
+  if (!ej.urlOriginal || !urlEsperada.test(ej.urlOriginal)) {
+    error(`${ref}: urlOriginal inválida «${ej.urlOriginal}»`);
+  }
+
   // tareaHtml: obligatorio salvo en tipos sin texto propio.
-  const requiereTarea = tipo !== 'hoeren' && tipo !== 'hoeren-schreiben';
+  const requiereTarea = tipo !== 'hoeren' && tipo !== 'hoeren-schreiben' && tipo !== 'wortschatz';
   if (requiereTarea && (!ej.tareaHtml || !ej.tareaHtml.trim())) {
     error(`${ref}: tareaHtml vacío`);
   }
@@ -280,6 +285,14 @@ for (const ej of items) {
       if (!ej.ejemploHtml) aviso(`${ref}: sin ejemploHtml`);
       if (Array.isArray(ej.preguntas) && ej.preguntas.length) {
         aviso(`${ref}: Schreiben no debería tener preguntas`);
+      }
+      break;
+    case 'wortschatz':
+      validarPreguntas(ej, ref, tipo);
+      for (const [i, p] of (ej.preguntas ?? []).entries()) {
+        if (p.tipo === 'radio' && !Number.isInteger(p.solucion)) {
+          error(`${ref} pregunta ${p.numero ?? i + 1}: falta solución en Wortschatz`);
+        }
       }
       break;
     default:

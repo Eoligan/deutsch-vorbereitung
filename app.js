@@ -26,6 +26,7 @@
     puzzle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6v2.2a1.8 1.8 0 1 0 3.6 0H20v5.4h-2.2a1.8 1.8 0 1 0 0 3.6H20V20H4v-4.8h2.2a1.8 1.8 0 1 0 0-3.6H4V4h5z"/></svg>',
     feather: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4c-6 0-12 6-12 12v4"/><path d="M8 16c4 0 8-4 8-8"/><path d="M4 20l6-6"/></svg>',
     star: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9L12 2.5z"/></svg>',
+    vocab: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5c0-.8-.7-1.5-1.5-1.5H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/><path d="M7 8h1.5M7 11h1.5M15.5 8H17M15.5 11H17"/></svg>',
   };
 
   // Modalidades (partes de la prueba B2 Beruf). «Sprechen» es la favorita.
@@ -37,6 +38,7 @@
     { id: 'hoeren-schreiben', titulo: 'Hören und Schreiben', icon: 'notes', key: 'group.hoeren-schreiben.desc', hub: false },
     { id: 'sprachbausteine', titulo: 'Sprachbausteine', icon: 'puzzle', key: 'group.sprachbausteine.desc', hub: true },
     { id: 'schreiben', titulo: 'Schreiben', icon: 'feather', key: 'group.schreiben.desc', hub: false },
+    { id: 'wortschatz', titulo: 'Wortschatz', icon: 'vocab', key: 'group.wortschatz.desc', hub: false },
   ];
 
   const PARTES = [
@@ -49,7 +51,7 @@
       titulo: 'Präsentation',
       subtitulo: '',
       nombre: 'Präsentation',
-      habilitada: false,
+      habilitada: true,
       descripcionKey: 'part.praesentation.desc',
       duracionKey: null,
     },
@@ -153,6 +155,19 @@
       nombre: 'Schreiben',
       habilitada: true,
       descripcionKey: 'sec.schreiben.desc',
+      duracionKey: null,
+    },
+    // Wortschatz
+    {
+      id: 'wortschatz',
+      grupo: 'wortschatz',
+      tipo: 'wortschatz',
+      teil: null,
+      titulo: 'Wortschatz B2',
+      subtitulo: '',
+      nombre: 'Wortschatz B2',
+      habilitada: true,
+      descripcionKey: 'sec.wortschatz.desc',
       duracionKey: null,
     },
   ];
@@ -839,6 +854,8 @@
       cuerpo = `<div class="task-text">${ej.tareaHtml ?? ''}</div>`;
       if (ej.ejemploHtml) cuerpo += ejemploHtml(ej, { audio: true });
       else if (ej.audioUrl) cuerpo += `<div class="listening-audio">${audioWrapHtml(ej)}</div>`;
+    } else if (tipo === 'wortschatz') {
+      cuerpo = preguntasHtml(ej, id);
     } else {
       // Sprechen (y respaldo para datos antiguos).
       cuerpo = `<div class="task-text">${ej.tareaHtml ?? ''}</div>`;

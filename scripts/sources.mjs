@@ -16,10 +16,9 @@ export const FUENTES = [
     tipo: 'sprechen',
     parte: 'Teil 1',
     titulo: 'Präsentation',
-    habilitada: false,
+    habilitada: true,
     listadoUrl: `${SITE_ORIGIN}/level-4-cat-4-part-26-exam-1.html`,
     contenedorId: 'certificate-exercise-items-26',
-    nota: 'Los ejercicios de esta web no coinciden con los de tu examen. Pendiente de añadir los tuyos.',
   },
   {
     id: 'diskussion',
@@ -182,5 +181,17 @@ export const FUENTES = [
     habilitada: true,
     listadoUrl: `${SITE_ORIGIN}/level-4-cat-3-part-1000-exam-1.html`,
     contenedorId: 'certificate-exercise-items-1000',
+  },
+
+  // ---------- Wortschatz ----------
+  {
+    id: 'wortschatz',
+    grupo: 'wortschatz',
+    tipo: 'wortschatz',
+    parte: '',
+    titulo: 'Wortschatz B2',
+    habilitada: true,
+    listadoUrl: `${SITE_ORIGIN}/wortschatz-b2.html`,
+    contenedorId: 'wortschatz-list',
   },
 ];

@@ -155,7 +155,7 @@ async function obtenerHtml(key, url, { forzar = false, esListado = false } = {})
 
 function parseListado(html, fuente) {
   const $ = loadHtml(html);
-  let scope = $(`#${fuente.contenedorId}`);
+  let scope = fuente.contenedorId ? $(`#${fuente.contenedorId}`) : $.root();
   if (scope.length === 0) scope = $.root();
 
   const vistos = new Set();
@@ -179,7 +179,8 @@ function parseListado(html, fuente) {
     const numero = norm(subInfo.replace(/^Übung\s*/i, '')) || null;
     const titulo = norm($a.find('.title').first().text());
     const idMatch = url.match(/uebung-(\d+)\.html/i);
-    const id = idMatch ? idMatch[1] : null;
+    const wortMatch = idMatch ? null : url.match(/-wort-(\d+)\.html/i);
+    const id = idMatch ? idMatch[1] : wortMatch ? `wort-${wortMatch[1]}` : null;
 
     if (!id) return;
     ejercicios.push({ id, numero, titulo, url });

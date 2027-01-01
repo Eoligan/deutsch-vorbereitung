@@ -2,7 +2,7 @@
    Los ejercicios, audios y transcripciones se mantienen siempre en alemán. */
 window.DV_I18N = {
   de: {
-    'meta.description': 'Übungsmaterial für alle Prüfungsteile von B2 Beruf: Sprechen, Lesen, Hören, Lesen und Schreiben, Hören und Schreiben, Sprachbausteine und Schreiben.',
+    'meta.description': 'Übungsmaterial für alle Prüfungsteile von B2 Beruf: Sprechen, Lesen, Hören, Lesen und Schreiben, Hören und Schreiben, Sprachbausteine, Schreiben und Wortschatz.',
     'brand.aria': 'Deutsch B2 Beruf — Startseite',
     'skip': 'Zum Inhalt springen',
     'nav.aria': 'Hauptnavigation',
@@ -15,7 +15,7 @@ window.DV_I18N = {
     'reset': 'Filter zurücksetzen',
 
     'part.teil': 'Teil {n}',
-    'part.praesentation.desc': 'Einzelne Präsentation eines Themas. Die Übungen für deine Prüfung folgen später.',
+    'part.praesentation.desc': 'Präsentiere ein Thema strukturiert: mit Stichpunkten und einem Beispielvortrag mit Audio.',
     'part.diskussion.desc': 'Gespräch mit deinem Partner über ein aktuelles Thema. Etwa 3 Minuten, um Meinungen auszutauschen.',
     'part.problemlosung.desc': 'Dialog zu zweit, um eine konkrete Situation anhand von Stichpunkten zu lösen. Etwa 4 Minuten.',
     'part.soon': 'Demnächst',
@@ -24,13 +24,14 @@ window.DV_I18N = {
     'part.duration3': 'ca. 3 Minuten',
     'part.duration4': 'ca. 4 Minuten',
 
-    'group.sprechen.desc': 'Mündliche Prüfung: Diskussion und Problemlösung für die Partnerarbeit.',
+    'group.sprechen.desc': 'Mündliche Prüfung: Präsentation, Diskussion und Problemlösung mit Beispiel-Audio.',
     'group.lesen.desc': 'Leseverstehen in vier Teilen: Zuordnung, Verständnis, Meinungen und Mehrfachauswahl.',
     'group.hoeren.desc': 'Hörverstehen in vier Teilen: Interviews, Ansagen, Gespräche und Vorträge mit Audio und Transkription.',
     'group.lesen-schreiben.desc': 'Lesen und Schreiben kombiniert: eine Nachricht lesen und passende Antworten auswählen.',
     'group.hoeren-schreiben.desc': 'Hören und Schreiben: Audio verstehen und kurze Antworten selbst formulieren.',
     'group.sprachbausteine.desc': 'Sprachbausteine: Lückentexte mit Grammatik und Wortschatz in zwei Teilen.',
     'group.schreiben.desc': 'Schriftlicher Ausdruck: E-Mails und Briefe zu beruflichen Situationen mit Beispielantworten.',
+    'group.wortschatz.desc': 'Wortschatz B2: Wörter und Wendungen mit ihrer Bedeutung und Grammatik wiederholen.',
 
     'sec.lesen.desc': 'Wähle den Teil, den du üben möchtest. Lies den Text und beantworte die Fragen.',
     'sec.hoeren.desc': 'Wähle den Teil, den du üben möchtest. Höre das Audio und beantworte die Fragen.',
@@ -38,6 +39,7 @@ window.DV_I18N = {
     'sec.hoeren-schreiben.desc': 'Höre das Audio und schreibe deine Antworten. Vergleiche danach mit der Transkription.',
     'sec.sprachbausteine.desc': 'Wähle den Teil, den du üben möchtest. Ergänze die Lücken im Text und prüfe deine Antworten.',
     'sec.schreiben.desc': 'Lies die Aufgabe, schreibe deinen Text und vergleiche ihn mit dem Beispiel.',
+    'sec.wortschatz.desc': 'Wähle die passende Bedeutung. Nach dem Prüfen siehst du die Lösung.',
 
     'progress.label': 'Dein Fortschritt',
     'progress.globalAria': 'Gesamtfortschritt {name}',
@@ -49,11 +51,11 @@ window.DV_I18N = {
     'progress.pending': 'Noch {n} offen',
 
     'home.eyebrow': 'B2 Beruf · Prüfungsvorbereitung',
-    'home.sub': 'Alle Prüfungsteile für B2 Beruf – Sprechen, Lesen, Hören, Schreiben und Sprachbausteine.',
+    'home.sub': 'Alle Prüfungsteile für B2 Beruf – Sprechen, Lesen, Hören, Schreiben, Sprachbausteine und Wortschatz.',
     'home.favorite': 'Favorit',
-    'home.modalityAria': 'Sprechen öffnen: Diskussion und Problemlösung',
-    'home.kicker': 'Mündliche Prüfung · Teil 2–3',
-    'home.modalityDesc': 'Diskussion (Small Talk) und Problemlösung (Dialoge). {cantidad} für die Partnerarbeit.',
+    'home.modalityAria': 'Sprechen öffnen: Präsentation, Diskussion und Problemlösung',
+    'home.kicker': 'Mündliche Prüfung · Teil 1–3',
+    'home.modalityDesc': 'Präsentation, Diskussion (Small Talk) und Problemlösung (Dialoge). {cantidad} zum Üben.',
     'home.cta': 'Starten',
     'home.othersTitle': 'Weitere Prüfungsteile',
     'home.othersSub': 'Wähle eine Modalität und übe sie in deinem Tempo.',
@@ -61,7 +63,7 @@ window.DV_I18N = {
 
     'sprechen.sub': 'Wähle den Teil, den ihr üben möchtet. Die Übungen sind für die Partnerarbeit gedacht.',
     'sprechen.tipTitle': 'So übt ihr',
-    'sprechen.tipBody': 'Lest die Aufgabe laut vor, überlegt euch gemeinsam die Stichpunkte und hört euch das Beispiel-Audio und die Transkription erst am Ende an, wenn ihr vergleichen möchtet.',
+    'sprechen.tipBody': 'Bei der Präsentation hältst du den Vortrag allein, bei Diskussion und Problemlösung arbeitet ihr zu zweit. Lest die Aufgabe laut vor, überlegt euch die Stichpunkte und hört euch Audio und Transkription erst am Ende zum Vergleichen an.',
 
     'section.eyebrow': '{grupo} · {teil}',
     'search.placeholder': 'Nach Titel oder Aufgabe suchen…',
@@ -133,7 +135,7 @@ window.DV_I18N = {
   },
 
   es: {
-    'meta.description': 'Material de práctica para todas las partes del examen B2 Beruf: Sprechen, Lesen, Hören, Lesen und Schreiben, Hören und Schreiben, Sprachbausteine y Schreiben.',
+    'meta.description': 'Material de práctica para todas las partes del examen B2 Beruf: Sprechen, Lesen, Hören, Lesen und Schreiben, Hören und Schreiben, Sprachbausteine, Schreiben y Wortschatz.',
     'brand.aria': 'Deutsch B2 Beruf — Inicio',
     'skip': 'Saltar al contenido',
     'nav.aria': 'Navegación principal',
@@ -146,7 +148,7 @@ window.DV_I18N = {
     'reset': 'Limpiar filtros',
 
     'part.teil': 'Parte {n}',
-    'part.praesentation.desc': 'Presentación individual de un tema. Los ejercicios para tu examen se añadirán más adelante.',
+    'part.praesentation.desc': 'Presenta un tema de forma estructurada: con puntos clave y un ejemplo de exposición con audio.',
     'part.diskussion.desc': 'Conversación con tu compañero sobre un tema de actualidad. Unos 3 minutos para contrastar opiniones.',
     'part.problemlosung.desc': 'Diálogo en pareja para resolver una situación concreta a partir de unas pautas. Unos 4 minutos.',
     'part.soon': 'Próximamente',
@@ -155,13 +157,14 @@ window.DV_I18N = {
     'part.duration3': 'aprox. 3 minutos',
     'part.duration4': 'aprox. 4 minutos',
 
-    'group.sprechen.desc': 'Examen oral: Diskussion y Problemlösung para practicar en pareja.',
+    'group.sprechen.desc': 'Examen oral: Präsentation, Diskussion y Problemlösung con audio de ejemplo.',
     'group.lesen.desc': 'Comprensión lectora en cuatro partes: emparejar, comprender, opiniones y opción múltiple.',
     'group.hoeren.desc': 'Comprensión auditiva en cuatro partes: entrevistas, anuncios, conversaciones y charlas con audio y transcripción.',
     'group.lesen-schreiben.desc': 'Lectura y escritura combinadas: leer un mensaje y elegir la respuesta adecuada.',
     'group.hoeren-schreiben.desc': 'Escucha y escritura: entender el audio y formular respuestas breves.',
     'group.sprachbausteine.desc': 'Sprachbausteine: textos con huecos de gramática y vocabulario en dos partes.',
     'group.schreiben.desc': 'Expresión escrita: correos y cartas de situaciones laborales con respuestas de ejemplo.',
+    'group.wortschatz.desc': 'Wortschatz B2: repasa palabras y expresiones con su significado y su gramática.',
 
     'sec.lesen.desc': 'Elige la parte que quieras practicar. Lee el texto y responde a las preguntas.',
     'sec.hoeren.desc': 'Elige la parte que quieras practicar. Escucha el audio y responde a las preguntas.',
@@ -169,6 +172,7 @@ window.DV_I18N = {
     'sec.hoeren-schreiben.desc': 'Escucha el audio y escribe tus respuestas. Después compara con la transcripción.',
     'sec.sprachbausteine.desc': 'Elige la parte que quieras practicar. Completa los huecos del texto y comprueba tus respuestas.',
     'sec.schreiben.desc': 'Lee el enunciado, escribe tu texto y compáralo con el ejemplo.',
+    'sec.wortschatz.desc': 'Elige el significado correcto. Al comprobar verás la solución.',
 
     'progress.label': 'Tu progreso',
     'progress.globalAria': 'Progreso global de {name}',
@@ -180,11 +184,11 @@ window.DV_I18N = {
     'progress.pending': '{n} pendientes',
 
     'home.eyebrow': 'B2 Beruf · Preparación del examen',
-    'home.sub': 'Todas las partes del examen B2 Beruf: Sprechen, Lesen, Hören, Schreiben y Sprachbausteine.',
+    'home.sub': 'Todas las partes del examen B2 Beruf: Sprechen, Lesen, Hören, Schreiben, Sprachbausteine y Wortschatz.',
     'home.favorite': 'Favorito',
-    'home.modalityAria': 'Entrar a Sprechen: Diskussion y Problemlösung',
-    'home.kicker': 'Examen oral · Partes 2–3',
-    'home.modalityDesc': 'Diskussion (Small Talk) y Problemlösung (Dialoge). {cantidad} listos para practicar en pareja.',
+    'home.modalityAria': 'Entrar a Sprechen: Präsentation, Diskussion y Problemlösung',
+    'home.kicker': 'Examen oral · Partes 1–3',
+    'home.modalityDesc': 'Präsentation, Diskussion (Small Talk) y Problemlösung (Dialoge). {cantidad} para practicar.',
     'home.cta': 'Entrar',
     'home.othersTitle': 'Otras partes del examen',
     'home.othersSub': 'Elige una modalidad y practícala a tu ritmo.',
@@ -192,7 +196,7 @@ window.DV_I18N = {
 
     'sprechen.sub': 'Elige la parte que queréis practicar. Los ejercicios están pensados para hacerlos en pareja.',
     'sprechen.tipTitle': 'Cómo practicar',
-    'sprechen.tipBody': 'Leed el enunciado en voz alta, preparad juntos los puntos y dejad el audio y la transcripción de ejemplo para el final, cuando queráis comparar.',
+    'sprechen.tipBody': 'En la Präsentation expones tú solo; en Diskussion y Problemlösung trabajáis en pareja. Leed el enunciado en voz alta, preparad los puntos y dejad el audio y la transcripción para el final, cuando queráis comparar.',
 
     'section.eyebrow': '{grupo} · {teil}',
     'search.placeholder': 'Buscar por título o enunciado…',
@@ -264,7 +268,7 @@ window.DV_I18N = {
   },
 
   uk: {
-    'meta.description': 'Матеріали для підготовки до всіх частин іспиту B2 Beruf: Sprechen, Lesen, Hören, Lesen und Schreiben, Hören und Schreiben, Sprachbausteine і Schreiben.',
+    'meta.description': 'Матеріали для підготовки до всіх частин іспиту B2 Beruf: Sprechen, Lesen, Hören, Lesen und Schreiben, Hören und Schreiben, Sprachbausteine, Schreiben і Wortschatz.',
     'brand.aria': 'Deutsch B2 Beruf — головна сторінка',
     'skip': 'Перейти до вмісту',
     'nav.aria': 'Головна навігація',
@@ -277,7 +281,7 @@ window.DV_I18N = {
     'reset': 'Скинути фільтри',
 
     'part.teil': 'Частина {n}',
-    'part.praesentation.desc': 'Індивідуальна презентація теми. Вправи для твого іспиту з’являться пізніше.',
+    'part.praesentation.desc': 'Структурована презентація теми: з опорними пунктами та прикладом виступу з аудіо.',
     'part.diskussion.desc': 'Розмова з партнером на актуальну тему. Близько 3 хвилин, щоб обмінятися думками.',
     'part.problemlosung.desc': 'Діалог удвох, щоб розв’язати конкретну ситуацію за опорними пунктами. Близько 4 хвилин.',
     'part.soon': 'Незабаром',
@@ -286,13 +290,14 @@ window.DV_I18N = {
     'part.duration3': 'прибл. 3 хвилини',
     'part.duration4': 'прибл. 4 хвилини',
 
-    'group.sprechen.desc': 'Усний іспит: Diskussion і Problemlösung для практики вдвох.',
+    'group.sprechen.desc': 'Усний іспит: Präsentation, Diskussion і Problemlösung із прикладом аудіо.',
     'group.lesen.desc': 'Читання у чотирьох частинах: зіставлення, розуміння, думки та вибір варіанта.',
     'group.hoeren.desc': 'Аудіювання у чотирьох частинах: інтерв’ю, оголошення, розмови та доповіді з аудіо й транскрипцією.',
     'group.lesen-schreiben.desc': 'Читання й письмо разом: прочитати повідомлення й вибрати відповідь.',
     'group.hoeren-schreiben.desc': 'Аудіювання й письмо: зрозуміти аудіо й сформулювати короткі відповіді.',
     'group.sprachbausteine.desc': 'Sprachbausteine: тексти з пропусками з граматики та лексики у двох частинах.',
     'group.schreiben.desc': 'Письмо: електронні листи й листи на робочі теми з прикладами відповідей.',
+    'group.wortschatz.desc': 'Wortschatz B2: повтори слова й звороти з їхнім значенням і граматикою.',
 
     'sec.lesen.desc': 'Обери частину для практики. Прочитай текст і дай відповіді на запитання.',
     'sec.hoeren.desc': 'Обери частину для практики. Прослухай аудіо й дай відповіді на запитання.',
@@ -300,6 +305,7 @@ window.DV_I18N = {
     'sec.hoeren-schreiben.desc': 'Прослухай аудіо й запиши відповіді. Потім порівняй із транскрипцією.',
     'sec.sprachbausteine.desc': 'Обери частину для практики. Заповни пропуски в тексті й перевір відповіді.',
     'sec.schreiben.desc': 'Прочитай завдання, напиши свій текст і порівняй із прикладом.',
+    'sec.wortschatz.desc': 'Вибери правильне значення. Після перевірки побачиш розв’язок.',
 
     'progress.label': 'Твій прогрес',
     'progress.globalAria': 'Загальний прогрес {name}',
@@ -311,11 +317,11 @@ window.DV_I18N = {
     'progress.pending': 'Залишилося: {n}',
 
     'home.eyebrow': 'B2 Beruf · Підготовка до іспиту',
-    'home.sub': 'Усі частини іспиту B2 Beruf: Sprechen, Lesen, Hören, Schreiben і Sprachbausteine.',
+    'home.sub': 'Усі частини іспиту B2 Beruf: Sprechen, Lesen, Hören, Schreiben, Sprachbausteine і Wortschatz.',
     'home.favorite': 'Обране',
-    'home.modalityAria': 'Відкрити Sprechen: Diskussion і Problemlösung',
-    'home.kicker': 'Усний іспит · Частини 2–3',
-    'home.modalityDesc': 'Diskussion (Small Talk) і Problemlösung (Dialoge). {cantidad} для практики вдвох.',
+    'home.modalityAria': 'Відкрити Sprechen: Präsentation, Diskussion і Problemlösung',
+    'home.kicker': 'Усний іспит · Частини 1–3',
+    'home.modalityDesc': 'Präsentation, Diskussion (Small Talk) і Problemlösung (Dialoge). {cantidad} для практики.',
     'home.cta': 'Почати',
     'home.othersTitle': 'Інші частини іспиту',
     'home.othersSub': 'Обери розділ і практикуй у власному темпі.',
@@ -323,7 +329,7 @@ window.DV_I18N = {
 
     'sprechen.sub': 'Обери частину, яку хочете практикувати. Вправи розраховані на роботу в парі.',
     'sprechen.tipTitle': 'Як практикуватися',
-    'sprechen.tipBody': 'Прочитайте завдання вголос, разом продумайте опорні пункти, а приклад аудіо та транскрипцію залиште на кінець, коли захочете порівняти.',
+    'sprechen.tipBody': 'У Präsentation виступаєш сам, а в Diskussion і Problemlösung працюєте вдвох. Прочитайте завдання вголос, продумайте опорні пункти, а аудіо й транскрипцію залиште на кінець для порівняння.',
 
     'section.eyebrow': '{grupo} · {teil}',
     'search.placeholder': 'Пошук за назвою або завданням…',

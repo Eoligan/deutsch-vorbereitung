@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Práctica de todas las partes de B2 Beruf (Sprechen, Lesen, Hören, Lesen und Schreiben, Hören und Schreiben, Sprachbausteine y Schreiben) con ejercicios públicos de deutsch-vorbereitung.com",
+  "description": "Práctica de todas las partes de B2 Beruf (Sprechen, Lesen, Hören, Lesen und Schreiben, Hören und Schreiben, Sprachbausteine, Schreiben y Wortschatz) con ejercicios públicos de deutsch-vorbereitung.com",
   "scripts": {
     "scrape": "node scripts/scrape.mjs",
     "scrape:test": "node scripts/scrape.mjs --limite=2",

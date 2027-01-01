@@ -913,6 +913,58 @@ function parseSprechen($, item, fuente, titulo) {
   };
 }
 
+function parseWortschatz($, item, fuente) {
+  const palabra = norm($('h1').first().text()) || norm(item.titulo);
+  const gramatica = norm($('.question-subtitle em').first().text()) || norm($('.question-subtitle').first().text());
+
+  const idMatch = String(item.url ?? '').match(/-wort-(\d+)\.html/i);
+  const idEsperado = idMatch ? idMatch[1] : null;
+
+  const opciones = [];
+  let solucion = null;
+  $('label.radio-item').each((_, lab) => {
+    const $lab = $(lab);
+    const value = norm($lab.find('input[type="radio"]').first().attr('value'));
+    const $label = $lab.find('.label').first();
+    const texto = limpiarHtml($, $label).texto || norm($label.text());
+    if (!texto) return;
+    if (idEsperado && value === idEsperado) solucion = opciones.length;
+    opciones.push({ etiqueta: String.fromCharCode(97 + opciones.length), texto });
+  });
+
+  if (!palabra) throw new Error(`No se encontró la palabra en ${item.url}`);
+  if (opciones.length < 2) throw new Error(`No se encontraron opciones en ${item.url}`);
+
+  const enunciadoHtml = `<p>Was bedeutet <strong>${palabra}</strong>?</p>${
+    gramatica ? `<p><em>${gramatica}</em></p>` : ''
+  }`;
+  const titulo = norm(String(item.titulo ?? '').replace(/\s*\([^)]*\)\s*$/, '')) || palabra;
+
+  return {
+    id: item.id,
+    numero: item.numero,
+    categoria: fuente.id,
+    tipo: 'wortschatz',
+    titulo,
+    instruccion: null,
+    tareaHtml: null,
+    tareaTexto: norm(`${palabra} ${gramatica} ${opciones.map((o) => o.texto).join(' ')}`),
+    preguntas: [
+      {
+        numero: '1',
+        tipo: 'radio',
+        enunciadoHtml,
+        opciones,
+        solucion,
+        explicacionHtml: null,
+      },
+    ],
+    audioUrl: null,
+    transcripcion: null,
+    urlOriginal: item.url,
+  };
+}
+
 export function parseEjercicio(html, item, fuente) {
   const $ = loadHtml(html);
   const titulo =
@@ -936,6 +988,8 @@ export function parseEjercicio(html, item, fuente) {
       return parseSprachbausteine($, item, fuente, titulo, instruccion);
     case 'schreiben':
       return parseSchreiben($, item, fuente, titulo, instruccion);
+    case 'wortschatz':
+      return parseWortschatz($, item, fuente);
     default:
       throw new Error(`Tipo de fuente desconocido «${fuente.tipo}» (${fuente.id})`);
   }

@@ -3,7 +3,7 @@
 Web estática en modo oscuro para preparar la prueba **B2 Beruf** con ejercicios de [deutsch-vorbereitung.com](https://deutsch-vorbereitung.com/). Cubre todas las modalidades:
 
 - **Sprechen** (favorita en la página de inicio)
-  - Teil 1 · Präsentation — aparece como *Demnächst* (desactivada, sin ejercicios).
+  - Teil 1 · Präsentation — 406 ejercicios.
   - Teil 2 · Diskussion (Small Talk) — 127 ejercicios.
   - Teil 3 · Problemlösung (Dialoge) — 86 ejercicios.
 - **Lesen** — Teil 1 (45), Teil 2 (71), Teil 3 (37), Teil 4 (32).
@@ -12,15 +12,16 @@ Web estática en modo oscuro para preparar la prueba **B2 Beruf** con ejercicios
 - **Hören und Schreiben** — 59 ejercicios.
 - **Sprachbausteine** — Teil 1 (19), Teil 2 (25).
 - **Schreiben** — 182 ejercicios.
+- **Wortschatz** — Wortschatz B2, 896 ejercicios de vocabulario (elegir la definición correcta).
 
-En total, **851 ejercicios**.
+En total, **2 153 ejercicios**.
 
 La interfaz está **en alemán por defecto** y se puede cambiar al instante a **español** o **ucraniano** con las banderas de la cabecera. Los enunciados, audios y transcripciones de los ejercicios se muestran siempre en alemán.
 
 Incluye:
 
 - **Inicio con Sprechen como favorito**: una tarjeta grande para Sprechen con su progreso propio y, debajo, tarjetas más pequeñas para el resto de modalidades con su número de ejercicios y barra de progreso por grupo.
-- **Cabecera fija contextual**: la marca *Deutsch B2 Beruf* vuelve al inicio; en inicio se muestra el enlace *Sprechen*; en los hubs (*Sprechen*, *Lesen*, *Hören*, *Sprachbausteine*) se muestra el grupo activo, y dentro de cada sección aparece la ruta *Grupo › Sección* (p. ej. *Sprechen › Diskussion (Small Talk)* o *Lesen › Lesen Teil 1*). En modalidades con una sola sección (*Lesen und Schreiben*, *Hören und Schreiben*, *Schreiben*) se muestra solo el grupo. El selector de idioma son tres banderas (DE / ES / UK).
+- **Cabecera fija contextual**: la marca *Deutsch B2 Beruf* vuelve al inicio; en inicio se muestra el enlace *Sprechen*; en los hubs (*Sprechen*, *Lesen*, *Hören*, *Sprachbausteine*) se muestra el grupo activo, y dentro de cada sección aparece la ruta *Grupo › Sección* (p. ej. *Sprechen › Diskussion (Small Talk)* o *Lesen › Lesen Teil 1*). En modalidades con una sola sección (*Lesen und Schreiben*, *Hören und Schreiben*, *Schreiben*, *Wortschatz*) se muestra solo el grupo. El selector de idioma son tres banderas (DE / ES / UK).
 - **Cuadrícula compacta** de tarjetas: 4 por fila en escritorio y 2 en móvil, con número y título. Al pulsar una tarjeta se despliega debajo de su fila el detalle completo adaptado al tipo de ejercicio:
   - **Sprechen**: enunciado, reproductor de audio de ejemplo y transcripción desplegable del *Beispiel*.
   - **Lesen**: texto de lectura y preguntas tipo test con botones *Prüfen* y *Lösung zeigen*, corrección y explicación.
@@ -29,6 +30,7 @@ Incluye:
   - **Hören und Schreiben**: reproductor de audio, preguntas de opción múltiple y de escritura libre (autoevaluación con la transcripción).
   - **Sprachbausteine**: texto con huecos que se rellenan con desplegables, comprobación, solución y explicaciones por hueco.
   - **Schreiben**: tarea de escritura, ejemplo de carta/correo y audio de ejemplo.
+  - **Wortschatz**: palabra con su información gramatical y tres definiciones para elegir la correcta, con comprobación y solución.
   - En todos los tipos hay botón *Hecho* para marcar el ejercicio como completado y enlace al ejercicio original.
 - **Salto rápido («Zur Übung» / «Ir a…» / «До вправи»)**: botón en la barra fija de búsqueda y filtros que abre un diálogo (hoja inferior en móvil) para escribir un número o título y ver coincidencias en vivo; salta a la tarjeta, la abre y la resalta. Incluye los atajos *Siguiente pendiente* y *Aleatorio*.
 - Botón flotante **volver arriba** tras bajar en la lista.
@@ -62,10 +64,10 @@ deutsch-vorbereitung/
 
 - `#/` — inicio (Sprechen destacado + resto de modalidades).
 - `#/sprechen` — hub de Sprechen con sus partes.
-- `#/sprechen/diskussion`, `#/sprechen/problemlosung` — secciones de Sprechen.
+- `#/sprechen/praesentation`, `#/sprechen/diskussion`, `#/sprechen/problemlosung` — secciones de Sprechen.
 - `#/lesen`, `#/hoeren`, `#/sprachbausteine` — hubs con sus *Teile*.
 - `#/lesen/lesen-1` … `#/lesen/lesen-4`, `#/hoeren/hoeren-1` … `#/hoeren/hoeren-4`, `#/sprachbausteine/sprachbausteine-1`, `#/sprachbausteine/sprachbausteine-2` — secciones.
-- `#/lesen-schreiben`, `#/hoeren-schreiben`, `#/schreiben` — vista directa de la sección (solo tienen una parte).
+- `#/lesen-schreiben`, `#/hoeren-schreiben`, `#/schreiben`, `#/wortschatz` — vista directa de la sección (solo tienen una parte).
 
 ## Puesta en marcha
 
@@ -74,7 +76,7 @@ Requiere Node.js 20+ y pnpm.
 ```bash
 pnpm install      # solo instala cheerio para el scraper
 pnpm scrape       # descarga lo que falte y genera data/ejercicios.json
-pnpm verify       # comprueba 851 ejercicios, campos, etiquetas y muestra
+pnpm verify       # comprueba 2153 ejercicios, campos, etiquetas y muestra
 pnpm serve        # http://127.0.0.1:3000
 ```
 
@@ -100,9 +102,9 @@ Comportamiento:
 
 ### Añadir modalidades o partes
 
-- `scripts/sources.mjs`: cada fuente tiene `id`, `grupo`, `tipo`, `parte`, `titulo`, `listadoUrl`, `contenedorId` y `habilitada`. `praesentation` está con `habilitada: false`.
-- `scripts/parse.mjs`: el parser se elige según `tipo` (`sprechen`, `lesen`, `hoeren`, `lesen-schreiben`, `hoeren-schreiben`, `sprachbausteine`, `schreiben`).
-- `app.js`: los arrays `GRUPOS` y `PARTES` controlan la inicio, los hubs y las tarjetas de la UI. Para activar Präsentation cuando tengáis ejercicios propios, añade los datos con `categoria: "praesentation"` y cambia `habilitada` a `true`.
+- `scripts/sources.mjs`: cada fuente tiene `id`, `grupo`, `tipo`, `parte`, `titulo`, `listadoUrl`, `contenedorId` y `habilitada`.
+- `scripts/parse.mjs`: el parser se elige según `tipo` (`sprechen`, `lesen`, `hoeren`, `lesen-schreiben`, `hoeren-schreiben`, `sprachbausteine`, `schreiben`, `wortschatz`).
+- `app.js`: los arrays `GRUPOS` y `PARTES` controlan el inicio, los hubs y las tarjetas de la UI. Para desactivar una sección, cambia `habilitada` a `false` en ambos sitios (y en `sources.mjs` si no quieres scrapearla).
 
 ### Esquema de `data/ejercicios.json`
 
@@ -111,7 +113,7 @@ Comportamiento:
   "meta": {
     "generadoEn": "2026-…",
     "fuente": "https://deutsch-vorbereitung.com",
-    "total": 851,
+    "total": 2153,
     "secciones": {
       "diskussion": { "id": "diskussion", "grupo": "sprechen", "tipo": "sprechen", "parte": "Teil 2", "titulo": "Diskussion (Small Talk)", "total": 127, "listadoUrl": "…" },
       "lesen-1": { "id": "lesen-1", "grupo": "lesen", "tipo": "lesen", "parte": "Teil 1", "titulo": "Lesen Teil 1", "total": 45, "listadoUrl": "…" }
@@ -167,15 +169,43 @@ Comportamiento:
       ],
       "explicacionGeneralHtml": "<p>…</p>",
       "urlOriginal": "https://deutsch-vorbereitung.com/uebung-4816.html"
+    },
+    {
+      "id": "wort-3412",
+      "numero": "1.2",
+      "categoria": "wortschatz",
+      "tipo": "wortschatz",
+      "titulo": "abbauen - Verb",
+      "instruccion": null,
+      "tareaHtml": null,
+      "tareaTexto": "abbauen Verb, abbauen - baute ab - abgebaut …",
+      "preguntas": [
+        {
+          "numero": "1",
+          "tipo": "radio",
+          "enunciadoHtml": "<p>Was bedeutet <strong>abbauen</strong>?</p><p><em>Verb, abbauen - baute ab - abgebaut</em></p>",
+          "opciones": [
+            { "etiqueta": "a", "texto": "Etwas benennen oder kennzeichnen." },
+            { "etiqueta": "b", "texto": "1. Nicht wie erwartet funktionieren …" },
+            { "etiqueta": "c", "texto": "1. Reduzieren oder demontieren …" }
+          ],
+          "solucion": 2,
+          "explicacionHtml": null
+        }
+      ],
+      "audioUrl": null,
+      "transcripcion": null,
+      "urlOriginal": "https://deutsch-vorbereitung.com/abbauen-wort-3412.html"
     }
   ]
 }
 ```
 
-- `preguntas` (`lesen`, `hoeren`, `lesen-schreiben`, `hoeren-schreiben`): `tipo` es `radio`, `texto` o `textarea`. En `radio`, `solucion` es el índice de la opción correcta o `null` si la web original no la ofrece de forma estática (ocurre en parte de *Hören und Schreiben*, *Lesen Teil 3/4*, *Hören Teil 1/2/4* y *Lesen und Schreiben*). Cuando no hay solución estática pero sí `explicacionHtml`, la interfaz muestra el botón *Erklärung* / *Explicación* / *Пояснення* para leer la explicación; si tampoco hay explicación (parte de *Hören und Schreiben*), se remite a la transcripción. `explicacionHtml` puede ser `null`.
+- `preguntas` (`lesen`, `hoeren`, `lesen-schreiben`, `hoeren-schreiben`, `wortschatz`): `tipo` es `radio`, `texto` o `textarea`. En `radio`, `solucion` es el índice de la opción correcta o `null` si la web original no la ofrece de forma estática (ocurre en parte de *Hören und Schreiben*, *Lesen Teil 3/4*, *Hören Teil 1/2/4* y *Lesen und Schreiben*). Cuando no hay solución estática pero sí `explicacionHtml`, la interfaz muestra el botón *Erklärung* / *Explicación* / *Пояснення* para leer la explicación; si tampoco hay explicación (parte de *Hören und Schreiben*), se remite a la transcripción. `explicacionHtml` puede ser `null`. En `wortschatz` siempre hay una única pregunta radio con solución (`solucion` = índice de la opción cuyo `value` coincide con el id de la palabra en la URL) y `explicacionHtml: null`.
 - `huecos` (`sprachbausteine`): un hueco por cada `<span data-blank="N"></span>` de `tareaHtml`; `solucion` es el índice de la opción correcta.
 - `ejemploHtml` y `ejemploTitulo`: ejemplo de respuesta en `lesen-schreiben` y `schreiben` (también guarda el audio de ejemplo en `audioUrl`).
-- `tareaHtml` es `null` en `hoeren` y `hoeren-schreiben` (la tarea es el audio).
+- `tareaHtml` es `null` en `hoeren`, `hoeren-schreiben` y `wortschatz`.
+- Los ejercicios de `wortschatz` tienen `id` con prefijo `wort-<n>` para no colisionar con los `id` numéricos de las demás modalidades; su `urlOriginal` es `https://deutsch-vorbereitung.com/<palabra>-wort-<n>.html`.
 - HTML sanitizado: solo se conservan `p`, `ul`, `ol`, `li`, `strong`, `em`, `br`, `h3`, `h4`, `u` y `blockquote`, sin atributos ni estilos inline. La única excepción son los `<span data-blank="N"></span>` de `sprachbausteine` en `tareaHtml`.
 
 ## Progreso e idioma
