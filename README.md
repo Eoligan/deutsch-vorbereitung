@@ -250,7 +250,7 @@ Comportamiento:
 }
 ```
 
-- `tareaHtml` es obligatorio; `transcripcion` es opcional (solo está en los ejercicios del piloto). Si falta `transcripcion`, la interfaz no muestra el botón de traducir la transcripción.
+- `tareaHtml` es obligatorio; `transcripcion` es opcional. Ahora mismo la transcripción está traducida en los **127 ejercicios de Diskussion en español**, solo en los 8 del piloto en Diskussion en ucraniano, y aún no hay transcripciones traducidas en Problemlösung. Si falta `transcripcion`, la interfaz no muestra el botón de traducir la transcripción.
 - `scripts/verify.mjs` valida cobertura, HTML, que `tareaHtml` de Diskussion no incluya `<h3>`, y que las transcripciones, si existen, conserven las etiquetas `Kandidat A:` / `Kandidat B:`.
 
 ## Progreso e idioma

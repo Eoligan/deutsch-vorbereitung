@@ -873,7 +873,7 @@ await sleep(200);
   const persist = await ev(`(() => { const d = document.querySelector('.exercise-detail[data-detail-for="14970"]'); return { active: d.querySelector('[data-task-translation] [data-traduccion-lang="es"]')?.classList.contains('is-active'), panelHidden: d.querySelector('[data-task-translation]')?.hidden, transBtn: d.querySelector('[data-traduccion-transcripcion]')?.textContent?.trim() }; })()`);
   check('O9 preferencia ES persistente y estado inicial en alemán', persist.active && persist.panelHidden === true && persist.transBtn === 'Transkription übersetzen', JSON.stringify(persist));
 
-  // Último ejercicio de Diskussion: traducido y sin controles de transcripción (solo tareaHtml).
+  // Último ejercicio de Diskussion: enunciado y transcripción traducidos al español.
   await ev(`document.querySelector('.exercise-card[data-id="13830"] [data-toggle-card]').click()`);
   await waitFor(`document.querySelector('.exercise-detail[data-detail-for="13830"] [data-traduccion-tarea]:not([hidden])')`);
   const ultimo = await ev(`(() => {
@@ -882,9 +882,9 @@ await sleep(200);
     const tools = d.querySelector('[data-transcript-tools]');
     const btnTr = d.querySelector('[data-traduccion-transcripcion]');
     const taskText = [...d.querySelectorAll('.task-text')].find(el => !el.closest('[data-task-translation]'));
-    return { taskVisible: !!btnT && !btnT.hidden && getComputedStyle(btnT).display !== 'none', transHidden: !tools || tools.hidden || (!btnTr || btnTr.hidden || getComputedStyle(btnTr).display === 'none'), prompt: taskText?.innerText?.trim() || '', hasAufgabe: !!taskText?.querySelector('h3') || /^Aufgabe/.test(taskText?.innerText?.trim() || '') };
+    return { taskVisible: !!btnT && !btnT.hidden && getComputedStyle(btnT).display !== 'none', transVisible: !!tools && !tools.hidden && getComputedStyle(tools).display !== 'none' && !!btnTr && !btnTr.hidden && getComputedStyle(btnTr).display !== 'none', prompt: taskText?.innerText?.trim() || '', hasAufgabe: !!taskText?.querySelector('h3') || /^Aufgabe/.test(taskText?.innerText?.trim() || '') };
   })()`);
-  check('O10 Diskussion completo: 13830 traducido, sin transcripción traducida', ultimo.taskVisible && ultimo.transHidden && /Firmenlauf/.test(ultimo.prompt) && !ultimo.hasAufgabe, JSON.stringify(ultimo));
+  check('O10 Diskussion completo: 13830 con enunciado y transcripción traducidos', ultimo.taskVisible && ultimo.transVisible && /Firmenlauf/.test(ultimo.prompt) && !ultimo.hasAufgabe, JSON.stringify(ultimo));
   await ev(`document.querySelector('.exercise-detail[data-detail-for="13830"] [data-traduccion-tarea]').click()`);
   await waitFor(`document.querySelector('.exercise-detail[data-detail-for="13830"] [data-task-translation]:not([hidden])')`);
   const ultimoEs = await ev(`document.querySelector('.exercise-detail[data-detail-for="13830"] [data-translation-task-body]')?.innerText?.trim() || ''`);
