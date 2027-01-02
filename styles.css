@@ -1388,6 +1388,21 @@ a.part-card:hover .part-arrow {
   margin-left: auto;
 }
 
+.instruction-toggle {
+  display: flex;
+  flex: 1 1 420px;
+  min-width: 0;
+  cursor: default;
+}
+
+.instruction-toggle.is-compact {
+  flex: 0 1 auto;
+}
+
+.instruction-toggle .checkbox {
+  display: none;
+}
+
 .exercise-body-top .exercise-instruction {
   margin: 0;
   flex: 1 1 420px;
@@ -1819,12 +1834,17 @@ a.part-card:hover .part-arrow {
   background: rgba(255, 255, 255, 0.05);
 }
 
-.done-toggle input {
+.done-input {
   position: absolute;
   width: 1px;
   height: 1px;
-  opacity: 0;
-  pointer-events: none;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }
 
 .checkbox {
@@ -1847,12 +1867,14 @@ a.part-card:hover .part-arrow {
   transition: opacity 0.18s ease, transform 0.18s ease;
 }
 
-.done-toggle input:checked + .checkbox {
+.done-input:checked ~ .instruction-toggle .checkbox,
+.done-input:checked ~ .done-toggle .checkbox {
   background: var(--green);
   border-color: var(--green);
 }
 
-.done-toggle input:checked + .checkbox svg {
+.done-input:checked ~ .instruction-toggle .checkbox svg,
+.done-input:checked ~ .done-toggle .checkbox svg {
   opacity: 1;
   transform: scale(1);
 }
@@ -1863,7 +1885,8 @@ a.part-card:hover .part-arrow {
   color: #bbf7d0;
 }
 
-.done-toggle input:focus-visible + .checkbox {
+.done-input:focus-visible ~ .instruction-toggle .checkbox,
+.done-input:focus-visible ~ .done-toggle .checkbox {
   outline: 2px solid var(--accent-strong);
   outline-offset: 2px;
 }
@@ -2324,16 +2347,35 @@ a.part-card:hover .part-arrow {
   }
 
   .modality-card {
-    grid-template-columns: auto 1fr;
-    gap: 18px;
-    padding: 26px 22px;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      'kicker kicker'
+      'title title'
+      'icon desc'
+      'progress progress'
+      'cta cta';
+    align-items: center;
+    gap: 8px 16px;
+    padding: 24px 20px;
   }
 
-  .modality-bars {
-    display: none;
+  .modality-body {
+    display: contents;
+  }
+
+  .modality-kicker {
+    grid-area: kicker;
+    justify-self: start;
+  }
+
+  .modality-title {
+    grid-area: title;
+    justify-self: start;
   }
 
   .modality-icon {
+    grid-area: icon;
+    align-self: start;
     width: 60px;
     height: 60px;
     border-radius: 18px;
@@ -2344,9 +2386,26 @@ a.part-card:hover .part-arrow {
     height: 28px;
   }
 
+  .modality-bars {
+    display: none;
+  }
+
+  .modality-desc {
+    grid-area: desc;
+    max-width: none;
+    margin-top: 0;
+  }
+
+  .modality-progress {
+    grid-area: progress;
+    max-width: none;
+    margin-top: 6px;
+  }
+
   .modality-cta {
-    grid-column: 1 / -1;
+    grid-area: cta;
     justify-content: center;
+    margin-top: 4px;
   }
 }
 
@@ -2414,8 +2473,8 @@ a.part-card:hover .part-arrow {
   }
 
   .modality-card {
-    gap: 16px;
-    padding: 22px 18px;
+    gap: 8px 14px;
+    padding: 20px 18px;
     border-radius: 22px;
   }
 
@@ -2471,14 +2530,87 @@ a.part-card:hover .part-arrow {
     padding: 7px 10px;
   }
 
-  .exercise-body-top .exercise-instruction.is-compact {
+  .exercise-body-top.has-instruction {
+    display: block;
+  }
+
+  .exercise-body-top.has-instruction .done-toggle {
+    display: none;
+  }
+
+  .exercise-body-top.has-instruction .instruction-toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 44px;
+    padding: 6px 8px 6px 12px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.025);
+    cursor: pointer;
+  }
+
+  .exercise-body-top.has-instruction .instruction-toggle .exercise-instruction,
+  .exercise-body-top.has-instruction .instruction-toggle .exercise-instruction.is-compact {
+    display: block;
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    color: var(--muted);
     font-size: 0.7rem;
-    padding: 5px 11px;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: 0.01em;
+  }
+
+  .exercise-body-top.has-instruction .instruction-toggle .checkbox {
+    display: grid;
+    flex: 0 0 30px;
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    border: 1.5px solid rgba(255, 255, 255, 0.26);
+    background: rgba(255, 255, 255, 0.03);
+  }
+
+  .exercise-body-top.has-instruction .instruction-toggle .checkbox svg {
+    width: 15px;
+    height: 15px;
+    opacity: 0.55;
+    transform: none;
+    color: var(--muted);
+    transition: opacity 0.18s ease, transform 0.18s ease, color 0.18s ease;
+  }
+
+  .exercise-body-top .done-input:checked ~ .instruction-toggle .checkbox {
+    background: var(--green);
+    border-color: var(--green);
+  }
+
+  .done-input:checked ~ .instruction-toggle .checkbox svg {
+    opacity: 1;
+    transform: scale(1);
+    color: #05210f;
   }
 
   .done-toggle {
-    min-height: 36px;
-    padding: 6px 11px 6px 7px;
+    min-height: 34px;
+    gap: 7px;
+    padding: 5px 11px 5px 6px;
+    border-radius: 12px;
+    font-size: 0.78rem;
+  }
+
+  .done-toggle .checkbox {
+    width: 19px;
+    height: 19px;
+    border-radius: 6px;
   }
 
   .task-text {

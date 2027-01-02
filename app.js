@@ -537,11 +537,11 @@
         <p class="hero-sub">${escapeHtml(t('home.sub'))}</p>
       </div>
 
-      <a class="modality-card is-favorite" href="#/sprechen" aria-label="${escapeHtml(t('home.modalityAria'))}">
+      <a class="modality-card is-favorite" href="#/sprechen" aria-label="${escapeHtml(`${t('home.favorite')}: ${t('home.modalityAria')}`)}">
         <span class="modality-bars" aria-hidden="true">${barras}</span>
         <span class="modality-icon" aria-hidden="true">${ICONS.mic}</span>
         <span class="modality-body">
-          <span class="modality-kicker"><span class="favorite-star" aria-hidden="true">${ICONS.star}</span>${escapeHtml(t('home.favorite'))} · ${escapeHtml(t('home.kicker'))}</span>
+          <span class="modality-kicker"><span class="favorite-star" aria-hidden="true">${ICONS.star}</span>${escapeHtml(t('home.kicker'))}</span>
           <span class="modality-title">Sprechen</span>
           <span class="modality-desc">${escapeHtml(t('home.modalityDesc', { cantidad: pluralEjercicios(total) }))}</span>
           <span class="modality-progress">
@@ -893,8 +893,12 @@
     const done = state.completed.has(String(id));
     const tipo = ej.tipo || 'sprechen';
     const esTraducible = tipo === 'sprechen' && CATEGORIAS_TRADUCCION.includes(ej.categoria);
+    const doneId = `done-${id}`;
     const instruccion = ej.instruccion
-      ? `<p class="exercise-instruction${ej.categoria === 'diskussion' ? ' is-compact' : ''}">${escapeHtml(ej.instruccion)}</p>`
+      ? `<label class="instruction-toggle${ej.categoria === 'diskussion' ? ' is-compact' : ''}${done ? ' is-checked' : ''}" for="${escapeHtml(doneId)}">
+          <span class="exercise-instruction${ej.categoria === 'diskussion' ? ' is-compact' : ''}">${escapeHtml(ej.instruccion)}</span>
+          <span class="checkbox" aria-hidden="true">${ICONS.check}</span>
+        </label>`
       : '';
     const botonesIdioma = botonesIdiomaTraduccionHtml();
     let cuerpo = '';
@@ -933,10 +937,10 @@
 
     const audioAcciones = audioEnAcciones ? audioHtml(ej) : '';
 
-    return `<div class="exercise-body-top">
+    return `<div class="exercise-body-top${instruccion ? ' has-instruction' : ''}">
+        <input type="checkbox" class="done-input" id="${escapeHtml(doneId)}" data-done${done ? ' checked' : ''}>
         ${instruccion}
-        <label class="done-toggle${done ? ' is-checked' : ''}">
-          <input type="checkbox" data-done${done ? ' checked' : ''}>
+        <label class="done-toggle${done ? ' is-checked' : ''}" for="${escapeHtml(doneId)}">
           <span class="checkbox" aria-hidden="true">${ICONS.check}</span>
           <span class="done-label">${escapeHtml(t('exercise.done'))}</span>
         </label>
@@ -1690,7 +1694,8 @@
 
       const card = Array.from(ctx.listEl.querySelectorAll('.exercise-card')).find((c) => c.dataset.id === id);
       card?.classList.toggle('is-done', done);
-      checkbox.closest('.done-toggle')?.classList.toggle('is-checked', done);
+      const top = checkbox.closest('.exercise-body-top');
+      top?.querySelectorAll('.done-toggle, .instruction-toggle').forEach((el) => el.classList.toggle('is-checked', done));
       actualizarProgresoSeccion(ctx);
 
       if (ctx.filter !== 'todos') renderLista(ctx);
