@@ -51,6 +51,14 @@ window.DV_I18N = {
     'progress.allDone': 'Alle Übungen erledigt!',
     'progress.pending': 'Noch {n} offen',
 
+    'progressTools.title': 'Fortschritt sichern',
+    'progressTools.desc': 'Exportiere deinen Lernfortschritt als Datei oder importiere ihn auf einem anderen Gerät.',
+    'progressTools.export': 'Exportieren',
+    'progressTools.import': 'Importieren',
+    'progressTools.exported': 'Datei mit deinem Fortschritt heruntergeladen.',
+    'progressTools.imported': 'Fortschritt importiert: {added} neue, insgesamt {total} erledigt.',
+    'progressTools.importError': 'Die Datei enthält keinen gültigen Fortschritt.',
+
     'home.eyebrow': 'B2 Beruf · Prüfungsvorbereitung',
     'home.sub': 'Alle Prüfungsteile für B2 Beruf – Sprechen, Lesen, Hören, Schreiben, Sprachbausteine und Wortschatz.',
     'home.favorite': 'Favorit',
@@ -194,6 +202,14 @@ window.DV_I18N = {
     'progress.allDone': '¡Los tienes todos completados!',
     'progress.pending': '{n} pendientes',
 
+    'progressTools.title': 'Guarda tu progreso',
+    'progressTools.desc': 'Exporta tu progreso como archivo o impórtalo en otro dispositivo.',
+    'progressTools.export': 'Exportar',
+    'progressTools.import': 'Importar',
+    'progressTools.exported': 'Archivo con tu progreso descargado.',
+    'progressTools.imported': 'Progreso importado: {added} nuevos, {total} completados en total.',
+    'progressTools.importError': 'El archivo no contiene un progreso válido.',
+
     'home.eyebrow': 'B2 Beruf · Preparación del examen',
     'home.sub': 'Todas las partes del examen B2 Beruf: Sprechen, Lesen, Hören, Schreiben, Sprachbausteine y Wortschatz.',
     'home.favorite': 'Favorito',
@@ -336,6 +352,14 @@ window.DV_I18N = {
     'progress.none': 'Ще немає завантажених вправ.',
     'progress.allDone': 'Усі вправи виконано!',
     'progress.pending': 'Залишилося: {n}',
+
+    'progressTools.title': 'Зберегти прогрес',
+    'progressTools.desc': 'Експортуй свій прогрес у файл або імпортуй його на іншому пристрої.',
+    'progressTools.export': 'Експортувати',
+    'progressTools.import': 'Імпортувати',
+    'progressTools.exported': 'Файл із твоїм прогресом завантажено.',
+    'progressTools.imported': 'Прогрес імпортовано: {added} нових, загалом {total} виконано.',
+    'progressTools.importError': 'Файл не містить коректного прогресу.',
 
     'home.eyebrow': 'B2 Beruf · Підготовка до іспиту',
     'home.sub': 'Усі частини іспиту B2 Beruf: Sprechen, Lesen, Hören, Schreiben, Sprachbausteine і Wortschatz.',

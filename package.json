@@ -3,12 +3,15 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Práctica de todas las partes de B2 Beruf (Sprechen, Lesen, Hören, Lesen und Schreiben, Hören und Schreiben, Sprachbausteine, Schreiben y Wortschatz) con ejercicios públicos de deutsch-vorbereitung.com",
+  "description": "Práctica de todas las partes de B2 Beruf (Sprechen, Lesen, Hören, Lesen und Schreiben, Hören und Schreiben, Sprachbausteine, Schreiben und Wortschatz) con ejercicios públicos de deutsch-vorbereitung.com",
   "scripts": {
+    "build": "node scripts/build-data.mjs",
     "scrape": "node scripts/scrape.mjs",
     "scrape:test": "node scripts/scrape.mjs --limite=2",
     "serve": "node scripts/serve.mjs",
-    "verify": "node scripts/verify.mjs"
+    "verify": "node scripts/verify.mjs",
+    "check:audios": "node scripts/check-audios.mjs",
+    "test:e2e": "node scripts/e2e/run.mjs"
   },
   "devDependencies": {
     "cheerio": "^1.1.2"

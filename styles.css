@@ -629,6 +629,76 @@ main {
   font-size: 0.82rem;
 }
 
+.progress-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 18px;
+  margin-top: 26px;
+  padding: 18px 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.progress-tools-text {
+  flex: 1 1 300px;
+  min-width: 0;
+}
+
+.progress-tools-text h2 {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.progress-tools-text p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.progress-tools-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.progress-tool-btn {
+  flex: 1 1 140px;
+  min-height: 38px;
+  padding: 0 14px;
+  gap: 7px;
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+
+.progress-tool-btn svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
+.progress-tools-status {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--green);
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.progress-tools-status:empty {
+  display: none;
+}
+
+.progress-tools-status.is-error {
+  color: #fca5a5;
+}
+
 /* ==========================================================================
    Sprechen (tarjetas de partes)
    ========================================================================== */

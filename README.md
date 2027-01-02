@@ -35,19 +35,23 @@ Incluye:
 - **Salto rápido («Zur Übung» / «Ir a…» / «До вправи»)**: botón en la barra fija de búsqueda y filtros que abre un diálogo (hoja inferior en móvil) para escribir un número o título y ver coincidencias en vivo; salta a la tarjeta, la abre y la resalta. Incluye los atajos *Siguiente pendiente* y *Aleatorio*.
 - Botón flotante **volver arriba** tras bajar en la lista.
 - Buscador, filtros (Todos / Pendientes / Completados), progreso guardado en `localStorage` de cada navegador y estado completado por ejercicio.
+- **Exportar / importar progreso**: desde el inicio puedes descargar tu progreso como JSON y fusionarlo en otro dispositivo (sin cuentas ni backend).
+- **Instalable y sin conexión (PWA)**: incluye manifiesto, iconos y un service worker que precachea la aplicación, las 17 categorías y las 4 traducciones; una vez cargada se puede usar aunque no haya red.
 - Sin footer, sin barra lateral de números y sin miga de pan interna.
 
 ## Estructura
 
 ```
 deutsch-vorbereitung/
-├── index.html              # Página estática (sin build), textos por defecto en alemán
+├── index.html              # Página estática, textos por defecto en alemán
 ├── styles.css              # Diseño oscuro y responsive
 ├── i18n.js                 # Traducciones de la interfaz (de / es / uk)
 ├── app.js                  # Router por hash, vistas, detalle interactivo, salto rápido e idioma
 ├── favicon.svg
+├── manifest.webmanifest    # Manifiesto PWA
+├── icons/                  # Iconos 192/512, maskable y apple-touch-icon
 ├── data/
-│   ├── ejercicios.json     # Datos generados por el scraper
+│   ├── ejercicios.json     # Datos generados por el scraper (fuente)
 │   └── traducciones/
 │       ├── es/             # Traducciones al español (diskussion.json, problemlosung.json)
 │       └── uk/             # Traducciones al ucraniano (diskussion.json, problemlosung.json)
@@ -55,10 +59,14 @@ deutsch-vorbereitung/
 │   ├── sources.mjs         # Fuentes configurables (grupo, tipo, parte, activar/desactivar)
 │   ├── parse.mjs           # Parser por tipo de modalidad y sanitizador de HTML
 │   ├── scrape.mjs          # Scraper educativo con caché
+│   ├── build-data.mjs      # Genera dist/ (datos por categoría, índice y sw.js)
+│   ├── check-audios.mjs    # Comprueba que las URLs de audio respondan
 │   ├── verify.mjs          # Comprobación de integridad de los datos
-│   └── serve.mjs           # Servidor local sin dependencias
-├── vercel.json             # Cabecera X-Robots-Tag: noindex, nofollow
-├── .vercelignore           # No sube scripts/, .cache/ ni node_modules/
+│   ├── serve.mjs           # Servidor local sin dependencias (sirve dist/)
+│   └── e2e/                # Suite E2E con Firefox + WebDriver BiDi y runner autónomo
+├── dist/                   # Generado por pnpm build (ignorado por git)
+├── vercel.json             # Build, output dist y cabeceras de caché
+├── .vercelignore           # No sube .cache/, .git/ ni node_modules/
 ├── .cache/html/            # HTML descargado (ignorado por git y Vercel)
 └── package.json
 ```
@@ -77,13 +85,24 @@ deutsch-vorbereitung/
 Requiere Node.js 20+ y pnpm.
 
 ```bash
-pnpm install      # solo instala cheerio para el scraper
-pnpm scrape       # descarga lo que falte y genera data/ejercicios.json
-pnpm verify       # comprueba 2153 ejercicios, campos, etiquetas y muestra
-pnpm serve        # http://127.0.0.1:3000
+pnpm install          # solo instala cheerio para el scraper
+pnpm scrape           # descarga lo que falte y genera data/ejercicios.json
+pnpm verify           # comprueba 2153 ejercicios, campos, etiquetas y muestra
+pnpm build            # genera dist/: datos por categoría, índice, sw.js y copia el shell
+pnpm serve            # genera dist/ y sirve http://127.0.0.1:3000
+pnpm test:e2e         # suite E2E completa (requiere firefox en el PATH)
+pnpm check:audios     # comprueba las URLs de audio (opcional: --limite=50)
 ```
 
-La web no necesita build ni dependencias en tiempo de ejecución.
+La web se sirve como estática desde `dist/` y no necesita dependencias en tiempo de ejecución. En producción, Vercel ejecuta `node scripts/build-data.mjs` como build y publica `dist/`.
+
+### Datos por categoría y caché
+
+- `scripts/build-data.mjs` divide `data/ejercicios.json` en `dist/data/ejercicios/<categoria>.json`, genera `dist/data/indice.json` con totales e IDs, y calcula una versión de datos (hash de los ejercicios y las traducciones).
+- La app carga solo el índice al inicio y descarga una categoría cuando entras en su sección; las peticiones llevan `?v=<versión>`.
+- `dist/sw.js` se genera con la misma versión y precachea el shell, los iconos, el índice, las 17 categorías y las 4 traducciones. En el servidor, las categorías y traducciones se sirven con caché inmutable; `indice.json` y `sw.js` se revalidan siempre.
+- `pnpm serve` y `pnpm test:e2e` regeneran `dist/` automáticamente. Si editas `app.js`, `styles.css`, `i18n.js` o `index.html`, ejecuta `pnpm build` antes de probar con un servidor ya arrancado.
+- `pnpm check:audios` recorre las URLs únicas de audio con concurrencia limitada (`--concurrencia=N`, `--timeout=MS`, `--limite=N`) y no forma parte de `pnpm verify` para no depender de la red.
 
 ## Scraper
 
@@ -237,6 +256,7 @@ Comportamiento:
 ## Progreso e idioma
 
 - El progreso se guarda en `localStorage` con la clave `dv-completados-v1` (un objeto `{ "14970": true }`). Es por navegador: tu progreso y el de tu compañero son independientes.
+- En el inicio, **Exportieren / Exportar** descarga un JSON con el progreso (`{ app, type: "progress", version: 1, exportedAt, completed }`) y **Importieren / Importar** lo fusiona con el progreso actual: añade los IDs válidos que falten, ignora los desconocidos y avisa si el archivo no tiene el formato esperado.
 - El idioma de la interfaz se guarda en `localStorage` con la clave `dv-idioma-v1` (`de`, `es` o `uk`). Si no hay preferencia guardada, se usa alemán. Los textos de la interfaz están en `i18n.js` (`window.DV_I18N` y `window.DV_PLURAL`).
 - El idioma de la ayuda de traducción se guarda aparte en `dv-traduccion-idioma-v1` (`es` o `uk`, por defecto `es`).
 - Al cambiar de idioma se conservan la búsqueda, el filtro activo y la tarjeta desplegada.
@@ -247,11 +267,12 @@ Comportamiento:
 - La cabecera sticky pinta la navegación contextual en `[data-site-nav]` mediante `actualizarNav(route)` según la ruta; se convierte en dos filas por debajo de 900 px.
 - El diálogo de salto rápido (`.jump-dialog`) se centra en escritorio y es una hoja inferior en pantallas de hasta 600 px; el botón de volver arriba (`.to-top-btn`) aparece a partir de 600 px de scroll.
 - Las preguntas tipo test, los desplegables de *Sprachbausteine* y los ejemplos desplegables se gestionan con delegación de eventos en `bindSeccion` y `manejarQuiz` / `manejarSprachbausteine`; las respuestas no se guardan al cerrar el detalle.
+- El service worker se registra al cargar la página (`registrarServiceWorker`). La navegación usa red primero con respaldo de la caché; el resto de recursos del mismo origen salen de la caché precargada. Los audios externos y las fuentes de Google no se cachean, así que sin conexión se usa la fuente del sistema y los audios no están disponibles.
 - No hay footer, ni barra lateral de números, ni breadcrumb interno.
 
 ## Despliegue en Vercel
 
-La web es 100 % estática, sin comando de build. `vercel.json` añade `X-Robots-Tag: noindex, nofollow` y `.vercelignore` excluye `scripts/`, `.cache/`, `node_modules/`, etc.
+La web es estática, pero necesita un build que genera `dist/`. `vercel.json` define `buildCommand: "node scripts/build-data.mjs"` y `outputDirectory: "dist"`, añade `X-Robots-Tag: noindex, nofollow`, cachea de forma inmutable las categorías y traducciones versionadas, y revalida `indice.json` y `sw.js`. `.vercelignore` excluye `.cache/`, `.git/`, `node_modules/`, etc., pero deja subir `scripts/` y `data/` para que el build funcione.
 
 **Opción A — CLI** (en este equipo la sesión de Vercel ya está iniciada; en otro equipo, haz antes `pnpm dlx vercel login`):
 
@@ -259,13 +280,13 @@ La web es 100 % estática, sin comando de build. `vercel.json` añade `X-Robots-
 pnpm dlx vercel@latest deploy --prod --yes
 ```
 
-Cuando pregunte: Framework Preset **Other**, Build Command vacío, Output Directory `./`.
+El proyecto ya tiene `vercel.json` con el preset **Other**, Build Command y Output Directory configurados.
 
 **Opción B — desde GitHub**:
 
-1. Sube el proyecto a un repositorio (`.gitignore` ya excluye `node_modules/` y `.cache/`).
+1. Sube el proyecto a un repositorio (`.gitignore` ya excluye `dist/`, `node_modules/` y `.cache/`).
 2. En Vercel: *Add New → Project* e importa el repo.
-3. Framework Preset **Other**, Build Command vacío, Output Directory `./`.
+3. Mantén la configuración de `vercel.json` (Framework Preset **Other**, Build Command `node scripts/build-data.mjs`, Output Directory `dist`).
 4. Deploy. Cada push a `main` publica automáticamente en producción.
 
 ## Nota sobre el material original

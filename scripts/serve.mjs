@@ -7,10 +7,14 @@ import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { buildData } from './build-data.mjs';
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const PROYECTO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const ROOT = path.join(PROYECTO, 'dist');
 const PORT = Number(process.env.PORT || 3000);
 const HOST = process.env.HOST || '127.0.0.1';
+
+await buildData({ quiet: true });
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -18,6 +22,7 @@ const MIME = {
   '.js': 'text/javascript; charset=utf-8',
   '.mjs': 'text/javascript; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
+  '.webmanifest': 'application/manifest+json; charset=utf-8',
   '.svg': 'image/svg+xml; charset=utf-8',
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
@@ -28,7 +33,7 @@ const MIME = {
   '.woff2': 'font/woff2',
 };
 
-const BLOQUEADOS = ['scripts', '.cache', 'node_modules', '.git', '.vercel'];
+const BLOQUEADOS = [];
 
 const server = createServer(async (req, res) => {
   try {

@@ -23,6 +23,8 @@
     spark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/><path d="M19 16l.7 2.3L22 19l-2.3.7L19 22l-.7-2.3L16 19l2.3-.7L19 16z"/></svg>',
     jump: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5v9a2 2 0 0 0 2 2h12"/><path d="M15 12l4 4-4 4"/></svg>',
     arrowUp: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M6 11l6-6 6 6"/></svg>',
+    download: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>',
+    upload: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V5"/><path d="M7 9l5-5 5 5"/><path d="M5 20h14"/></svg>',
     book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.3 5 8 4.2 4 4.5v14c4-.3 6.3.5 8 2 1.7-1.5 4-2.3 8-2v-14c-4-.3-6.3.5-8 2z"/><path d="M12 6.5v14"/></svg>',
     headphones: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="2"/><rect x="17" y="14" width="4" height="6" rx="2"/></svg>',
     pen: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>',
@@ -179,8 +181,10 @@
   const BARRAS_HOME = [34, 58, 42, 78, 52, 96, 68, 48, 86, 40, 66, 90, 54, 32];
 
   const state = {
-    data: null,
-    loadingPromise: null,
+    indice: null,
+    indicePromise: null,
+    categoriasPromesas: new Map(),
+    categoriasCargadas: new Set(),
     ejerciciosPorId: new Map(),
     ejerciciosPorCategoria: new Map(),
     completed: loadCompleted(),
@@ -354,12 +358,20 @@
   }
 
   function getTotalCategoria(categoria) {
-    const meta = state.data?.meta?.secciones?.[categoria];
-    if (meta && Number.isFinite(Number(meta.total))) return Number(meta.total);
+    const seccion = state.indice?.secciones?.[categoria];
+    if (seccion && Number.isFinite(Number(seccion.total))) return Number(seccion.total);
     return getLista(categoria).length;
   }
 
   function getCompletadosCategoria(categoria) {
+    const ids = state.indice?.secciones?.[categoria]?.ids;
+    if (Array.isArray(ids)) {
+      let n = 0;
+      for (const id of ids) {
+        if (state.completed.has(String(id))) n += 1;
+      }
+      return n;
+    }
     let n = 0;
     for (const ej of getLista(categoria)) {
       if (state.completed.has(String(ej.id))) n += 1;
@@ -417,44 +429,58 @@
 
   // ---------- Carga de datos ----------
 
-  function cargarDatos() {
-    if (state.data) return Promise.resolve(state.data);
-    if (state.loadingPromise) return state.loadingPromise;
+  function cargarIndice() {
+    if (state.indice) return Promise.resolve(state.indice);
+    if (state.indicePromise) return state.indicePromise;
 
-    state.loadingPromise = (async () => {
-      const res = await fetch('./data/ejercicios.json', { cache: 'no-cache' });
+    state.indicePromise = (async () => {
+      const res = await fetch('./data/indice.json', { cache: 'no-cache' });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
-      if (!data || !Array.isArray(data.ejercicios)) {
-        throw new Error('El archivo de datos no tiene el formato esperado.');
+      if (!data || typeof data.secciones !== 'object' || !data.secciones) {
+        throw new Error('El índice de datos no tiene el formato esperado.');
       }
-
-      state.ejerciciosPorId = new Map();
-      state.ejerciciosPorCategoria = new Map();
-
-      for (const parte of PARTES) state.ejerciciosPorCategoria.set(parte.id, []);
-
-      for (const ej of data.ejercicios) {
-        const id = String(ej.id);
-        state.ejerciciosPorId.set(id, ej);
-        if (!state.ejerciciosPorCategoria.has(ej.categoria)) {
-          state.ejerciciosPorCategoria.set(ej.categoria, []);
-        }
-        state.ejerciciosPorCategoria.get(ej.categoria).push(ej);
-      }
-
-      for (const lista of state.ejerciciosPorCategoria.values()) {
-        lista.sort(compararEjercicios);
-      }
-
-      state.data = data;
+      state.indice = data;
       return data;
     })();
 
-    state.loadingPromise.catch(() => {
-      state.loadingPromise = null;
+    state.indicePromise.catch(() => {
+      state.indicePromise = null;
     });
-    return state.loadingPromise;
+    return state.indicePromise;
+  }
+
+  function cargarCategoria(categoria) {
+    if (state.categoriasCargadas.has(categoria)) return Promise.resolve(getLista(categoria));
+    if (state.categoriasPromesas.has(categoria)) return state.categoriasPromesas.get(categoria);
+
+    const promesa = (async () => {
+      const indice = await cargarIndice();
+      const version = encodeURIComponent(indice.version ?? '');
+      const res = await fetch(`./data/ejercicios/${encodeURIComponent(categoria)}.json?v=${version}`, { cache: 'default' });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      if (!Array.isArray(data)) throw new Error('El archivo de la sección no tiene el formato esperado.');
+
+      const lista = [];
+      for (const ej of data) {
+        const id = String(ej.id);
+        if (!ej.categoria) ej.categoria = categoria;
+        state.ejerciciosPorId.set(id, ej);
+        lista.push(ej);
+      }
+      lista.sort(compararEjercicios);
+      state.ejerciciosPorCategoria.set(categoria, lista);
+      state.categoriasCargadas.add(categoria);
+      return lista;
+    })();
+
+    state.categoriasPromesas.set(categoria, promesa);
+    promesa.then(
+      () => state.categoriasPromesas.delete(categoria),
+      () => state.categoriasPromesas.delete(categoria),
+    );
+    return promesa;
   }
 
   function compararEjercicios(a, b) {
@@ -564,6 +590,19 @@
       </div>
       <div class="modalities-grid">
         ${otros.map((g, i) => modalityMiniHtml(g, i)).join('')}
+      </div>
+
+      <div class="progress-tools">
+        <div class="progress-tools-text">
+          <h2>${escapeHtml(t('progressTools.title'))}</h2>
+          <p>${escapeHtml(t('progressTools.desc'))}</p>
+        </div>
+        <div class="progress-tools-actions">
+          <button type="button" class="btn-secondary progress-tool-btn" data-export-progress>${ICONS.download}${escapeHtml(t('progressTools.export'))}</button>
+          <button type="button" class="btn-secondary progress-tool-btn" data-import-progress>${ICONS.upload}${escapeHtml(t('progressTools.import'))}</button>
+          <input type="file" accept="application/json,.json" data-import-input hidden>
+        </div>
+        <p class="progress-tools-status" data-progress-status role="status" aria-live="polite"></p>
       </div>
 
       <p class="home-note">${escapeHtml(t('home.note'))}</p>
@@ -1038,7 +1077,8 @@
     if (state.traduccionesCache.has(clave)) return state.traduccionesCache.get(clave);
     let mapa = null;
     try {
-      const res = await fetch(`./data/traducciones/${idioma}/${categoria}.json`, { cache: 'no-cache' });
+      const version = encodeURIComponent(state.indice?.version ?? '');
+      const res = await fetch(`./data/traducciones/${idioma}/${categoria}.json?v=${version}`, { cache: 'default' });
       if (res.ok) {
         const data = await res.json();
         if (data && typeof data.ejercicios === 'object' && data.ejercicios) mapa = data.ejercicios;
@@ -1866,6 +1906,13 @@
     nav.innerHTML = `<a href="#/" class="nav-link is-active" aria-current="page">${escapeHtml(t('nav.home'))}</a>${sep}<a href="#/sprechen" class="nav-link">${escapeHtml(t('nav.sprechen'))}</a>`;
   }
 
+  function mostrarErrorCarga(app, error) {
+    state.ctxActual = null;
+    document.title = t('error.docTitle');
+    app.innerHTML = errorHtml(error);
+    app.querySelector('[data-retry]')?.addEventListener('click', () => render({ scroll: false }));
+  }
+
   let renderSeq = 0;
 
   async function render({ scroll = true } = {}) {
@@ -1884,22 +1931,31 @@
       return;
     }
 
-    if (!state.data) {
+    if (!state.indice) {
       app.innerHTML = loadingHtml();
       try {
-        await cargarDatos();
+        await cargarIndice();
       } catch (error) {
         if (seq !== renderSeq) return;
-        state.ctxActual = null;
-        document.title = t('error.docTitle');
-        app.innerHTML = errorHtml(error);
-        app.querySelector('[data-retry]')?.addEventListener('click', () => {
-          state.loadingPromise = null;
-          render({ scroll: false });
-        });
+        mostrarErrorCarga(app, error);
         return;
       }
       if (seq !== renderSeq) return;
+    }
+
+    if (route.name === 'seccion') {
+      const parte = PARTES.find((p) => p.id === route.categoria);
+      if (parte && !state.categoriasCargadas.has(parte.id)) {
+        app.innerHTML = loadingHtml();
+        try {
+          await cargarCategoria(parte.id);
+        } catch (error) {
+          if (seq !== renderSeq) return;
+          mostrarErrorCarga(app, error);
+          return;
+        }
+        if (seq !== renderSeq) return;
+      }
     }
 
     if (route.name === 'home') {
@@ -1949,9 +2005,99 @@
     }
   }
 
+  function mostrarEstadoProgreso(mensaje, esError = false) {
+    const el = document.querySelector('[data-progress-status]');
+    if (!el) return;
+    el.textContent = mensaje;
+    el.classList.toggle('is-error', esError);
+  }
+
+  function exportarProgreso() {
+    const payload = {
+      app: 'deutsch-b2-beruf',
+      type: 'progress',
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      completed: Array.from(state.completed).sort((a, b) => a.localeCompare(b, 'de', { numeric: true })),
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const enlace = document.createElement('a');
+    enlace.href = url;
+    enlace.download = `deutsch-b2-beruf-fortschritt-${new Date().toISOString().slice(0, 10)}.json`;
+    document.body.appendChild(enlace);
+    enlace.click();
+    enlace.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    mostrarEstadoProgreso(t('progressTools.exported'));
+  }
+
+  function idsValidosProgreso() {
+    const ids = new Set();
+    for (const seccion of Object.values(state.indice?.secciones ?? {})) {
+      for (const id of seccion.ids ?? []) ids.add(String(id));
+    }
+    return ids;
+  }
+
+  async function importarProgreso(file, input) {
+    try {
+      if (file.size > 5 * 1024 * 1024) throw new Error('demasiado grande');
+      const data = JSON.parse(await file.text());
+      const bruto = Array.isArray(data) ? data : data?.completed;
+      if (!Array.isArray(bruto)) throw new Error('formato no válido');
+      const validos = idsValidosProgreso();
+      let añadidos = 0;
+      for (const id of bruto) {
+        const key = String(id);
+        if (validos.has(key) && !state.completed.has(key)) {
+          state.completed.add(key);
+          añadidos += 1;
+        }
+      }
+      guardarCompletados();
+      await render({ scroll: false });
+      mostrarEstadoProgreso(t('progressTools.imported', { added: añadidos, total: state.completed.size }));
+    } catch {
+      mostrarEstadoProgreso(t('progressTools.importError'), true);
+    } finally {
+      if (input) input.value = '';
+    }
+  }
+
+  function bindProgreso() {
+    const app = document.getElementById('app');
+    if (!app) return;
+    app.addEventListener('click', (event) => {
+      if (event.target.closest('[data-export-progress]')) {
+        exportarProgreso();
+        return;
+      }
+      if (event.target.closest('[data-import-progress]')) {
+        app.querySelector('[data-import-input]')?.click();
+      }
+    });
+    app.addEventListener('change', (event) => {
+      const input = event.target.closest('[data-import-input]');
+      const file = input?.files?.[0];
+      if (file) importarProgreso(file, input);
+    });
+  }
+
+  function registrarServiceWorker() {
+    if (!('serviceWorker' in navigator)) return;
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {
+        /* sin soporte o sin conexión: la web sigue funcionando */
+      });
+    });
+  }
+
   function init() {
     actualizarTextosEstaticos();
     bindIdioma();
+    bindProgreso();
+    registrarServiceWorker();
 
     const skip = document.querySelector('.skip-link');
     skip?.addEventListener('click', (event) => {
