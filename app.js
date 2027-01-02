@@ -894,12 +894,22 @@
     const tipo = ej.tipo || 'sprechen';
     const esTraducible = tipo === 'sprechen' && CATEGORIAS_TRADUCCION.includes(ej.categoria);
     const doneId = `done-${id}`;
+    const doneLabel = escapeHtml(t('exercise.done'));
     const instruccion = ej.instruccion
       ? `<label class="instruction-toggle${ej.categoria === 'diskussion' ? ' is-compact' : ''}${done ? ' is-checked' : ''}" for="${escapeHtml(doneId)}">
           <span class="exercise-instruction${ej.categoria === 'diskussion' ? ' is-compact' : ''}">${escapeHtml(ej.instruccion)}</span>
-          <span class="checkbox" aria-hidden="true">${ICONS.check}</span>
+          <span class="instruction-toggle-action">
+            <span class="checkbox" aria-hidden="true">${ICONS.check}</span>
+            <span class="done-label">${doneLabel}</span>
+          </span>
         </label>`
       : '';
+    const botonErledigt = instruccion
+      ? ''
+      : `<label class="done-toggle${done ? ' is-checked' : ''}" for="${escapeHtml(doneId)}">
+          <span class="checkbox" aria-hidden="true">${ICONS.check}</span>
+          <span class="done-label">${doneLabel}</span>
+        </label>`;
     const botonesIdioma = botonesIdiomaTraduccionHtml();
     let cuerpo = '';
     let audioEnAcciones = false;
@@ -938,12 +948,9 @@
     const audioAcciones = audioEnAcciones ? audioHtml(ej) : '';
 
     return `<div class="exercise-body-top${instruccion ? ' has-instruction' : ''}">
-        <input type="checkbox" class="done-input" id="${escapeHtml(doneId)}" data-done${done ? ' checked' : ''}>
+        <input type="checkbox" class="done-input" id="${escapeHtml(doneId)}" data-done${done ? ' checked' : ''} aria-label="${doneLabel}">
         ${instruccion}
-        <label class="done-toggle${done ? ' is-checked' : ''}" for="${escapeHtml(doneId)}">
-          <span class="checkbox" aria-hidden="true">${ICONS.check}</span>
-          <span class="done-label">${escapeHtml(t('exercise.done'))}</span>
-        </label>
+        ${botonErledigt}
       </div>
 
       ${cuerpo}
@@ -1306,6 +1313,17 @@
       .join('');
   }
 
+  function ajustarJumpViewport(ctx) {
+    const dialog = ctx.jumpDialog;
+    if (!dialog?.open) return;
+    const vv = window.visualViewport;
+    const altoVisual = vv ? vv.height : window.innerHeight;
+    const topVisual = vv ? vv.offsetTop : 0;
+    const bottom = Math.max(0, Math.round(window.innerHeight - (topVisual + altoVisual)));
+    dialog.style.setProperty('--jump-vv-bottom', `${bottom}px`);
+    dialog.style.setProperty('--jump-vv-height', `${Math.round(altoVisual)}px`);
+  }
+
   function abrirJump(ctx) {
     if (!ctx.jumpDialog) return;
     ctx.jumpInput.value = '';
@@ -1313,8 +1331,26 @@
     ctx.jumpHint.textContent = t('jump.hint');
     ctx.jumpHint.classList.remove('is-warning');
     if (!ctx.jumpDialog.open) ctx.jumpDialog.showModal();
+
+    const actualizar = () => ajustarJumpViewport(ctx);
+    ctx.jumpViewportHandler?.();
+    ctx.jumpViewportHandler = () => {
+      window.visualViewport?.removeEventListener('resize', actualizar);
+      window.visualViewport?.removeEventListener('scroll', actualizar);
+      window.removeEventListener('resize', actualizar);
+      clearTimeout(ctx.jumpViewportTimer);
+    };
+    window.visualViewport?.addEventListener('resize', actualizar);
+    window.visualViewport?.addEventListener('scroll', actualizar);
+    window.addEventListener('resize', actualizar);
+    ctx.jumpViewportTimer = setTimeout(actualizar, 350);
+
+    ajustarJumpViewport(ctx);
     ctx.jumpInput.focus({ preventScroll: true });
-    requestAnimationFrame(() => ctx.jumpInput.focus({ preventScroll: true }));
+    requestAnimationFrame(() => {
+      ajustarJumpViewport(ctx);
+      ctx.jumpInput.focus({ preventScroll: true });
+    });
   }
 
   function saltarAEjercicio(ctx, id) {
@@ -1666,6 +1702,15 @@
     });
 
     ctx.jumpBtn?.addEventListener('click', () => abrirJump(ctx));
+    ctx.jumpDialog?.addEventListener('close', () => {
+      ctx.jumpViewportHandler?.();
+      ctx.jumpViewportHandler = null;
+    });
+    ctx.jumpDialog?.addEventListener('focusin', () => {
+      if (!ctx.jumpDialog?.open) return;
+      requestAnimationFrame(() => ajustarJumpViewport(ctx));
+      setTimeout(() => ajustarJumpViewport(ctx), 320);
+    });
     ctx.jumpDialog?.addEventListener('click', (event) => {
       if (event.target === ctx.jumpDialog) ctx.jumpDialog.close();
     });

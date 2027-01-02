@@ -1154,12 +1154,17 @@ a.part-card:hover .part-arrow {
 }
 
 .reset-btn {
-  padding: 4px 2px;
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 2px;
   border: 0;
   background: none;
   color: var(--accent-strong);
   font-size: 0.82rem;
   font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
   cursor: pointer;
 }
 
@@ -1375,44 +1380,72 @@ a.part-card:hover .part-arrow {
 
 .instruction-toggle {
   display: flex;
-  flex: 1 1 420px;
+  align-items: center;
+  gap: 12px;
+  flex: 1 1 100%;
   min-width: 0;
-  cursor: default;
-}
-
-.instruction-toggle.is-compact {
-  flex: 0 1 auto;
-}
-
-.instruction-toggle .checkbox {
-  display: none;
-}
-
-.exercise-body-top .exercise-instruction {
-  margin: 0;
-  flex: 1 1 420px;
-  width: auto;
-  max-width: 100%;
-  padding: 8px 12px;
+  min-height: 44px;
+  padding: 6px 8px 6px 14px;
   border: 1px solid var(--border);
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.025);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.instruction-toggle:hover {
+  border-color: var(--border-strong);
+}
+
+.instruction-toggle .exercise-instruction,
+.instruction-toggle .exercise-instruction.is-compact {
+  display: block;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
   color: var(--muted);
   font-size: 0.82rem;
   font-weight: 500;
   line-height: 1.45;
+  letter-spacing: normal;
 }
 
-.exercise-body-top .exercise-instruction.is-compact {
+.instruction-toggle-action {
   display: inline-flex;
   align-items: center;
-  flex: 0 1 auto;
-  min-height: 36px;
-  padding: 6px 14px;
-  border-radius: 999px;
-  font-size: 0.74rem;
-  line-height: 1.35;
-  letter-spacing: 0.01em;
+  gap: 8px;
+  flex: none;
+  padding-left: 12px;
+  border-left: 1px solid var(--border);
+  color: var(--text-soft);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.instruction-toggle .checkbox {
+  display: grid;
+  flex: 0 0 26px;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  border: 1.5px solid rgba(255, 255, 255, 0.26);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.instruction-toggle .checkbox svg {
+  width: 13px;
+  height: 13px;
+  opacity: 0;
+  transform: scale(0.5);
+  color: #05210f;
+  transition: opacity 0.16s ease, transform 0.18s ease, color 0.18s ease;
 }
 
 .exercise-body .task-text {
@@ -2542,72 +2575,40 @@ a.part-card:hover .part-arrow {
     font-size: 1.08rem;
   }
 
-  .exercise-body-top .exercise-instruction {
-    font-size: 0.78rem;
-    padding: 7px 10px;
-  }
-
   .exercise-body-top.has-instruction {
     display: block;
   }
 
-  .exercise-body-top.has-instruction .done-toggle {
-    display: none;
-  }
-
   .exercise-body-top.has-instruction .instruction-toggle {
-    display: flex;
-    align-items: center;
     gap: 8px;
     width: 100%;
     min-height: 40px;
     padding: 6px 7px 6px 11px;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    background: rgba(255, 255, 255, 0.025);
-    cursor: pointer;
   }
 
   .exercise-body-top.has-instruction .instruction-toggle .exercise-instruction,
   .exercise-body-top.has-instruction .instruction-toggle .exercise-instruction.is-compact {
-    display: block;
-    flex: 1 1 auto;
-    min-width: 0;
-    min-height: 0;
-    margin: 0;
-    padding: 0;
-    border: 0;
-    border-radius: 0;
-    background: none;
-    color: var(--muted);
     font-size: 0.7rem;
-    font-weight: 500;
     line-height: 1.4;
     letter-spacing: 0.01em;
   }
 
-  .exercise-body-top.has-instruction .instruction-toggle .checkbox {
-    display: grid;
-    flex: 0 0 26px;
-    width: 26px;
-    height: 26px;
-    border-radius: 8px;
-    border: 1.5px solid rgba(255, 255, 255, 0.26);
-    background: rgba(255, 255, 255, 0.03);
+  .instruction-toggle-action {
+    gap: 0;
+    padding-left: 0;
+    border-left: 0;
   }
 
-  .exercise-body-top.has-instruction .instruction-toggle .checkbox svg {
-    width: 13px;
-    height: 13px;
-    opacity: 0;
-    transform: scale(0.5);
-    color: #05210f;
-    transition: opacity 0.16s ease, transform 0.18s ease, color 0.18s ease;
-  }
-
-  .exercise-body-top .done-input:checked ~ .instruction-toggle .checkbox {
-    background: var(--green);
-    border-color: var(--green);
+  .exercise-body-top.has-instruction .instruction-toggle .done-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
   }
 
   .done-input:checked ~ .instruction-toggle .checkbox svg {
@@ -2698,7 +2699,7 @@ a.part-card:hover .part-arrow {
   }
 
   .jump-dialog {
-    inset: auto 0 0 0;
+    inset: auto 0 var(--jump-vv-bottom, 0px) 0;
     margin: 0;
     width: 100%;
     height: auto;
@@ -2709,11 +2710,20 @@ a.part-card:hover .part-arrow {
   }
 
   .jump-panel {
+    max-height: calc(var(--jump-vv-height, 100dvh) - 16px);
     padding: 18px 16px calc(18px + env(safe-area-inset-bottom, 0px));
     border-radius: 24px 24px 0 0;
     border-left: 0;
     border-right: 0;
     border-bottom: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .jump-field input,
+  .search-field input {
+    font-size: 16px;
   }
 
   .jump-results {
