@@ -1297,7 +1297,7 @@ a.part-card:hover .part-arrow {
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  transition: transform 0.24s ease, color 0.2s ease, background 0.2s ease;
+  transition: transform 0.2s cubic-bezier(0.22, 0.8, 0.25, 1), color 0.2s ease, background 0.2s ease;
 }
 
 .exercise-chevron svg {
@@ -1342,21 +1342,6 @@ a.part-card:hover .part-arrow {
   grid-column: 1 / -1;
   min-width: 0;
   scroll-margin-top: calc(var(--header-h) + 160px);
-}
-
-.exercise-detail:not([hidden]) {
-  animation: detailIn 0.26s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-}
-
-@keyframes detailIn {
-  from {
-    opacity: 0;
-    transform: translateY(-6px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
 }
 
 .exercise-body {
@@ -1871,12 +1856,44 @@ a.part-card:hover .part-arrow {
 .done-input:checked ~ .done-toggle .checkbox {
   background: var(--green);
   border-color: var(--green);
+  animation: checkPop 0.22s cubic-bezier(0.22, 1.3, 0.36, 1);
 }
 
 .done-input:checked ~ .instruction-toggle .checkbox svg,
 .done-input:checked ~ .done-toggle .checkbox svg {
   opacity: 1;
   transform: scale(1);
+  animation: tickPop 0.2s cubic-bezier(0.22, 1.3, 0.36, 1);
+}
+
+@keyframes checkPop {
+  0% {
+    transform: scale(0.9);
+    box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.38);
+  }
+  55% {
+    transform: scale(1.06);
+    box-shadow: 0 0 0 5px rgba(74, 222, 128, 0);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(74, 222, 128, 0);
+  }
+}
+
+@keyframes tickPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.45);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
 .done-toggle.is-checked {
@@ -2541,10 +2558,10 @@ a.part-card:hover .part-arrow {
   .exercise-body-top.has-instruction .instruction-toggle {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     width: 100%;
-    min-height: 44px;
-    padding: 6px 8px 6px 12px;
+    min-height: 40px;
+    padding: 6px 7px 6px 11px;
     border: 1px solid var(--border);
     border-radius: 12px;
     background: rgba(255, 255, 255, 0.025);
@@ -2571,21 +2588,21 @@ a.part-card:hover .part-arrow {
 
   .exercise-body-top.has-instruction .instruction-toggle .checkbox {
     display: grid;
-    flex: 0 0 30px;
-    width: 30px;
-    height: 30px;
-    border-radius: 9px;
+    flex: 0 0 26px;
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
     border: 1.5px solid rgba(255, 255, 255, 0.26);
     background: rgba(255, 255, 255, 0.03);
   }
 
   .exercise-body-top.has-instruction .instruction-toggle .checkbox svg {
-    width: 15px;
-    height: 15px;
-    opacity: 0.55;
-    transform: none;
-    color: var(--muted);
-    transition: opacity 0.18s ease, transform 0.18s ease, color 0.18s ease;
+    width: 13px;
+    height: 13px;
+    opacity: 0;
+    transform: scale(0.5);
+    color: #05210f;
+    transition: opacity 0.16s ease, transform 0.18s ease, color 0.18s ease;
   }
 
   .exercise-body-top .done-input:checked ~ .instruction-toggle .checkbox {
@@ -2608,8 +2625,8 @@ a.part-card:hover .part-arrow {
   }
 
   .done-toggle .checkbox {
-    width: 19px;
-    height: 19px;
+    width: 18px;
+    height: 18px;
     border-radius: 6px;
   }
 

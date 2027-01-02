@@ -1164,6 +1164,30 @@
     ultimaDeFila.after(detalle);
     detalle.querySelectorAll('.task-text').forEach(decorarTarea);
 
+    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (!reduce && typeof detalle.animate === 'function') {
+      const alto = Math.round(detalle.getBoundingClientRect().height);
+      if (alto > 0) {
+        detalle.style.overflow = 'hidden';
+        const anim = detalle.animate(
+          [{ height: '0px' }, { height: `${alto}px` }],
+          { duration: 220, easing: 'cubic-bezier(0.22, 0.8, 0.25, 1)' }
+        );
+        const limpiar = () => {
+          detalle.style.overflow = '';
+        };
+        anim.onfinish = limpiar;
+        anim.oncancel = limpiar;
+      }
+      detalle.querySelector('.exercise-body')?.animate(
+        [
+          { opacity: 0, transform: 'translateY(-4px)' },
+          { opacity: 1, transform: 'none' },
+        ],
+        { duration: 200, easing: 'cubic-bezier(0.22, 0.8, 0.25, 1)' }
+      );
+    }
+
     if (CATEGORIAS_TRADUCCION.includes(ej.categoria)) {
       const idioma = state.traduccionIdioma;
       cargarTraduccion(idioma, ej.categoria).then(() => {
@@ -1771,6 +1795,7 @@
     const nav = document.querySelector('[data-site-nav]');
     if (!nav) return;
     const sep = '<span class="nav-sep" aria-hidden="true">›</span>';
+    const inicio = `<a href="#/" class="nav-link">${escapeHtml(t('nav.home'))}</a>`;
     if (route.name === 'seccion') {
       const parte = PARTES.find((p) => p.id === route.categoria);
       const grupo = getGrupoDeParte(parte);
@@ -1780,20 +1805,20 @@
       }
       const secciones = getPartesGrupo(grupo.id);
       if (secciones.length > 1) {
-        nav.innerHTML = `<a href="#/${escapeHtml(grupo.id)}" class="nav-link nav-parent">${escapeHtml(grupo.titulo)}</a>${sep}<span class="nav-current" aria-current="page">${escapeHtml(parte.nombre)}</span>`;
+        nav.innerHTML = `${inicio}${sep}<a href="#/${escapeHtml(grupo.id)}" class="nav-link nav-parent">${escapeHtml(grupo.titulo)}</a>${sep}<span class="nav-current" aria-current="page">${escapeHtml(parte.nombre)}</span>`;
       } else {
-        nav.innerHTML = `<a href="#/${escapeHtml(grupo.id)}" class="nav-link is-active" aria-current="page">${escapeHtml(grupo.titulo)}</a>`;
+        nav.innerHTML = `${inicio}${sep}<a href="#/${escapeHtml(grupo.id)}" class="nav-link is-active" aria-current="page">${escapeHtml(grupo.titulo)}</a>`;
       }
       return;
     }
     if (route.name === 'grupo') {
       const grupo = getGrupo(route.grupo);
       const label = grupo ? grupo.titulo : '';
-      nav.innerHTML = `<a href="#/${escapeHtml(grupo?.id ?? '')}" class="nav-link is-active" aria-current="page">${escapeHtml(label)}</a>`;
+      nav.innerHTML = `${inicio}${sep}<a href="#/${escapeHtml(grupo?.id ?? '')}" class="nav-link is-active" aria-current="page">${escapeHtml(label)}</a>`;
       return;
     }
-    // Inicio: mantenemos Sprechen (favorito) como acceso directo.
-    nav.innerHTML = `<a href="#/sprechen" class="nav-link">${escapeHtml(t('nav.sprechen'))}</a>`;
+    // Inicio: enlace activo a la portada y acceso directo a Sprechen (favorito).
+    nav.innerHTML = `<a href="#/" class="nav-link is-active" aria-current="page">${escapeHtml(t('nav.home'))}</a>${sep}<a href="#/sprechen" class="nav-link">${escapeHtml(t('nav.sprechen'))}</a>`;
   }
 
   let renderSeq = 0;
