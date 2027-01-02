@@ -1096,6 +1096,17 @@
     return mapa?.[String(ej.id)] ?? null;
   }
 
+  function tieneAlgunaTranscripcionTraducida(ej) {
+    if (!ej) return false;
+    const porIdioma = state.indice?.transcripciones;
+    if (!porIdioma) return false;
+    const id = String(ej.id);
+    const cat = String(ej.categoria || '');
+    return Object.values(porIdioma).some(
+      (porCategoria) => Array.isArray(porCategoria?.[cat]) && porCategoria[cat].includes(id),
+    );
+  }
+
   function aplicarTraduccionDetalle(detalle, ej) {
     if (!detalle || !ej) return;
     const tr = getTraduccion(ej);
@@ -1141,19 +1152,31 @@
       }
     }
 
-    const tieneTranscripcion = Boolean(tr.transcripcion && ej.transcripcion);
-    if (toolsTrans) toolsTrans.hidden = !tieneTranscripcion;
-    if (langsTrans) langsTrans.hidden = !(tieneTranscripcion && traduccionUI.transcripcionTraducida);
+    const tieneTranscripcionOriginal = Boolean(ej.transcripcion);
+    const tieneTraduccionTranscripcion = Boolean(tr.transcripcion && tieneTranscripcionOriginal);
+    const hayTraduccionTranscripcion =
+      tieneTranscripcionOriginal && tieneAlgunaTranscripcionTraducida(ej);
+    if (toolsTrans) toolsTrans.hidden = !hayTraduccionTranscripcion;
+    if (langsTrans) {
+      langsTrans.hidden = !(
+        hayTraduccionTranscripcion &&
+        (traduccionUI.transcripcionTraducida || !tieneTraduccionTranscripcion)
+      );
+    }
     if (btnTrans) {
-      btnTrans.hidden = !tieneTranscripcion;
-      if (tieneTranscripcion) {
-        const activa = traduccionUI.transcripcionTraducida;
+      btnTrans.hidden = !hayTraduccionTranscripcion;
+      if (hayTraduccionTranscripcion) {
+        const activa = tieneTraduccionTranscripcion && traduccionUI.transcripcionTraducida;
+        btnTrans.disabled = !tieneTraduccionTranscripcion;
         btnTrans.textContent = t(activa ? 'translation.showTranscriptDe' : 'translation.translateTranscript');
         btnTrans.setAttribute('aria-pressed', String(activa));
       }
     }
     if (bodyTrans && bodyTrans.dataset.loaded === '1') {
-      const texto = traduccionUI.transcripcionTraducida && tr.transcripcion ? tr.transcripcion : ej.transcripcion;
+      const texto =
+        tieneTraduccionTranscripcion && traduccionUI.transcripcionTraducida
+          ? tr.transcripcion
+          : ej.transcripcion;
       bodyTrans.replaceChildren(construirTranscripcion(texto));
     }
   }
@@ -1726,7 +1749,7 @@
       if (transBtn) {
         const detail = transBtn.closest('[data-detail-for]');
         const ej = detail ? state.ejerciciosPorId.get(detail.dataset.detailFor) : null;
-        if (detail && ej) {
+        if (detail && ej && getTraduccion(ej)?.transcripcion) {
           traduccionUI.transcripcionTraducida = !traduccionUI.transcripcionTraducida;
           aplicarTraduccionDetalle(detail, ej);
         }

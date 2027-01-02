@@ -889,6 +889,53 @@ await sleep(200);
   await waitFor(`document.querySelector('.exercise-detail[data-detail-for="13830"] [data-task-translation]:not([hidden])')`);
   const ultimoEs = await ev(`document.querySelector('.exercise-detail[data-detail-for="13830"] [data-translation-task-body]')?.innerText?.trim() || ''`);
   check('O10b enunciado 13830 traducido solo al español', /carrera de la empresa/.test(ultimoEs) && !/Mit Kolleginnen|Aufgabe/.test(ultimoEs), ultimoEs);
+
+  // Regresión: en los Diskussion nuevos no hay transcripción UK; al pasar a UA deben
+  // seguir visibles el selector ES/UA y el botón, y el layout no debe moverse al traducir.
+  const medirTrans = `(() => {
+    const d = document.querySelector('.exercise-detail[data-detail-for="13830"]');
+    const r = (sel) => { const el = d.querySelector(sel); if (!el) return null; const b = el.getBoundingClientRect(); return { x: Math.round(b.x), y: Math.round(b.y), w: Math.round(b.width), h: Math.round(b.height) }; };
+    return { btn: r('[data-traduccion-transcripcion]'), body: r('[data-transcript-body]'), tools: r('[data-transcript-tools]') };
+  })()`;
+  await ev(`document.querySelector('.exercise-detail[data-detail-for="13830"] details[data-transcript] summary').click()`);
+  await waitFor(`document.querySelector('.exercise-detail[data-detail-for="13830"] [data-transcript-body]')?.children.length > 0`);
+  const sinShiftAntes = await ev(medirTrans);
+  await ev(`document.querySelector('.exercise-detail[data-detail-for="13830"] [data-traduccion-transcripcion]').click()`);
+  await waitFor(`/carrera de la empresa/.test(document.querySelector('.exercise-detail[data-detail-for="13830"] [data-transcript-body]')?.innerText || '')`);
+  const sinShiftDespues = await ev(medirTrans);
+  check('O11 al traducir la transcripción no se desplaza el botón ni el contenido', JSON.stringify(sinShiftAntes) === JSON.stringify(sinShiftDespues), `${JSON.stringify(sinShiftAntes)} | ${JSON.stringify(sinShiftDespues)}`);
+
+  await ev(`document.querySelector('.exercise-detail[data-detail-for="13830"] [data-transcript-langs] [data-traduccion-lang="uk"]').click()`);
+  await waitFor(`/[\u0400-\u04FF]/.test(document.querySelector('.exercise-detail[data-detail-for="13830"] [data-translation-task-body]')?.innerText || '')`);
+  const fallbackUk = await ev(`(() => {
+    const d = document.querySelector('.exercise-detail[data-detail-for="13830"]');
+    const tools = d.querySelector('[data-transcript-tools]');
+    const langs = d.querySelector('[data-transcript-langs]');
+    const btn = d.querySelector('[data-traduccion-transcripcion]');
+    const body = d.querySelector('[data-transcript-body]');
+    return { toolsHidden: tools.hidden, toolsDisplay: getComputedStyle(tools).display, langsHidden: langs.hidden, langsDisplay: getComputedStyle(langs).display, activeUk: langs.querySelector('[data-traduccion-lang="uk"]').classList.contains('is-active'), btnHidden: btn.hidden, btnDisabled: btn.disabled, btnText: btn.textContent.trim(), bodyDe: /Firmenlauf/.test(body.innerText) && !/carrera de la empresa/.test(body.innerText) };
+  })()`);
+  check('O12 Diskussion nuevo sin transcripción UK: selector ES/UA y botón siguen visibles', fallbackUk.toolsHidden === false && fallbackUk.toolsDisplay !== 'none' && fallbackUk.langsHidden === false && fallbackUk.langsDisplay !== 'none' && fallbackUk.activeUk && fallbackUk.btnHidden === false && fallbackUk.btnDisabled === true && fallbackUk.btnText === 'Transkription übersetzen' && fallbackUk.bodyDe, JSON.stringify(fallbackUk));
+
+  await ev(`document.querySelector('.exercise-detail[data-detail-for="13830"] [data-transcript-langs] [data-traduccion-lang="es"]').click()`);
+  await waitFor(`/carrera de la empresa/.test(document.querySelector('.exercise-detail[data-detail-for="13830"] [data-transcript-body]')?.innerText || '')`);
+  const vuelveEs = await ev(`(() => {
+    const d = document.querySelector('.exercise-detail[data-detail-for="13830"]');
+    const btn = d.querySelector('[data-traduccion-transcripcion]');
+    const langs = d.querySelector('[data-transcript-langs]');
+    return { activeEs: langs.querySelector('[data-traduccion-lang="es"]').classList.contains('is-active'), btnDisabled: btn.disabled, btnText: btn.textContent.trim() };
+  })()`);
+  check('O13 tras UA se puede volver a español y la transcripción se restaura', vuelveEs.activeEs && !vuelveEs.btnDisabled && vuelveEs.btnText === 'Auf Deutsch anzeigen', JSON.stringify(vuelveEs));
+
+  // Mismo test de estabilidad a 390 px: desmarcar y volver a traducir.
+  await ev(`document.querySelector('.exercise-detail[data-detail-for="13830"] [data-traduccion-transcripcion]').click()`);
+  await setViewport(390, 844);
+  await sleep(120);
+  const movilAntes = await ev(medirTrans);
+  await ev(`document.querySelector('.exercise-detail[data-detail-for="13830"] [data-traduccion-transcripcion]').click()`);
+  await waitFor(`/carrera de la empresa/.test(document.querySelector('.exercise-detail[data-detail-for="13830"] [data-transcript-body]')?.innerText || '')`);
+  const movilDespues = await ev(medirTrans);
+  check('O14 móvil: traducir la transcripción tampoco mueve botón ni contenido', JSON.stringify(movilAntes) === JSON.stringify(movilDespues) && movilDespues.btn && movilDespues.btn.w === 192, `${JSON.stringify(movilAntes)} | ${JSON.stringify(movilDespues)}`);
 }
 
 // P. Traducciones en Problemlösung (enunciado completo, sin transcripción traducida)

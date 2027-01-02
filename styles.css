@@ -3451,9 +3451,15 @@ a.part-card:hover .part-arrow {
 .translation-task-btn[hidden],
 .task-translation[hidden],
 .transcript-tools[hidden],
-.transcript-translate-btn[hidden],
-.transcript-langs[hidden] {
+.transcript-translate-btn[hidden] {
   display: none !important;
+}
+
+/* El selector oculto conserva su hueco para que el botón no se desplace al traducir. */
+.transcript-tools .transcript-langs[hidden] {
+  display: inline-flex !important;
+  visibility: hidden;
+  pointer-events: none;
 }
 
 .translation-langs {
@@ -3500,6 +3506,17 @@ a.part-card:hover .part-arrow {
   font-size: 0.76rem;
 }
 
+.transcript-translate-btn {
+  min-width: 12rem;
+}
+
+.transcript-translate-btn:disabled,
+.transcript-translate-btn:disabled:hover {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
 .task-translation-tools {
   margin-top: 10px;
 }
@@ -3530,7 +3547,30 @@ a.part-card:hover .part-arrow {
   align-items: center;
   flex-wrap: wrap;
   gap: 8px;
+  min-height: 34px;
   margin-bottom: 8px;
+}
+
+@media (max-width: 350px) {
+  .transcript-tools {
+    gap: 6px;
+  }
+
+  .transcript-tools .transcript-langs {
+    gap: 2px;
+    padding: 2px;
+  }
+
+  .transcript-tools .translation-lang {
+    padding: 4px 8px;
+  }
+
+  .transcript-translate-btn {
+    min-width: 10.25rem;
+    padding-right: 8px;
+    padding-left: 8px;
+    font-size: 0.68rem;
+  }
 }
 
 @media (max-width: 760px) {

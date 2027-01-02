@@ -181,10 +181,26 @@ export async function buildData({ quiet = false } = {}) {
     };
   }
 
+  const transcripciones = {};
+  for (const rel of traducciones) {
+    const [, , idioma, nombre] = rel.split('/');
+    const cat = nombre.replace(/\.json$/, '');
+    const obj = JSON.parse(await readFile(path.join(ROOT, rel), 'utf8'));
+    const ids = [];
+    for (const [id, tr] of Object.entries(obj?.ejercicios ?? {})) {
+      if (typeof tr?.transcripcion === 'string' && tr.transcripcion.trim()) ids.push(String(id));
+    }
+    if (ids.length) {
+      transcripciones[idioma] ??= {};
+      transcripciones[idioma][cat] = ids.sort((a, b) => Number(a) - Number(b));
+    }
+  }
+
   const indice = {
     version: dataVersion,
     total: data.ejercicios.length,
     secciones,
+    transcripciones,
   };
   const indiceJson = JSON.stringify(indice);
   await writeFile(INDEX_FILE, indiceJson);
