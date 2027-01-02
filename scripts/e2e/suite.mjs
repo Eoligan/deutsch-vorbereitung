@@ -679,8 +679,8 @@ await sleep(200);
   // Toda la cápsula es clicable: pulsar sobre el texto alterna el check.
   await ev(`document.querySelector('.exercise-detail[data-detail-for="14970"] .instruction-toggle .exercise-instruction').click()`);
   await sleep(40);
-  const tickAnim = await ev(`(() => { const d = document.querySelector('.exercise-detail[data-detail-for="14970"]'); const box = d.querySelector('.instruction-toggle .checkbox'); const svg = box.querySelector('svg'); return { boxAnims: box.getAnimations().map(a => a.animationName).filter(Boolean), svgAnims: svg.getAnimations().map(a => a.animationName).filter(Boolean) }; })()`);
-  check('K6a móvil: animación pop del tick al marcar', tickAnim.boxAnims.includes('checkPop') && tickAnim.svgAnims.includes('tickPop'), JSON.stringify(tickAnim));
+  const tickAnim = await ev(`(() => { const d = document.querySelector('.exercise-detail[data-detail-for="14970"]'); const top = d.querySelector('.exercise-body-top'); const box = d.querySelector('.instruction-toggle .checkbox'); const path = box.querySelector('svg path'); return { marking: top.classList.contains('is-marking'), boxAnims: box.getAnimations().map(a => a.animationName).filter(Boolean), pathAnims: path.getAnimations().map(a => a.animationName).filter(Boolean) }; })()`);
+  check('K6a móvil: el tick se dibuja al marcar', tickAnim.marking && tickAnim.pathAnims.includes('tickDraw') && tickAnim.boxAnims.length === 0, JSON.stringify(tickAnim));
   await sleep(260);
   const movChecked = await ev(`(() => {
     const d = document.querySelector('.exercise-detail[data-detail-for="14970"]');
@@ -732,6 +732,65 @@ await sleep(200);
   await sleep(320);
   const openSettled = await ev(`(() => { const d = document.querySelector('.exercise-detail'); return { overflow: d.style.overflow, height: Math.round(d.getBoundingClientRect().height), anims: d.getAnimations().length }; })()`);
   check('K8b móvil: al terminar la animación no queda altura fijada ni recorte', openSettled.overflow === '' && openSettled.height > 150 && openSettled.anims === 0, JSON.stringify(openSettled));
+
+  // Cierre animado simétrico y compensación del hueco del grid.
+  await go('#/');
+  await go('#/lesen/lesen-1');
+  await waitFor(`document.querySelectorAll('.exercise-card').length > 2`);
+  await sleep(140);
+  const closedTops = await ev(`(() => { const m = {}; for (const c of [...document.querySelectorAll('.exercise-card')].slice(0, 4)) m[c.dataset.id] = Math.round(c.getBoundingClientRect().top * 100) / 100; return m; })()`);
+  await ev(`document.querySelector('.exercise-card [data-toggle-card]').click()`);
+  await waitFor(`document.querySelector('.exercise-detail')`);
+  await sleep(320);
+  const targetId = await ev(`document.querySelector('.exercise-detail').nextElementSibling?.dataset?.id || null`);
+  await ev(`document.querySelector('.exercise-card [data-toggle-card]').click()`);
+  await sleep(40);
+  const closing = await ev(`(() => {
+    const d = document.querySelector('.exercise-detail');
+    const card = document.querySelector('.exercise-card');
+    const target = ${JSON.stringify(targetId)} ? document.querySelector('.exercise-card[data-id="' + ${JSON.stringify(targetId)} + '"]') : null;
+    const keys = (anims) => [...new Set(anims.flatMap(a => a.effect.getKeyframes().flatMap(k => Object.keys(k))).filter(k => !['offset', 'easing', 'computedOffset'].includes(k)))];
+    const body = d ? d.querySelector('.exercise-body') : null;
+    return { exists: !!d, open: card.classList.contains('is-open'), aria: card.querySelector('[data-toggle-card]').getAttribute('aria-expanded'), overflow: d?.style.overflow, detailProps: d ? keys(d.getAnimations()) : [], detailDur: d ? d.getAnimations().map(a => a.effect.getTiming().duration) : [], bodyProps: body ? keys(body.getAnimations()) : [], targetProps: target ? keys(target.getAnimations()) : [], targetId: target?.dataset?.id || null };
+  })()`);
+  check('K9 móvil: cierre animado de altura + fade + desplazamiento', closing.exists && closing.open === false && closing.aria === 'false' && closing.overflow === 'hidden' && closing.detailProps.includes('height') && closing.detailDur.some(v => v <= 250) && closing.bodyProps.includes('opacity') && closing.bodyProps.includes('transform') && closing.targetId === targetId && closing.targetProps.includes('transform'), JSON.stringify(closing));
+  await sleep(320);
+  const afterClose = await ev(`(() => { const d = document.querySelector('.exercise-detail'); const target = ${JSON.stringify(targetId)} ? document.querySelector('.exercise-card[data-id="' + ${JSON.stringify(targetId)} + '"]') : null; return { exists: !!d, targetId: target?.dataset?.id || null, top: target ? Math.round(target.getBoundingClientRect().top * 100) / 100 : null, anims: target?.getAnimations().length ?? -1, transform: target ? getComputedStyle(target).transform : null }; })()`);
+  check('K9b móvil: al cerrar desaparece el detalle sin salto de la tarjeta siguiente', afterClose.exists === false && targetId && afterClose.top !== null && Math.abs(afterClose.top - closedTops[targetId]) < 1 && afterClose.anims === 0 && afterClose.transform === 'none', JSON.stringify({ targetId, closedTop: closedTops[targetId], afterClose }));
+
+  // Marcar Erledigt no altera el layout de la tarjeta ni de sus vecinas.
+  await setViewport(1440, 950);
+  await go('#/');
+  await go('#/lesen/lesen-1');
+  await waitFor(`document.querySelectorAll('.exercise-card').length >= 4`);
+  await sleep(150);
+  const shiftBefore = await ev(`(() => {
+    const cards = [...document.querySelectorAll('.exercise-card')].slice(0, 4);
+    return {
+      titles: cards.map(c => { const r = c.querySelector('.exercise-title').getBoundingClientRect(); return [r.left, r.top, r.width, r.height].map(v => Math.round(v * 100) / 100); }),
+      marks: cards.map(c => { const m = c.querySelector('.exercise-done-mark'); const cs = getComputedStyle(m); return { display: cs.display, opacity: cs.opacity, width: cs.width, height: cs.height }; }),
+    };
+  })()`);
+  check('K10a escritorio: el hueco del tick está reservado aunque no esté marcado', shiftBefore.marks.length === 4 && shiftBefore.marks.every(m => m.display === 'grid' && m.opacity === '0' && m.width === '18px' && m.height === '18px'), JSON.stringify(shiftBefore.marks));
+  await ev(`document.querySelector('.exercise-card [data-toggle-card]').click()`);
+  await waitFor(`document.querySelector('.exercise-detail .instruction-toggle .exercise-instruction')`);
+  await sleep(320);
+  await ev(`document.querySelector('.exercise-detail .instruction-toggle .exercise-instruction').click()`);
+  await sleep(450);
+  const shiftAfter = await ev(`(() => {
+    const cards = [...document.querySelectorAll('.exercise-card')].slice(0, 4);
+    const m = cards[0].querySelector('.exercise-done-mark');
+    return {
+      titles: cards.map(c => { const r = c.querySelector('.exercise-title').getBoundingClientRect(); return [r.left, r.top, r.width, r.height].map(v => Math.round(v * 100) / 100); }),
+      done: cards[0].classList.contains('is-done'),
+      markOpacity: getComputedStyle(m).opacity,
+      markDisplay: getComputedStyle(m).display,
+      markWidth: getComputedStyle(m).width,
+      markPathOffset: getComputedStyle(m.querySelector('svg path')).strokeDashoffset,
+    };
+  })()`);
+  const titlesEqual = shiftAfter.titles.every((r, i) => r.every((v, j) => Math.abs(v - shiftBefore.titles[i][j]) < 0.5));
+  check('K10b escritorio: marcar Erledigt no mueve títulos ni tarjetas', shiftAfter.done && shiftAfter.markOpacity === '1' && shiftAfter.markDisplay === 'grid' && shiftAfter.markWidth === '18px' && shiftAfter.markPathOffset === '0px' && titlesEqual, JSON.stringify({ before: shiftBefore.titles, after: shiftAfter }));
 }
 
 // O. Traducciones (piloto Diskussion, ejercicio 14970)

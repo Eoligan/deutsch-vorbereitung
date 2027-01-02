@@ -12,7 +12,7 @@
   const APP_TITLE = 'Deutsch B2 Beruf';
 
   const ICONS = {
-    check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>',
+    check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M5 12.5l4.2 4.2L19 7"/></svg>',
     arrowRight: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>',
     external: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',
     search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>',
@@ -1049,6 +1049,7 @@
       resultsInfo: root.querySelector('[data-results-info]'),
       resetBtn: root.querySelector('[data-reset]'),
       abiertoId: null,
+      cierreDetalle: null,
       visibles: [],
       jumpDialog: root.querySelector('[data-jump-dialog]'),
       jumpInput: root.querySelector('[data-jump-input]'),
@@ -1190,7 +1191,106 @@
     }
   }
 
+  const EASING_DETALLE = 'cubic-bezier(0.22, 0.8, 0.25, 1)';
+  const DURACION_DETALLE = 220;
+  const DURACION_CUERPO_DETALLE = 200;
+
+  function cancelarCierreDetalle(ctx) {
+    const cierre = ctx.cierreDetalle;
+    if (!cierre) return;
+    ctx.cierreDetalle = null;
+    clearTimeout(cierre.timer);
+    cierre.terminado = true;
+    for (const anim of cierre.animaciones) {
+      anim.onfinish = null;
+      try {
+        anim.cancel();
+      } catch {}
+    }
+    cierre.detalle.remove();
+  }
+
+  function cerrarDetalleAnimado(ctx, card) {
+    cancelarCierreDetalle(ctx);
+    const id = card.dataset.id;
+    const detalle = Array.from(ctx.listEl.querySelectorAll('.exercise-detail')).find(
+      (el) => el.dataset.detailFor === id,
+    );
+    ctx.abiertoId = null;
+    card.classList.remove('is-open');
+    card.querySelector('[data-toggle-card]')?.setAttribute('aria-expanded', 'false');
+    if (traduccionUI.abiertoId === id) {
+      traduccionUI.abiertoId = null;
+      traduccionUI.tareaVisible = false;
+      traduccionUI.transcripcionTraducida = false;
+    }
+    if (!detalle) return;
+
+    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || typeof detalle.animate !== 'function') {
+      detalle.remove();
+      return;
+    }
+
+    const finalizar = () => {
+      if (cierre.terminado) return;
+      cierre.terminado = true;
+      clearTimeout(cierre.timer);
+      if (ctx.cierreDetalle === cierre) ctx.cierreDetalle = null;
+      detalle.remove();
+      for (const anim of cierre.animaciones) {
+        anim.onfinish = null;
+        try {
+          anim.cancel();
+        } catch {}
+      }
+    };
+
+    const animaciones = [];
+    const cierre = { detalle, animaciones, timer: 0, terminado: false };
+    ctx.cierreDetalle = cierre;
+
+    const alto = Math.round(detalle.getBoundingClientRect().height);
+    detalle.style.overflow = 'hidden';
+    if (alto > 0) {
+      const animDetalle = detalle.animate(
+        [{ height: `${alto}px` }, { height: '0px' }],
+        { duration: DURACION_DETALLE, easing: EASING_DETALLE, fill: 'forwards' },
+      );
+      animDetalle.onfinish = finalizar;
+      animaciones.push(animDetalle);
+    }
+
+    detalle.querySelector('.exercise-body')?.animate(
+      [
+        { opacity: 1, transform: 'translateY(0)' },
+        { opacity: 0, transform: 'translateY(-4px)' },
+      ],
+      { duration: DURACION_CUERPO_DETALLE, easing: EASING_DETALLE, fill: 'forwards' },
+    );
+
+    // Al eliminarse la fila del detalle también desaparece el hueco inferior
+    // que el grid deja entre esa fila y la siguiente; se compensa a la vez.
+    const gap = parseFloat(getComputedStyle(ctx.listEl).rowGap) || 0;
+    if (gap > 0) {
+      let siguiente = detalle.nextElementSibling;
+      while (siguiente) {
+        if (siguiente.classList.contains('exercise-card')) {
+          const animTarjeta = siguiente.animate(
+            [{ transform: 'translateY(0px)' }, { transform: `translateY(-${gap}px)` }],
+            { duration: DURACION_DETALLE, easing: EASING_DETALLE, fill: 'forwards' },
+          );
+          animaciones.push(animTarjeta);
+        }
+        siguiente = siguiente.nextElementSibling;
+      }
+    }
+
+    cierre.timer = setTimeout(finalizar, DURACION_DETALLE + 80);
+  }
+
   function montarDetalle(ctx, id) {
+    cancelarCierreDetalle(ctx);
     ctx.listEl.querySelectorAll('.exercise-detail').forEach((el) => el.remove());
     const cards = Array.from(ctx.listEl.querySelectorAll('.exercise-card'));
     for (const card of cards) {
@@ -1422,6 +1522,7 @@
   }
 
   function renderLista(ctx) {
+    cancelarCierreDetalle(ctx);
     const q = normalizar(ctx.query.trim());
     const filtro = ctx.filter;
 
@@ -1760,7 +1861,7 @@
       const card = toggle.closest('.exercise-card');
       if (!card) return;
       const id = card.dataset.id;
-      if (ctx.abiertoId === id) montarDetalle(ctx, null);
+      if (ctx.abiertoId === id) cerrarDetalleAnimado(ctx, card);
       else montarDetalle(ctx, id);
     });
 
@@ -1828,6 +1929,15 @@
       card?.classList.toggle('is-done', done);
       const top = checkbox.closest('.exercise-body-top');
       top?.querySelectorAll('.done-toggle, .instruction-toggle').forEach((el) => el.classList.toggle('is-checked', done));
+      if (top) {
+        clearTimeout(top._tickTimer);
+        top.classList.remove('is-marking');
+        if (done) {
+          void top.offsetWidth;
+          top.classList.add('is-marking');
+          top._tickTimer = setTimeout(() => top.classList.remove('is-marking'), 480);
+        }
+      }
       actualizarProgresoSeccion(ctx);
 
       if (ctx.filter !== 'todos') renderLista(ctx);

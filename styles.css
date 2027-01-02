@@ -1348,22 +1348,36 @@ a.part-card:hover .part-arrow {
 }
 
 .exercise-done-mark {
-  display: none;
+  display: grid;
   width: 18px;
   height: 18px;
   border-radius: 50%;
   place-items: center;
   background: var(--green);
   color: #05210f;
+  opacity: 0;
+  transform: scale(0.65);
+  transition: opacity 0.16s ease, transform 0.22s cubic-bezier(0.22, 0.8, 0.25, 1);
 }
 
 .exercise-card.is-done .exercise-done-mark {
-  display: grid;
+  opacity: 1;
+  transform: none;
 }
 
 .exercise-done-mark svg {
   width: 11px;
   height: 11px;
+}
+
+.exercise-done-mark svg path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.32s cubic-bezier(0.22, 0.8, 0.25, 1) 0.06s;
+}
+
+.exercise-card.is-done .exercise-done-mark svg path {
+  stroke-dashoffset: 0;
 }
 
 .exercise-chevron {
@@ -1513,9 +1527,8 @@ a.part-card:hover .part-arrow {
   width: 13px;
   height: 13px;
   opacity: 0;
-  transform: scale(0.5);
   color: #05210f;
-  transition: opacity 0.16s ease, transform 0.18s ease, color 0.18s ease;
+  transition: opacity 0.12s ease;
 }
 
 .exercise-body .task-text {
@@ -1943,7 +1956,7 @@ a.part-card:hover .part-arrow {
   background: rgba(255, 255, 255, 0.03);
   display: grid;
   place-items: center;
-  transition: background 0.2s ease, border-color 0.2s ease;
+  transition: background 0.16s ease, border-color 0.16s ease;
 }
 
 .checkbox svg {
@@ -1951,51 +1964,41 @@ a.part-card:hover .part-arrow {
   height: 13px;
   color: #05210f;
   opacity: 0;
-  transform: scale(0.6);
-  transition: opacity 0.18s ease, transform 0.18s ease;
+  transition: opacity 0.12s ease;
+}
+
+.checkbox svg path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
 }
 
 .done-input:checked ~ .instruction-toggle .checkbox,
 .done-input:checked ~ .done-toggle .checkbox {
   background: var(--green);
   border-color: var(--green);
-  animation: checkPop 0.22s cubic-bezier(0.22, 1.3, 0.36, 1);
 }
 
 .done-input:checked ~ .instruction-toggle .checkbox svg,
 .done-input:checked ~ .done-toggle .checkbox svg {
   opacity: 1;
-  transform: scale(1);
-  animation: tickPop 0.2s cubic-bezier(0.22, 1.3, 0.36, 1);
 }
 
-@keyframes checkPop {
-  0% {
-    transform: scale(0.9);
-    box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.38);
-  }
-  55% {
-    transform: scale(1.06);
-    box-shadow: 0 0 0 5px rgba(74, 222, 128, 0);
-  }
-  100% {
-    transform: scale(1);
-    box-shadow: 0 0 0 0 rgba(74, 222, 128, 0);
-  }
+.done-input:checked ~ .instruction-toggle .checkbox svg path,
+.done-input:checked ~ .done-toggle .checkbox svg path {
+  stroke-dashoffset: 0;
 }
 
-@keyframes tickPop {
-  0% {
-    opacity: 0;
-    transform: scale(0.45);
+.exercise-body-top.is-marking .done-input:checked ~ .instruction-toggle .checkbox svg path,
+.exercise-body-top.is-marking .done-input:checked ~ .done-toggle .checkbox svg path {
+  animation: tickDraw 0.34s cubic-bezier(0.22, 0.8, 0.25, 1) 0.06s both;
+}
+
+@keyframes tickDraw {
+  from {
+    stroke-dashoffset: 1;
   }
-  60% {
-    opacity: 1;
-    transform: scale(1.08);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1);
+  to {
+    stroke-dashoffset: 0;
   }
 }
 
@@ -2679,12 +2682,6 @@ a.part-card:hover .part-arrow {
     clip: rect(0, 0, 0, 0);
     white-space: nowrap;
     border: 0;
-  }
-
-  .done-input:checked ~ .instruction-toggle .checkbox svg {
-    opacity: 1;
-    transform: scale(1);
-    color: #05210f;
   }
 
   .done-toggle {
